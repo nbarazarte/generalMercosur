@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
+// import Aurora from "../layouts/Aurora";
+import FloatingLines from "../layouts/FloatingLines";
 
 // Componentes
 import Logo from "../components/Logo";
@@ -288,7 +290,7 @@ const HomeLayout = ({ asideContent, showLogout = false }) => {
         <aside
           className={`aside-panel ${isMobileMenuOpen ? "mobile-open" : ""}`}
         >
-          <div className="overlay-top" />
+          <div className="overlay-top_" />
           <div className="overlay-bottom" />
 
           {asideContent}
@@ -307,8 +309,41 @@ const HomeLayout = ({ asideContent, showLogout = false }) => {
           </div>
         </aside>
 
-        <main className="main-panel">
-          <div className="form-wrapper">
+        {/* Panel derecho (main) con FloatingLines */}
+        <main className="main-panel relative overflow-hidden">
+          <div
+            style={{
+              width: "100%",
+              height: "100%",
+              position: "absolute",
+              top: 0,
+              left: 0,
+              zIndex: 0,
+            }}
+          >
+            {theme === "dark" && (
+              <FloatingLines
+                enabledWaves={["top", "middle", "bottom"]}
+                lineCount={8}
+                lineDistance={8}
+                bendRadius={8}
+                bendStrength={-2}
+                interactive
+                parallax={true}
+                animationSpeed={1}
+                linesGradient={[
+                  "#F97316",
+                  "#C2410C",
+                  "#6f6f6f",
+                  "#3a3a3a",
+                  "#0a1628",
+                ]}
+              />
+            )}
+          </div>
+
+          {/* Contenido del main con z-index superior para flotar encima de la animación */}
+          <div className="relative z-10 form-wrapper w-full">
             <div className="flex items-center justify-center mb-4">
               <LogoMobile theme={theme} />
             </div>
