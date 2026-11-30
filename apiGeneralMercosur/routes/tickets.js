@@ -31,12 +31,15 @@ async function procesarArchivosConSharp(archivos, prefijoTicket) {
   const rutasImagenes = [];
   const rutasVideos = [];
   const rutasAudios = [];
+  const rutasDocumentos = [];
   let contadorImagen = 1;
   let contadorVideo = 1;
+  let contadorAudio = 1;
+  let contadorDocumento = 1;
 
   for (const file of archivos) {
-    const tipoMime = file.mimetype;
-    const extension = path.extname(file.originalname);
+    const tipoMime = (file.mimetype || "").toLowerCase();
+    const extension = path.extname(file.originalname).toLowerCase();
     let nuevoNombreArchivo = "";
 
     if (tipoMime.startsWith("image/")) {
@@ -90,14 +93,20 @@ async function procesarArchivosConSharp(archivos, prefijoTicket) {
         if (fs.existsSync(rutaAntigua)) fs.renameSync(rutaAntigua, rutaNueva);
         rutasVideos.push(`/var/www/uploads/${nuevoNombreArchivo}`);
       }
-    } else {
-      nuevoNombreArchivo = `${prefijoTicket}-file-${contadorImagen}${extension}`;
-      contadorImagen++;
+    } else if (tipoMime.startsWith("audio/")) {
+      nuevoNombreArchivo = `${prefijoTicket}-aud-${contadorAudio}${extension}`;
+      contadorAudio++;
       const rutaAntigua = file.path;
       const rutaNueva = path.join("/var/www/uploads", nuevoNombreArchivo);
       if (fs.existsSync(rutaAntigua)) fs.renameSync(rutaAntigua, rutaNueva);
-      const rutaCompletaBD = `/var/www/uploads/${nuevoNombreArchivo}`;
-      if (tipoMime.startsWith("audio/")) rutasAudios.push(rutaCompletaBD);
+      rutasAudios.push(`/var/www/uploads/${nuevoNombreArchivo}`);
+    } else {
+      nuevoNombreArchivo = `${prefijoTicket}-file-${contadorDocumento}${extension}`;
+      contadorDocumento++;
+      const rutaAntigua = file.path;
+      const rutaNueva = path.join("/var/www/uploads", nuevoNombreArchivo);
+      if (fs.existsSync(rutaAntigua)) fs.renameSync(rutaAntigua, rutaNueva);
+      rutasDocumentos.push(`/var/www/uploads/${nuevoNombreArchivo}`);
     }
   }
 
@@ -105,7 +114,21 @@ async function procesarArchivosConSharp(archivos, prefijoTicket) {
     str_ruta_imagen: rutasImagenes.length > 0 ? rutasImagenes.join(",") : null,
     str_ruta_video: rutasVideos.length > 0 ? rutasVideos.join(",") : null,
     str_ruta_audio: rutasAudios.length > 0 ? rutasAudios.join(",") : null,
+    str_ruta_documento:
+      rutasDocumentos.length > 0 ? rutasDocumentos.join(",") : null,
   };
+}
+
+function ejecutarUpload(req, res, next) {
+  upload.any()(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({
+        success: false,
+        error: err.message || "Error al procesar los archivos adjuntos.",
+      });
+    }
+    next();
+  });
 }
 
 function construirFiltrosDashboard(req, aliasTabla = "t") {
@@ -122,7 +145,7 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
     creacion_hasta,
     creador_agente_id,
     rol,
-    departamento, // id del departamento al que pertenece el usuario logueado
+    departamento,
   } = req.query;
 
   const usuarioId = req.user?.id;
@@ -130,9 +153,6 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
   const params = [];
   let paramIndex = 1;
   const rolUsuario = (rol || "").toLowerCase();
-
-  //console.log(rolUsuario)
-  //console.log(departamento)
 
   if (rolUsuario.includes("administrador")) {
     // Ve todos los tickets (internos y externos) sin restricción base de rol
@@ -215,8 +235,6 @@ router.get("/dashboard/kpis", async (req, res) => {
         (SELECT count(*) FROM tickets.view_listar_tickets t LEFT JOIN public.cat_datos_maestros e ON t.estatus_id = e.id ${whereClause} AND e.str_tipo = 'ESTATUSTICKET' AND e.str_nombre = 'Cerrado') AS cerrado
     `;
 
-    //console.log(queryKpis)
-
     const result = await pool.query(queryKpis, params);
     res.status(200).json({ success: true, kpis: result.rows });
   } catch (err) {
@@ -236,8 +254,6 @@ router.get("/dashboard/tickets-por-categoria", async (req, res) => {
         GROUP BY nombre_categoria
         ORDER BY total_tickets DESC;`;
 
-    //console.log(query);
-
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
   } catch (err) {
@@ -254,7 +270,6 @@ router.get("/dashboard/tickets-por-canal", async (req, res) => {
             ${whereClause} and tipo_ticket_id = 25
             GROUP BY canal_nombre
             ORDER BY total_tickets DESC;`;
-    //console.log(query);
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
   } catch (err) {
@@ -272,7 +287,6 @@ router.get("/dashboard/distribucion-estados", async (req, res) => {
             ORDER BY total DESC;
     `;
 
-    //console.log(query);
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
   } catch (err) {
@@ -290,7 +304,6 @@ router.get("/dashboard/casos-por-analista", async (req, res) => {
           GROUP BY t.creador_agente_id, creador_nombre, creador_apellido
           ORDER BY total_tickets DESC`;
 
-    //console.log(query);
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
   } catch (err) {
@@ -309,8 +322,6 @@ router.get("/dashboard/casos-cerrados-por-analista", async (req, res) => {
         		  AND estatus_nombre = 'Cerrado'
               GROUP BY t.creador_agente_id, creador_nombre, creador_apellido
               ORDER BY total_tickets DESC;`;
-
-    //console.log(query);
 
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
@@ -349,7 +360,6 @@ router.get("/dashboard/ultimos-tickets", async (req, res) => {
            ORDER BY t.created_at DESC
            LIMIT 10;`;
 
-    //console.log(query);
     const result = await pool.query(query, params);
     res.status(200).json({ success: true, data: result.rows });
   } catch (err) {
@@ -438,7 +448,7 @@ router.get("/cliente-juridico/:rif", async (req, res) => {
   }
 });
 
-router.post("/crear", upload.any(), async (req, res) => {
+router.post("/crear", ejecutarUpload, async (req, res) => {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -603,28 +613,32 @@ router.post("/crear", upload.any(), async (req, res) => {
     );
 
     const archivos = req.files || [];
-    const { str_ruta_imagen, str_ruta_video, str_ruta_audio } =
-      await procesarArchivosConSharp(archivos, str_ticket);
+    const {
+      str_ruta_imagen,
+      str_ruta_video,
+      str_ruta_audio,
+      str_ruta_documento,
+    } = await procesarArchivosConSharp(archivos, str_ticket);
 
     const queryInsert = `
           INSERT INTO tickets.tbl_tickets (
             str_ticket, tipo_ticket_id, cliente_id, cliente_juridico_id, creador_agente_id, cierre_agente_id,
             departamento_id, categoria_id, prioridad_id,
             canal_id, str_asunto, str_descripcion, int_sla,
-            str_ruta_imagen, str_ruta_video, str_ruta_audio, usuario_asignado_id,
+            str_ruta_imagen, str_ruta_video, str_ruta_audio, str_ruta_documento, usuario_asignado_id,
             dmt_fecha_vencimiento_sla, created_at, updated_at, estatus_id, dmt_fecha_cierre, tiempo_resolucion
           ) VALUES (
             $1, $2::integer, $3::integer, $4::integer, $5::integer, $6::integer,
             $7::integer, $8::integer, $9::integer, $10::integer,
             $11::varchar, $12::text, $13::integer,
-            $14::text, $15::text, $16::text, $17::integer,
-            $18::timestamp, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, $19::integer, $20::timestamp, $21
+            $14::text, $15::text, $16::text, $17::text, $18::integer,
+            $19::timestamp, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, $20::integer, $21::timestamp, $22
           )
           RETURNING *;
         `;
 
     const estatusIdFinal = estatus_id ? Number(estatus_id) : null;
-    const fechaCierreFinal = estatusIdFinal === 22 ? new Date() : null; // O puedes usar directamente CURRENT_TIMESTAMP en SQL si prefieres
+    const fechaCierreFinal = estatusIdFinal === 22 ? new Date() : null;
 
     const agente_cierre =
       estatusIdFinal === 22 ? Number(usuarioIdSesion) : null;
@@ -641,7 +655,6 @@ router.post("/crear", upload.any(), async (req, res) => {
       clienteFinalId,
       clienteJuridicoFinalId,
       usuarioIdSesion ? Number(usuarioIdSesion) : null,
-      //cierre_agente_id ? Number(cierre_agente_id) : null,
       agente_cierre,
       departamento_id ? Number(departamento_id) : null,
       categoria_id ? Number(categoria_id) : null,
@@ -653,6 +666,7 @@ router.post("/crear", upload.any(), async (req, res) => {
       str_ruta_imagen,
       str_ruta_video,
       str_ruta_audio,
+      str_ruta_documento,
       valoresAsignado,
       fechaVencimientoSla,
       estatusIdFinal,
@@ -695,6 +709,7 @@ router.post("/crear", upload.any(), async (req, res) => {
     });
   } catch (err) {
     await client.query("ROLLBACK");
+    console.error("Error al crear ticket:", err);
     res
       .status(500)
       .json({ success: false, error: "Error interno al procesar el ticket." });
@@ -705,7 +720,7 @@ router.post("/crear", upload.any(), async (req, res) => {
 
 router.get("/listar", async (req, res) => {
   try {
-    const { buscar, limit = 100, offset = 0 } = req.query; // Límite de seguridad de 100 más recientes
+    const { buscar, limit = 100, offset = 0 } = req.query;
 
     const { whereClause, params } = construirFiltrosDashboard(req, "t");
     let query = `SELECT * FROM tickets.view_listar_tickets t ${whereClause}`;
@@ -719,8 +734,6 @@ router.get("/listar", async (req, res) => {
 
     query += ` ORDER BY t.created_at DESC LIMIT $${paramIndex} OFFSET $${paramIndex + 1};`;
     params.push(parseInt(limit, 10), parseInt(offset, 10));
-
-    //console.log(query)
 
     const resultado = await pool.query(query, params);
     res.status(200).json({ success: true, tickets: resultado.rows });
