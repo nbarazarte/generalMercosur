@@ -13,8 +13,8 @@ const tiposPermitidos = [
   "text/plain",
   "application/json",
   "text/csv",
-  
-  // Comprimidos y Archivos ejecuables/Java
+
+  // Comprimidos y Archivos ejecutables/Java
   "application/zip",
   "application/x-zip-compressed",
   "application/x-rar-compressed",
@@ -22,7 +22,7 @@ const tiposPermitidos = [
   "application/octet-stream",
   "application/x-7z-compressed",
   "application/gzip",
-  "application/java-archive", // 💡 Añadido para archivos .jar
+  "application/java-archive",
 
   // Imágenes
   "image/jpeg",
@@ -42,7 +42,7 @@ const tiposPermitidos = [
   "audio/mp3",
   "audio/wav",
   "audio/ogg",
-  "audio/x-m4a"
+  "audio/x-m4a",
 ];
 
 const storage = multer.diskStorage({
@@ -60,19 +60,45 @@ const fileFilter = (req, file, cb) => {
   const ext = path.extname(file.originalname).toLowerCase();
 
   const extensionesPermitidas = [
-    ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", 
-    ".txt", ".json", ".csv", ".zip", ".rar", ".7z", ".gz", ".jar", // 💡 Añadido .jar
-    ".png", ".jpeg", ".jpg", ".webp", ".gif",
-    ".mp4", ".webm", ".ogg", ".avi",
-    ".mp3", ".wav", ".m4a"
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".txt",
+    ".json",
+    ".csv",
+    ".zip",
+    ".rar",
+    ".7z",
+    ".gz",
+    ".jar",
+    ".png",
+    ".jpeg",
+    ".jpg",
+    ".webp",
+    ".gif",
+    ".mp4",
+    ".webm",
+    ".ogg",
+    ".avi",
+    ".mp3",
+    ".wav",
+    ".m4a",
   ];
 
-  if (tiposPermitidos.includes(file.mimetype) && extensionesPermitidas.includes(ext)) {
+  // Se valida por extensión permitida y, si viene mimetype informado, que no sea incompatible
+  if (
+    extensionesPermitidas.includes(ext) &&
+    (!file.mimetype || tiposPermitidos.includes(file.mimetype))
+  ) {
     cb(null, true);
   } else {
     cb(
       new Error(
-        `Tipo de archivo no permitido (${file.mimetype} / ${ext}). Solo se permiten documentos, hojas de cálculo, comprimidos, imágenes, videos o audios compatibles.`,
+        `Tipo de archivo no permitido (${file.mimetype || "sin mimetype"} / ${ext}). Solo se permiten documentos, hojas de cálculo, comprimidos, imágenes, videos o audios compatibles.`,
       ),
       false,
     );
