@@ -5,6 +5,8 @@ import { BlockNoteView } from "@blocknote/mantine";
 import "@blocknote/core/fonts/inter.css";
 import "@blocknote/mantine/style.css";
 
+const EXTENSIONES_AUDIO = [".mp3", ".wav", ".ogg", ".m4a", ".aac", ".flac"];
+
 export function TicketDetalleModal({
   ticketSeleccionado,
   setTicketSeleccionado,
@@ -43,16 +45,51 @@ export function TicketDetalleModal({
   const backendUrl = import.meta.env.VITE_URL_API_LOCAL_VER;
 
   const imagenes = ticketSeleccionado.str_ruta_imagen
-    ? ticketSeleccionado.str_ruta_imagen.split(",")
+    ? ticketSeleccionado.str_ruta_imagen
+        .split(",")
+        .map((r) => r.trim())
+        .filter(Boolean)
     : [];
+
   const videos = ticketSeleccionado.str_ruta_video
-    ? ticketSeleccionado.str_ruta_video.split(",")
+    ? ticketSeleccionado.str_ruta_video
+        .split(",")
+        .map((r) => r.trim())
+        .filter(Boolean)
     : [];
-  const audios = ticketSeleccionado.str_ruta_audio
-    ? ticketSeleccionado.str_ruta_audio.split(",")
+
+  const rutasAudioRaw = ticketSeleccionado.str_ruta_audio
+    ? ticketSeleccionado.str_ruta_audio
+        .split(",")
+        .map((r) => r.trim())
+        .filter(Boolean)
     : [];
+
+  const rutasDocumentosDirectos = ticketSeleccionado.str_ruta_documento
+    ? ticketSeleccionado.str_ruta_documento
+        .split(",")
+        .map((r) => r.trim())
+        .filter(Boolean)
+    : [];
+
+  const audios = rutasAudioRaw.filter((ruta) => {
+    const lower = ruta.toLowerCase();
+    return EXTENSIONES_AUDIO.some((ext) => lower.endsWith(ext));
+  });
+
+  const archivosAdjuntos = [
+    ...rutasAudioRaw.filter((ruta) => {
+      const lower = ruta.toLowerCase();
+      return !EXTENSIONES_AUDIO.some((ext) => lower.endsWith(ext));
+    }),
+    ...rutasDocumentosDirectos,
+  ];
+
   const tieneMultimedia =
-    imagenes.length > 0 || videos.length > 0 || audios.length > 0;
+    imagenes.length > 0 ||
+    videos.length > 0 ||
+    audios.length > 0 ||
+    archivosAdjuntos.length > 0;
 
   const esJuridico = Boolean(
     ticketSeleccionado.cliente_juridico_id ||
@@ -73,7 +110,7 @@ export function TicketDetalleModal({
     ticketSeleccionado.nombre_categoria ||
     "General";
 
-  // Estilo auxiliar para los botones de copia miniatura junto aos textos
+  // Estilo auxiliar para los botones de copia miniatura junto a los textos
   const btnCopyStyle = {
     background: "transparent",
     border: "none",
@@ -228,7 +265,13 @@ export function TicketDetalleModal({
             return (
               <>
                 {nombreCreadorModal && (
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b>Creado por:</b> {nombreCreadorModal}
                     </div>
@@ -236,12 +279,20 @@ export function TicketDetalleModal({
                 )}
 
                 {correoCreadorModal && (
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b>Correo:</b> {correoCreadorModal}{" "}
                       <button
                         style={btnCopyStyle}
-                        onClick={(e) => copiarTextoClipboard(e, correoCreadorModal)}
+                        onClick={(e) =>
+                          copiarTextoClipboard(e, correoCreadorModal)
+                        }
                         title="Copiar correo"
                       >
                         <DynamicIcon name="FiCopy" style={{ fontSize: 12 }} />
@@ -258,7 +309,9 @@ export function TicketDetalleModal({
               <b>Asunto:</b> {ticketSeleccionado.str_asunto}{" "}
               <button
                 style={btnCopyStyle}
-                onClick={(e) => copiarTextoClipboard(e, ticketSeleccionado.str_asunto)}
+                onClick={(e) =>
+                  copiarTextoClipboard(e, ticketSeleccionado.str_asunto)
+                }
                 title="Copiar asunto"
               >
                 <DynamicIcon name="FiCopy" style={{ fontSize: 12 }} />
@@ -284,7 +337,13 @@ export function TicketDetalleModal({
             <>
               {esJuridico ? (
                 <>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b style={{ color: "var(--merco-accent, #f95700)" }}>
                         RIF Empresa:
@@ -292,14 +351,15 @@ export function TicketDetalleModal({
                       {ticketSeleccionado.cliente_rif ||
                         ticketSeleccionado.solicitante_documento ||
                         "—"}{" "}
-                      {(ticketSeleccionado.cliente_rif || ticketSeleccionado.solicitante_documento) && (
+                      {(ticketSeleccionado.cliente_rif ||
+                        ticketSeleccionado.solicitante_documento) && (
                         <button
                           style={btnCopyStyle}
                           onClick={(e) =>
                             copiarTextoClipboard(
                               e,
                               ticketSeleccionado.cliente_rif ||
-                                ticketSeleccionado.solicitante_documento
+                                ticketSeleccionado.solicitante_documento,
                             )
                           }
                           title="Copiar RIF"
@@ -309,7 +369,13 @@ export function TicketDetalleModal({
                       )}
                     </div>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b style={{ color: "var(--merco-accent, #f95700)" }}>
                         Razón Social:
@@ -325,7 +391,7 @@ export function TicketDetalleModal({
                             copiarTextoClipboard(
                               e,
                               ticketSeleccionado.cliente_razon_social ||
-                                ticketSeleccionado.solicitante_nombre
+                                ticketSeleccionado.solicitante_nombre,
                             )
                           }
                           title="Copiar Razón Social"
@@ -338,7 +404,13 @@ export function TicketDetalleModal({
                 </>
               ) : (
                 <>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b style={{ color: "var(--merco-accent, #f95700)" }}>
                         Cédula/RIF Cliente:
@@ -354,7 +426,7 @@ export function TicketDetalleModal({
                             copiarTextoClipboard(
                               e,
                               ticketSeleccionado.cliente_cedula ||
-                                ticketSeleccionado.solicitante_documento
+                                ticketSeleccionado.solicitante_documento,
                             )
                           }
                           title="Copiar Cédula"
@@ -364,7 +436,13 @@ export function TicketDetalleModal({
                       )}
                     </div>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <div>
                       <b style={{ color: "var(--merco-accent, #f95700)" }}>
                         Nombre Cliente:
@@ -379,7 +457,7 @@ export function TicketDetalleModal({
                             e,
                             ticketSeleccionado.cliente_nombre
                               ? `${ticketSeleccionado.cliente_nombre} ${ticketSeleccionado.cliente_apellido || ""}`
-                              : ticketSeleccionado.solicitante_nombre || ""
+                              : ticketSeleccionado.solicitante_nombre || "",
                           )
                         }
                         title="Copiar Nombre"
@@ -391,7 +469,9 @@ export function TicketDetalleModal({
                 </>
               )}
 
-              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
                 <div>
                   <b style={{ color: "var(--merco-accent, #f95700)" }}>
                     Teléfono:
@@ -407,7 +487,7 @@ export function TicketDetalleModal({
                         copiarTextoClipboard(
                           e,
                           ticketSeleccionado.cliente_telefono ||
-                            ticketSeleccionado.solicitante_telefono
+                            ticketSeleccionado.solicitante_telefono,
                         )
                       }
                       title="Copiar Teléfono"
@@ -418,7 +498,9 @@ export function TicketDetalleModal({
                 </div>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+              <div
+                style={{ display: "flex", alignItems: "center", gap: "6px" }}
+              >
                 <div>
                   <b style={{ color: "var(--merco-accent, #f95700)" }}>
                     Correo:
@@ -434,7 +516,7 @@ export function TicketDetalleModal({
                         copiarTextoClipboard(
                           e,
                           ticketSeleccionado.cliente_correo ||
-                            ticketSeleccionado.solicitante_email
+                            ticketSeleccionado.solicitante_email,
                         )
                       }
                       title="Copiar Correo"
@@ -494,7 +576,7 @@ export function TicketDetalleModal({
           </div>
         </div>
 
-        {/* SECCIÓN DE DESCRIPCIÓN CON PESTAÑAS MULTIMEDIA */}
+        {/* SECCIÓN DE DESCRIPCIÓN CON PESTAÑAS MULTIMEDIA Y ARCHIVOS */}
         <div style={{ marginBottom: 16 }}>
           <label
             style={{
@@ -514,6 +596,7 @@ export function TicketDetalleModal({
                 gap: "4px",
                 borderBottom: "1px solid var(--merco-border)",
                 marginBottom: "8px",
+                flexWrap: "wrap",
               }}
             >
               <button
@@ -625,6 +708,34 @@ export function TicketDetalleModal({
                   Audios ({audios.length})
                 </button>
               )}
+
+              {archivosAdjuntos.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setTabActiva("archivos")}
+                  style={{
+                    padding: "8px 16px",
+                    fontSize: 12,
+                    fontWeight: 600,
+                    background:
+                      tabActiva === "archivos"
+                        ? "var(--merco-surface)"
+                        : "transparent",
+                    color:
+                      tabActiva === "archivos"
+                        ? "var(--merco-accent, #f95700)"
+                        : "inherit",
+                    border: "none",
+                    borderBottom:
+                      tabActiva === "archivos"
+                        ? "2px solid var(--merco-accent, #f95700)"
+                        : "2px solid transparent",
+                    cursor: "pointer",
+                  }}
+                >
+                  Archivos ({archivosAdjuntos.length})
+                </button>
+              )}
             </div>
           )}
 
@@ -719,6 +830,76 @@ export function TicketDetalleModal({
                         Tu navegador no soporta la reproducción de audio.
                       </audio>
                     </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {tabActiva === "archivos" && (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "8px",
+                }}
+              >
+                {archivosAdjuntos.map((doc, idx) => {
+                  const nombreArchivo = doc.trim().split("/").pop();
+                  const urlArchivo = `${backendUrl}/uploads/${nombreArchivo}`;
+                  return (
+                    <a
+                      key={idx}
+                      href={urlArchivo}
+                      download={nombreArchivo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        padding: "10px 12px",
+                        borderRadius: 6,
+                        border: "1px solid var(--merco-border)",
+                        background: "var(--merco-bg-subtle)",
+                        color: "var(--merco-text, inherit)",
+                        textDecoration: "none",
+                        fontSize: 12,
+                        fontWeight: 600,
+                      }}
+                    >
+                      <DynamicIcon
+                        name="FiFileText"
+                        style={{
+                          fontSize: 16,
+                          color: "var(--merco-accent, #f95700)",
+                        }}
+                      />
+                      <span
+                        style={{
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {nombreArchivo}
+                      </span>
+                      <span
+                        style={{
+                          marginLeft: "auto",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "4px",
+                          color: "var(--merco-accent, #f95700)",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <DynamicIcon
+                          name="FiDownload"
+                          style={{ fontSize: 14 }}
+                        />
+                        Descargar
+                      </span>
+                    </a>
                   );
                 })}
               </div>
@@ -1020,7 +1201,7 @@ export function TicketDetalleModal({
           <div
             style={{
               display: "flex",
-              justifyClient: "flex-end",
+              justifyContent: "flex-end",
               marginTop: 16,
             }}
           >
