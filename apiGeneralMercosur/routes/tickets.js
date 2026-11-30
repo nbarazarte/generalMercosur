@@ -548,6 +548,9 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
         }
       }
     } else {
+      const telefono = str_telefono_cliente
+        ? str_telefono_cliente.trim()
+        : null;
       const cedula = str_cedula_cliente ? str_cedula_cliente.trim() : null;
       const nombre = str_nombre_cliente ? str_nombre_cliente.trim() : null;
       const apellido = str_apellido_cliente
@@ -557,30 +560,44 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
         ? str_correo_cliente.trim().toLowerCase()
         : null;
 
-      if (cedula) {
-        const checkRes = await client.query(
-          `SELECT id FROM tickets.tbl_clientes_naturales WHERE str_cedula = $1 LIMIT 1;`,
-          [cedula],
-        );
+      const requierePersonaNatural =
+        !cliente_id && (telefono || cedula || nombre || apellido || correo);
+
+      if (requierePersonaNatural && !telefono) {
+        await client.query("ROLLBACK");
+        return res.status(400).json({
+          success: false,
+          error:
+            "El teléfono es obligatorio para registrar una persona natural.",
+        });
+      }
+
+      if (telefono) {
+        const checkRes = cedula
+          ? await client.query(
+              `SELECT id FROM tickets.tbl_clientes_naturales WHERE str_cedula = $1 OR str_telefono = $2 ORDER BY CASE WHEN str_cedula = $1 THEN 0 ELSE 1 END LIMIT 1;`,
+              [cedula, telefono],
+            )
+          : await client.query(
+              `SELECT id FROM tickets.tbl_clientes_naturales WHERE str_telefono = $1 LIMIT 1;`,
+              [telefono],
+            );
+
         if (checkRes.rows.length > 0) {
           clienteFinalId = checkRes.rows[0].id;
           await client.query(
-            `UPDATE tickets.tbl_clientes_naturales SET str_nombre = $1, str_apellido = $2, str_email = $3, str_telefono = $4, updated_at = CURRENT_TIMESTAMP WHERE id = $5;`,
-            [
-              nombre,
-              apellido,
-              correo,
-              str_telefono_cliente || null,
-              clienteFinalId,
-            ],
+            `UPDATE tickets.tbl_clientes_naturales SET str_cedula = COALESCE($1, str_cedula), str_nombre = COALESCE($2, str_nombre), str_apellido = COALESCE($3, str_apellido), str_email = COALESCE($4, str_email), str_telefono = $5, updated_at = CURRENT_TIMESTAMP WHERE id = $6;`,
+            [cedula, nombre, apellido, correo, telefono, clienteFinalId],
           );
         } else {
           const insRes = await client.query(
             `INSERT INTO tickets.tbl_clientes_naturales (str_cedula, str_nombre, str_apellido, str_email, str_telefono, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) RETURNING id;`,
-            [cedula, nombre, apellido, correo, str_telefono_cliente || null],
+            [cedula, nombre, apellido, correo, telefono],
           );
           clienteFinalId = insRes.rows[0].id;
         }
+      } else if (cliente_id) {
+        clienteFinalId = Number(cliente_id);
       }
     }
 

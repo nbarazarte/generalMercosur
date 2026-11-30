@@ -34,7 +34,7 @@ export function useCrearTicket() {
   const [strNombreCliente, setStrNombreCliente] = useState("");
   const [strApellidoCliente, setStrApellidoCliente] = useState("");
   const [strTelefonoCliente, setStrTelefonoCliente] = useState("");
-  const [strCorreoCliente, setStrCorreoCliente] = useState("");
+  const [strCorreoCliente, setStrCorreoCliente] = useState("cliente@correo.com");
   const [clienteId, setClienteId] = useState(null);
   const [clienteBloqueado, setClienteBloqueado] = useState(false);
 
@@ -580,11 +580,11 @@ REGLAS ABSOLUTAS:
     if (esTipoExterno()) {
       if (tipoPersonaCliente === "natural") {
         if (
-          !strCedulaCliente.trim() ||
-          !strNombreCliente.trim() ||
-          !strApellidoCliente.trim() ||
-          !strTelefonoCliente.trim() ||
-          !strCorreoCliente.trim()
+          //!strCedulaCliente.trim() ||
+          //!strNombreCliente.trim() ||
+          //!strApellidoCliente.trim() ||
+          // !strCorreoCliente.trim() ||
+          !strTelefonoCliente.trim()
         ) {
           showToast(
             "Por favor complete todos los datos del cliente natural.",
