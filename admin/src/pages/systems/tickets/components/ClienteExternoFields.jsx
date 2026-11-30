@@ -96,7 +96,7 @@ export function ClienteExternoFields({
                 }}
                 onBlur={handleCedulaBlur}
                 placeholder="Ej. v16000111 o e8123456"
-                required
+                //required
                 style={inputStyle}
               />
             </div>
@@ -109,7 +109,7 @@ export function ClienteExternoFields({
                 onChange={(e) => setStrNombreCliente(e.target.value)}
                 readOnly={clienteBloqueado}
                 placeholder="Nombre"
-                required
+                //required
                 style={{
                   ...inputStyle,
                   backgroundColor: clienteBloqueado
@@ -127,7 +127,7 @@ export function ClienteExternoFields({
                 onChange={(e) => setStrApellidoCliente(e.target.value)}
                 readOnly={clienteBloqueado}
                 placeholder="Apellido"
-                required
+                //required
                 style={{
                   ...inputStyle,
                   backgroundColor: clienteBloqueado
@@ -187,7 +187,7 @@ export function ClienteExternoFields({
                 onBlur={handleCorreoBlur}
                 readOnly={clienteBloqueado}
                 placeholder="cliente@correo.com"
-                required
+                //required
                 style={{
                   ...inputStyle,
                   backgroundColor: clienteBloqueado
