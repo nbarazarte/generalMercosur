@@ -487,7 +487,7 @@ router.post("/crear", upload.any(), async (req, res) => {
           nombreDept.includes("tecnologia")
         ) {
           const userRandRes = await client.query(
-            `SELECT id FROM public.tbl_usuarios WHERE departamento_id = $1 AND bol_activo = true ORDER BY RANDOM() LIMIT 1;`,
+            `SELECT id FROM public.tbl_usuarios WHERE departamento_id = $1 AND bol_activo = true AND id <> 1 ORDER BY RANDOM() LIMIT 1;`,
             [Number(departamento_id)],
           );
           if (userRandRes.rows.length > 0) {
