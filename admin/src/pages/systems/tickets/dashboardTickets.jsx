@@ -163,7 +163,7 @@ export default function DashboardTickets() {
           />
           <KPICard
             icon="FiClock"
-            val={loading ? "..." : kpis.en_proceso || 0}
+            val={loading ? "..." : kpis.en_progreso || 0}
             label="En Progreso"
             iconColor="#3B82F6"
           />
