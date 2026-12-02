@@ -176,7 +176,7 @@ export default function DashboardTickets() {
           <KPICard
             icon="FiUser"
             val={loading ? "..." : kpis.pendiente_usuario || 0}
-            label="Pendiente de Usuario"
+            label="Esperando Cliente"
             iconColor="#F59E0B"
           />
           <KPICard

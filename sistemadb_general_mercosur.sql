@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict PnxF6iKTMucW3rKSXEevusBEXgXXICYrnyBe9rRoW1SfNInmJdgwTRCMaaKASvy
+\restrict nshA4EuHPP4raH9dhDyan080Phj6DLsjIZTwusM0PQTYrsW7Nf9EJMH9oCzGjVk
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-1.pgdg22.04+5)
--- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg22.04+5)
+-- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg24.04+5)
 
--- Started on 2026-12-02 16:48:30 -04
+-- Started on 2026-12-02 18:04:02 -04
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -49316,6 +49316,82 @@ COPY cron.job_run_details (jobid, runid, job_pid, database, username, command, s
 1	46883	111798	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:46:00.050961-04	2026-12-02 16:46:00.058438-04
 1	46882	111787	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:45:00.050975-04	2026-12-02 16:45:00.058689-04
 1	46884	111804	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:47:00.052809-04	2026-12-02 16:47:00.060489-04
+1	46886	112214	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:49:00.051033-04	2026-12-02 16:49:00.058515-04
+1	46887	112224	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:50:00.050313-04	2026-12-02 16:50:00.058401-04
+1	46888	112242	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:51:00.049827-04	2026-12-02 16:51:00.057301-04
+1	46889	112274	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:52:00.056776-04	2026-12-02 16:52:00.063867-04
+1	46890	112306	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:53:00.050531-04	2026-12-02 16:53:00.058192-04
+1	46912	114217	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:15:00.051653-04	2026-12-02 17:15:00.059309-04
+1	46926	114437	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:29:00.107544-04	2026-12-02 17:29:00.115142-04
+1	46891	112329	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:54:00.052542-04	2026-12-02 16:54:00.060199-04
+1	46900	112415	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:03:00.053989-04	2026-12-02 17:03:00.061603-04
+1	46907	113854	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:10:00.052632-04	2026-12-02 17:10:00.060601-04
+1	46892	112336	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:55:00.050028-04	2026-12-02 16:55:00.058222-04
+1	46920	114350	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:23:00.067198-04	2026-12-02 17:23:00.074768-04
+1	46901	112437	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:04:00.05199-04	2026-12-02 17:04:00.059645-04
+1	46893	112348	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:56:00.051264-04	2026-12-02 16:56:00.05929-04
+1	46913	114231	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:16:00.052254-04	2026-12-02 17:16:00.05977-04
+1	46894	112356	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:57:00.050227-04	2026-12-02 16:57:00.057911-04
+1	46908	113882	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:11:00.053996-04	2026-12-02 17:11:00.061653-04
+1	46902	112443	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:05:00.052435-04	2026-12-02 17:05:00.060127-04
+1	46895	112364	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:58:00.054025-04	2026-12-02 16:58:00.061658-04
+1	46917	114310	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:20:00.051848-04	2026-12-02 17:20:00.05949-04
+1	46896	112384	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 16:59:00.081023-04	2026-12-02 16:59:00.088688-04
+1	46903	112453	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:06:00.063957-04	2026-12-02 17:06:00.071969-04
+1	46897	112390	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:00:00.05677-04	2026-12-02 17:00:00.064261-04
+1	46909	114147	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:12:00.069441-04	2026-12-02 17:12:00.079441-04
+1	46904	112459	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:07:00.051765-04	2026-12-02 17:07:00.060034-04
+1	46898	112398	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:01:00.058293-04	2026-12-02 17:01:00.065901-04
+1	46914	114256	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:17:00.05592-04	2026-12-02 17:17:00.064298-04
+1	46899	112406	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:02:00.052873-04	2026-12-02 17:02:00.060537-04
+1	46905	112468	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:08:00.05314-04	2026-12-02 17:08:00.061079-04
+1	46910	114169	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:13:00.056006-04	2026-12-02 17:13:00.063486-04
+1	46930	114478	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:33:00.056771-04	2026-12-02 17:33:00.064422-04
+1	46906	113563	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:09:00.059294-04	2026-12-02 17:09:00.066832-04
+1	46923	114394	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:26:00.050565-04	2026-12-02 17:26:00.058935-04
+1	46918	114328	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:21:00.057944-04	2026-12-02 17:21:00.065555-04
+1	46911	114208	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:14:00.05162-04	2026-12-02 17:14:00.059852-04
+1	46915	114270	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:18:00.053106-04	2026-12-02 17:18:00.060993-04
+1	46921	114372	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:24:00.077716-04	2026-12-02 17:24:00.085262-04
+1	46916	114296	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:19:00.054382-04	2026-12-02 17:19:00.062657-04
+1	46919	114342	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:22:00.050463-04	2026-12-02 17:22:00.058365-04
+1	46925	114409	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:28:00.05256-04	2026-12-02 17:28:00.060824-04
+1	46922	114380	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:25:00.051085-04	2026-12-02 17:25:00.059528-04
+1	46924	114400	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:27:00.050451-04	2026-12-02 17:27:00.0583-04
+1	46928	114464	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:31:00.062277-04	2026-12-02 17:31:00.069821-04
+1	46927	114443	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:30:00.051797-04	2026-12-02 17:30:00.059546-04
+1	46929	114470	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:32:00.057567-04	2026-12-02 17:32:00.064698-04
+1	46931	114502	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:34:00.052171-04	2026-12-02 17:34:00.059893-04
+1	46932	114508	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:35:00.052907-04	2026-12-02 17:35:00.060447-04
+1	46933	114520	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:36:00.056876-04	2026-12-02 17:36:00.069158-04
+1	46934	114526	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:37:00.049436-04	2026-12-02 17:37:00.057165-04
+1	46935	114534	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:38:00.050351-04	2026-12-02 17:38:00.058141-04
+1	46957	114792	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 18:00:00.051907-04	2026-12-02 18:00:00.059142-04
+1	46936	114555	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:39:00.051983-04	2026-12-02 17:39:00.059541-04
+1	46945	114654	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:48:00.052527-04	2026-12-02 17:48:00.060141-04
+1	46952	114742	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:55:00.052332-04	2026-12-02 17:55:00.060416-04
+1	46937	114561	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:40:00.055631-04	2026-12-02 17:40:00.06339-04
+1	46946	114677	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:49:00.06837-04	2026-12-02 17:49:00.076023-04
+1	46938	114569	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:41:00.049973-04	2026-12-02 17:41:00.058482-04
+1	46958	114799	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 18:01:00.055249-04	2026-12-02 18:01:00.062819-04
+1	46939	114576	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:42:00.049696-04	2026-12-02 17:42:00.056974-04
+1	46953	114751	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:56:00.051488-04	2026-12-02 17:56:00.059454-04
+1	46947	114690	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:50:00.061775-04	2026-12-02 17:50:00.06949-04
+1	46940	114591	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:43:00.052495-04	2026-12-02 17:43:00.064207-04
+1	46941	114614	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:44:00.053483-04	2026-12-02 17:44:00.061356-04
+1	46948	114697	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:51:00.054295-04	2026-12-02 17:51:00.061931-04
+1	46942	114631	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:45:00.052665-04	2026-12-02 17:45:00.060046-04
+1	46954	114757	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:57:00.052826-04	2026-12-02 17:57:00.060814-04
+1	46949	114703	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:52:00.049695-04	2026-12-02 17:52:00.056824-04
+1	46943	114640	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:46:00.066125-04	2026-12-02 17:46:00.074184-04
+1	46959	114815	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 18:02:00.052171-04	2026-12-02 18:02:00.059447-04
+1	46944	114646	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:47:00.069492-04	2026-12-02 17:47:00.077225-04
+1	46950	114714	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:53:00.058106-04	2026-12-02 17:53:00.065702-04
+1	46955	114765	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:58:00.052134-04	2026-12-02 17:58:00.059778-04
+1	46951	114735	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:54:00.05378-04	2026-12-02 17:54:00.061623-04
+1	46956	114785	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 17:59:00.052653-04	2026-12-02 17:59:00.060268-04
+1	46960	114825	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 18:03:00.052657-04	2026-12-02 18:03:00.06062-04
+1	46961	114848	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-02 18:04:00.054207-04	2026-12-02 18:04:00.061796-04
 \.
 
 
@@ -49554,12 +49630,12 @@ COPY public.cat_sistemas (id, str_sistema, str_descripcion, bol_activo, created_
 --
 
 COPY public.tbl_auth_tokens (id, user_id, token, created_at, expires_at, used, str_device_id, str_device_name) FROM stdin;
-932	4	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwidXNlcm5hbWUiOiJuYmFyYXphcnRlIiwiaWF0IjoxNzk2MjQ0MjY1LCJleHAiOjE3OTYyNDc4NjV9.6_Jt6tm-OAEG5wChmwj1yugUYtNJrhVnNH8RgPbsN7g	2026-12-02 16:37:44.814003-04	2026-12-02 17:44:25.998558-04	f	eab1ca69-6717-4d4f-9dc1-728518d2d6b7	Chrome en Linux PC
 862	87	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODcsInVzZXJuYW1lIjoia211amljYSIsImlhdCI6MTc5NTgwMDMyNCwiZXhwIjoxNzk1ODAzOTI0fQ.xxsMqERkIXoag8tjbrQwo7RjD7ND_XVCH5L2roMT67I	2026-11-27 09:44:26.471437-04	2026-11-27 14:25:24.886888-04	f	bf9f3d07-452a-4d0b-975f-fe3f06ecf18d	Edge en Windows PC
 679	94	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTQsInVzZXJuYW1lIjoiaXRhcmF6b25hIiwiaWF0IjoxNzkzODIzNzQ4LCJleHAiOjE3OTM4MjczNDh9.3Po1tHtxiJu7OUaL7e_aLDKUJ3n1So-xzAXiujF5Q6I	2026-11-04 15:48:06.882367-04	2026-11-04 17:22:28.363274-04	f	e77750df-4466-4dfe-92d3-06fb2f40db9d	Edge en macOS
 843	75	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzUsInVzZXJuYW1lIjoiYmdvbnphbGV6IiwiaWF0IjoxNzk1NzE5NTk2LCJleHAiOjE3OTU3MjMxOTZ9.31RxyAwC74kRIyWmn57Vzwz0v-epBo7TNNBDTtDKzqk	2026-11-26 14:57:21.011324-04	2026-11-26 15:59:56.815494-04	f	09390920-e138-4ef6-963b-ac9eeedb0da0	Edge en Windows PC
 818	101	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAxLCJ1c2VybmFtZSI6Inp6YW1icmFubyIsImlhdCI6MTc5NTYzNTc0MSwiZXhwIjoxNzk1NjM5MzQxfQ.Jx7yO9Us8WxhbFXEQwhKmqm4GkkLfwYQn_4N9ssX824	2026-11-25 15:33:05.413194-04	2026-11-25 16:42:21.970137-04	f	7da05eeb-9fd4-4c8a-b3f1-94682e9c24bd	Edge en Windows PC
 814	77	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzcsInVzZXJuYW1lIjoiYWdvbnphbGV6IiwiaWF0IjoxNzk1NjM1NzgzLCJleHAiOjE3OTU2MzkzODN9.HhzlbqCs_VAlRlvsqHZ-jhie8zYamOk75EWkVoIo2_o	2026-11-25 15:09:34.904627-04	2026-11-25 16:43:03.250379-04	f	f956cac5-fe95-4f4d-a654-a6e7fd7b997a	Edge en Windows PC
+934	62	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NjIsInVzZXJuYW1lIjoiYWNhbXBvcyIsImlhdCI6MTc5NjI0Nzg0MiwiZXhwIjoxNzk2MjUxNDQyfQ.Erp7vs6Ferr2FBOKpsGL9z7en4f3QjCoJXiFKjEjer8	2026-12-02 16:51:00.560493-04	2026-12-02 18:44:02.838747-04	f	360f6473-4a6f-4362-8614-760da44e3e05	Chrome en Windows PC
 871	84	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODQsInVzZXJuYW1lIjoiZG1lbmRleiIsImlhdCI6MTc5NTgwNjU5NSwiZXhwIjoxNzk1ODEwMTk1fQ.LtsT-JGqMK6zsxIfvgOxq6oB_HVnN9PRBcmemRR7QWg	2026-11-27 15:09:39.898139-04	2026-11-27 16:09:55.645047-04	f	3db526e2-4741-4421-83c0-6c81c5fcff58	Edge en Windows PC
 868	100	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwLCJ1c2VybmFtZSI6Ind2YXNxdWV6IiwiaWF0IjoxNzk1ODA1MDQ5LCJleHAiOjE3OTU4MDg2NDl9.QCIRTXH73_PSKrGvxCWJ26bggbYVhn7FibZoSbCNAuo	2026-11-27 14:43:41.832499-04	2026-11-27 15:44:09.965639-04	f	fde3c1ea-4628-466d-9907-54592916b62d	Edge en Windows PC
 930	57	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTcsInVzZXJuYW1lIjoiY2Fjb3N0YSIsImlhdCI6MTc5NjI0Mzc3MiwiZXhwIjoxNzk2MjQ3MzcyfQ.pJ6FWHovhT_bVNCauzrFDaqrYhijgOT98xfZeOGEA6E	2026-12-02 14:57:05.083026-04	2026-12-02 17:36:12.789314-04	f	258e7df7-9a9b-4e7b-aa1e-188ef217fb76	Chrome en Windows PC
@@ -49567,12 +49643,12 @@ COPY public.tbl_auth_tokens (id, user_id, token, created_at, expires_at, used, s
 910	74	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsInVzZXJuYW1lIjoiZWdpbCIsImlhdCI6MTc5NjEzODk5MywiZXhwIjoxNzk2MTQyNTkzfQ.y0GUHvDrnyiMMe3ZY564Xr9AVrPdFFK5UhJ9wTFifHQ	2026-12-01 11:29:50.082884-04	2026-12-01 12:29:53.831856-04	f	b3e23522-c190-46d1-8614-e330a78b4a29	Edge en Windows PC
 836	83	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODMsInVzZXJuYW1lIjoiaG1hcmluIiwiaWF0IjoxNzk1NzE2OTAwLCJleHAiOjE3OTU3MjA1MDB9.2IWAH3by2Ajk-jW-HPEPiqBme8FkxO5OrFInyXI6y-g	2026-11-26 14:11:19.353625-04	2026-11-26 15:15:00.161338-04	f	d086b02b-496a-437b-a355-7c49d6e49d06	Edge en Windows PC
 922	80	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODAsInVzZXJuYW1lIjoiemxpbmFyZXMiLCJpYXQiOjE3OTYyMjMzMTYsImV4cCI6MTc5NjIyNjkxNn0.3gRtFBd4_U41aQjsdfBoRocrBeVrYAOn_N7Wp2dYluc	2026-12-02 08:31:31.681572-04	2026-12-02 11:55:16.991378-04	f	5874bbef-7447-444b-95f7-48e4d771b469	Edge en Windows PC
+936	4	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwidXNlcm5hbWUiOiJuYmFyYXphcnRlIiwiaWF0IjoxNzk2MjQ4ODc3LCJleHAiOjE3OTYyNTI0Nzd9.6BgL_xmym0ODDPoQfsI9Fide0IVrPn8bknDdUoF8ZzM	2026-12-02 17:33:41.201092-04	2026-12-02 19:01:17.41064-04	f	1d32a4d2-a297-46d9-8f23-df89430b4a45	Chrome en Linux PC
 841	79	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzksInVzZXJuYW1lIjoiY2xldmVsIiwiaWF0IjoxNzk1NzE5NjEzLCJleHAiOjE3OTU3MjMyMTN9.2IACPFQmT2lLdwexEvuiRY19zJYQHF3Fo3AGFA3o4ps	2026-11-26 14:56:45.686885-04	2026-11-26 16:00:13.526045-04	f	54bba727-837f-44ff-87f5-6959a8d871eb	Edge en Windows PC
 833	72	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzIsInVzZXJuYW1lIjoieWZlcnJlciIsImlhdCI6MTc5NTcxMzAyMSwiZXhwIjoxNzk1NzE2NjIxfQ.ctKRzt4FP2ibQ6eJDeEQV-rCaH4pD_wCIKpjts2Da6s	2026-11-26 13:10:21.61855-04	2026-11-26 14:10:21.919986-04	f	6bfae977-8331-48f7-a7a0-58cb36a3cf31	Chrome en Windows PC
 850	98	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTgsInVzZXJuYW1lIjoiY3ZhbGRvc3BpbiIsImlhdCI6MTc5NTcyMTY2NCwiZXhwIjoxNzk1NzI1MjY0fQ.F8UufP_bNGv-EiJC6c98yJ8AR6wsmrnBpnNsIPG_keE	2026-11-26 15:34:14.99423-04	2026-11-26 16:34:24.756878-04	f	9905583d-73ee-4cae-b2af-4bd0a2cbb117	Edge en Windows PC
-933	62	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NjIsInVzZXJuYW1lIjoiYWNhbXBvcyIsImlhdCI6MTc5NjI0Mzk5NywiZXhwIjoxNzk2MjQ3NTk3fQ.uIkJqrhKbmiOqp8IeXHOpvnUI5-TKrw41MX9vVx45bM	2026-12-02 16:39:42.946246-04	2026-12-02 17:39:57.864936-04	f	959697a6-2a96-4afc-8dfc-01e5c5372164	Chrome en Windows PC
-925	2	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJ5amFyYW1pbGxvIiwiaWF0IjoxNzk2MjQ0MjYyLCJleHAiOjE3OTYyNDc4NjJ9.Qy1fuvjEHbG9EwH8vkkr3OuauRfnZLncBGVjbWnzgYY	2026-12-02 09:06:52.447254-04	2026-12-02 17:44:22.98014-04	f	a63db2c7-2951-44d3-88f8-f3619c71bb29	Edge en Windows PC
-931	71	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzEsInVzZXJuYW1lIjoiYWZlcm5hbmRleiIsImlhdCI6MTc5NjI0MjAxNiwiZXhwIjoxNzk2MjQ1NjE2fQ.3t6M3U6xmuFUx6yqj2xQPGhQvnBxIv9yfsdaScWwmS0	2026-12-02 15:26:59.92222-04	2026-12-02 17:06:56.708313-04	f	53fb0775-60dc-4129-93b3-0e254dcdf86a	Edge en Windows PC
+925	2	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJ5amFyYW1pbGxvIiwiaWF0IjoxNzk2MjQ0OTEyLCJleHAiOjE3OTYyNDg1MTJ9.IFA31dlufF2LYrnWFO61N_f3eGDB0u5e1b9tWnkQMxk	2026-12-02 09:06:52.447254-04	2026-12-02 17:55:12.844584-04	f	a63db2c7-2951-44d3-88f8-f3619c71bb29	Edge en Windows PC
+935	71	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzEsInVzZXJuYW1lIjoiYWZlcm5hbmRleiIsImlhdCI6MTc5NjI0Njg5NiwiZXhwIjoxNzk2MjUwNDk2fQ.gXUpeUvdK4-S1yS1b8vvrynOt-aCQcHoss5H3HZZ2tY	2026-12-02 17:28:08.118852-04	2026-12-02 18:28:16.273051-04	f	156f6b21-fa68-418a-94c2-fc4e14959103	Edge en Windows PC
 923	81	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODEsInVzZXJuYW1lIjoiZG1hbnJpcXVlIiwiaWF0IjoxNzk2MjMzNjg5LCJleHAiOjE3OTYyMzcyODl9.xqym291PCJZNrp2q8RHuf1aKgABm33xHQyBE_bJ-abM	2026-12-02 08:58:22.311984-04	2026-12-02 14:48:09.368309-04	f	b404b1b7-929b-453f-bdc4-d79d326b5880	Edge en Windows PC
 \.
 
@@ -49670,13 +49746,13 @@ COPY public.tbl_usuarios (id, departamento_id, str_cedula, str_nombre, str_apell
 63	6	20674807	Luis Enrique	Castillo Marquez	lcastillo@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-23 19:39:20.680409-04	\N	\N	lcastillo	\N	\N	2026-11-23 22:46:30.713766
 58	2	18935045	Felneyry Coromoto	Barreto Bastidas	fbarreto@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-19 12:52:06.613889-04	\N	\N	fbarrteto	\N	\N	2026-10-19 12:54:49.857255
 77	2	17962449	Adys Maria	Gonzalez Velasquez	agonzalez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-23 20:41:21.599068-04	\N	\N	agonzalez	\N	\N	2026-11-25 15:09:34.90807
+62	5	29571871	Albert	Campos	acampos@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:40:29.984515-04	\N	\N	acampos	\N	\N	2026-12-02 16:51:00.563263
 101	3	21436685	Zaidi Raida	Zambrano Aranguren	zzambrano@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:51:27.482944-04	\N	\N	zzambrano	\N	\N	2026-11-25 15:33:05.416643
 1	1	00000000	Admin	Mercosur	sistemasmcdb@mercosur.com.ve	$2a$10$0N9CZGs3cq1pMUMt/vOa7e0/TdWyd1ziWgs3zMQC4BvC4PykCLoDW	t	2026-09-10 13:13:24.007018-04	2026-10-01 11:49:40.344834-04	\N	\N	admin	\N	\N	2026-11-26 11:35:16.123763
 102	5	32061634	Cladimar	Zambrano	czambrano@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-11 16:00:09.841711-04	\N	\N	czambrano	\N	\N	2026-12-02 13:23:52.928009
 72	5	31269090	Yetsimar	Ferrer	yferrer@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:43:50.827516-04	\N	\N	yferrer	\N	\N	2026-11-26 13:10:21.623935
-62	5	29571871	Albert	Campos	acampos@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:40:29.984515-04	\N	\N	acampos	\N	\N	2026-12-02 16:39:42.970705
+71	5	32784457	Andrea	Fernandez	afernandez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-15 14:24:30.693956-04	\N	\N	afernandez	\N	\N	2026-12-02 17:28:08.122722
 3	1	28099437	Miguel	Millan	mmillan@mercosur.com.ve	\N	t	2026-10-01 13:14:55.835451-04	2026-10-14 13:33:59.501217-04	\N	\N	mmillan	\N	\N	2026-12-02 09:25:58.224621
-4	1	16379712	Neel Ezequiel	Barazarte Aché	nbarazarte@mercosur.com.ve	\N	t	2026-10-01 14:51:25.418478-04	2026-10-09 21:12:50.402422-04	\N	\N	nbarazarte	\N	\N	2026-12-02 16:37:44.81758
 87	9	23681821	Krisbell Andreina	Mujica Sandia	kmujica@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:48:36.408476-04	\N	\N	kmujica	\N	\N	2026-11-27 09:44:26.473975
 83	8	15327214	Yuhaney Del Carmen	Marin Santana	ymarin@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-26 14:10:26.014692-04	\N	\N	hmarin	\N	\N	2026-11-26 14:11:19.356794
 65	5	31758735	Moises	Chacon	mchacon@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-18 16:44:48.041433-04	\N	\N	mchacon	\N	\N	2026-12-01 08:46:42.169954
@@ -49695,7 +49771,7 @@ COPY public.tbl_usuarios (id, departamento_id, str_cedula, str_nombre, str_apell
 105	7	V-12345678	Andreina	Calderon	acalderon@mercosur.com.ve	\N	t	2026-11-04 15:56:01.529084-04	2026-11-04 15:56:01.529084-04	\N	\N	acalderon	\N	\N	2026-11-30 16:25:28.330923
 61	5	13409801	Helianta	Blanco	hblanco@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-18 20:13:17.191674-04	\N	\N	hblanco	\N	\N	2026-12-02 10:47:46.118559
 84	7	31082497	Deikerlyn Paola	Mendez Guevara	pmendez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-27 15:09:02.767433-04	\N	\N	dmendez	\N	\N	2026-11-27 15:09:39.899893
-71	5	32784457	Andrea	Fernandez	afernandez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-15 14:24:30.693956-04	\N	\N	afernandez	\N	\N	2026-12-02 15:26:59.926068
+4	1	16379712	Neel Ezequiel	Barazarte Aché	nbarazarte@mercosur.com.ve	\N	t	2026-10-01 14:51:25.418478-04	2026-10-09 21:12:50.402422-04	\N	\N	nbarazarte	\N	\N	2026-12-02 17:33:41.205516
 81	5	29637599	Dayerling	Manrique	dmanrique@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-03 09:43:05.809756-04	\N	\N	dmanrique	\N	\N	2026-12-02 08:58:22.315593
 70	7	21070944	Elvis Alexis	Duran Kroger	eduran@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:42:34.193966-04	\N	\N	eduran	\N	\N	2026-11-30 16:35:12.636702
 68	2	30180999	Mariangel Fara	Delgado Salazar	mdelgado@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-23 20:42:13.374346-04	\N	\N	mdelgado	\N	\N	2026-12-01 15:28:07.144956
@@ -50063,6 +50139,9 @@ COPY tickets.tbl_alertas (id, caso_id, usuario_id, str_tipo_alerta, str_mensaje,
 54	45	94	ASIGNACION	Se te ha asignado el ticket: [MEPTK-20261202-013] PIN 	f	2026-12-02 16:04:13.650849-04	\N
 55	45	4	ASIGNACION	Se te ha reasignado el ticket: [MEPTK-20261202-013] PIN 	f	2026-12-02 16:44:05.640794-04	\N
 56	45	2	ASIGNACION	Se te ha reasignado el ticket: [MEPTK-20261202-013] PIN 	f	2026-12-02 16:45:32.883533-04	\N
+57	46	62	ASIGNACION	Se te ha asignado el ticket: [MEPTK-20261202-014] Prueba TI	f	2026-12-02 16:49:44.170115-04	\N
+58	47	62	ASIGNACION	Se te ha asignado el ticket: [MEPTK-20261202-015] Renovación de certificado ProCert	f	2026-12-02 17:42:48.205008-04	\N
+59	47	4	ASIGNACION	Se te ha reasignado el ticket: [MEPTK-20261202-015] Renovación de certificado ProCert	f	2026-12-02 17:52:36.406839-04	\N
 \.
 
 
@@ -84491,7 +84570,6 @@ COPY tickets.tbl_clientes_naturales (id, str_cedula, str_nombre, str_apellido, s
 33862	v26510160	beyker david	herrera lopez	04242060365	beykerherrera7@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
 33863	v26510225	gabriel jose	silva itriago	04122067886	gabrieljose.silva99@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
 33864	v26510385	jorge alberto	contreras  perez	04149566041	ccsdominicana@gmail.com	["gestion", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
-33865	v26510403	luis ignacio	espinoza jimenez	04242329785	luisespinoza0218@gmail.com	["gestion", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
 33866	v26510608	jose  daniel	garcia  diaz	04140278990	josesailov@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
 33867	v26510782	gabriel enrique	desantis ottati	04140211991	gabods16@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
 33868	v26511375	luis jose	jerez castillo	04128888085	luissherry20@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063
@@ -104125,6 +104203,7 @@ COPY tickets.tbl_clientes_naturales (id, str_cedula, str_nombre, str_apellido, s
 31714	v25545567	nayoret  nayorka	rivas  romero	04124476871	nayorivas2@gmail.com	["gestion", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-12-02 13:36:34.300223
 19177	v18270234	luis angel	aviles hernandez	04129280729	avilesluisangel87@gmail.com	["gestion", "v2", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-12-02 13:38:03.338958
 2802	v11604426	jenny coromoto	borrero olivier	04141150703	jenny.borrero22@gmail.com	["gestion", "v2", "portal"]	2026-12-02 10:53:59.633174	2026-11-23 09:12:52.062063	2026-12-02 16:04:13.650849
+33865	v26510403	luis ignacio	espinoza jimenez	04242329785	luisespinoza0218@gmail.com	["gestion", "portal"]	2026-11-23 09:12:52.062063	2026-11-23 09:12:52.062063	2026-12-02 17:42:48.205008
 \.
 
 
@@ -104139,7 +104218,7 @@ COPY tickets.tbl_secuencias_tickets (int_anio, int_mes, int_dia, int_ultimo_secu
 2026	11	27	10
 2026	11	30	11
 2026	12	1	4
-2026	12	2	13
+2026	12	2	15
 \.
 
 
@@ -104189,12 +104268,14 @@ COPY tickets.tbl_tickets (id, str_ticket, cliente_id, creador_agente_id, cierre_
 37	MEPTK-20261202-005	30588	80	80	5	42	14	22	1	Compra de acciones Alz.b	<p>Cliente indica no poder comprar acciones de Alz.b, gestionado exitosamente.</p>	72	2026-12-02 10:26:23.048-04	2026-12-02 10:26:22.991378-04	2026-12-02 10:26:22.991378-04	\N	\N	\N	80	25	2026-12-05 10:26:23.048-04	\N	0	\N	\N	0m	\N
 36	MEPTK-20261202-004	52668	80	57	1	46	15	22	2	Reiniciar PIN de Firma	<p>Esta persona olvidó el PIN de firma, por favor reiniciarlo para que pueda firmar y enviar su ficha.</p>	24	2026-12-02 10:54:18.909-04	2026-12-02 10:07:38.54848-04	2026-12-02 10:54:18.904097-04	\N	\N	\N	57	25	2026-12-03 10:07:38.578-04	\N	0.00	\N	\N	46m	\N
 45	MEPTK-20261202-013	2802	71	2	1	46	15	22	2	PIN 	<p>Cliente esta devuelto y no recuerda su PIN </p><p>￼</p>	24	2026-12-02 16:45:32.89-04	2026-12-02 16:04:13.650849-04	2026-12-02 16:45:32.883533-04	\N	\N	\N	2	25	2026-12-03 16:04:13.682-04	\N	1.45	\N	\N	41m	\N
-39	MEPTK-20261202-007	50439	61	\N	1	11	16	19	1	Cédula No Reconocida	<p>Incidencia en el OnBoarding, al momento de las personas intentar cargar la foto de su Cédula el sistema le arroja el siguiente mensaje Cédula No Reconocida.</p>	6	\N	2026-12-02 11:35:06.804221-04	2026-12-02 11:42:04.384033-04	\N	\N	\N	4	25	2026-12-02 17:35:06.833-04	\N	0.00	2026-12-02 11:42:04.385	\N		\N
 40	MEPTK-20261202-008	14057	102	102	5	43	14	22	1	Información sobre el registro de menores de edad 	<p>El cliente se contactó por whatsApp para obtener información sobre un registro de su hijo menor de edad </p>	72	2026-12-02 13:32:46.904-04	2026-12-02 13:32:46.874211-04	2026-12-02 13:32:46.874211-04	\N	\N	\N	102	25	2026-12-05 13:32:46.903-04	\N	0	\N	\N	0m	\N
 41	MEPTK-20261202-009	37385	102	102	5	42	14	22	1	Información sobre tiempo de liquidación de sus acciones 	<p>Información sobre sus acciones del BNC </p>	72	2026-12-02 13:34:20.639-04	2026-12-02 13:34:20.611677-04	2026-12-02 13:34:20.611677-04	\N	\N	\N	102	25	2026-12-05 13:34:20.639-04	\N	0	\N	\N	0m	\N
 42	MEPTK-20261202-010	48264	102	102	5	42	14	22	1	Fondos bloqueados 	<p>La persona no entendía el motivo de su bloqueo de fondos, se le explicó </p>	72	2026-12-02 13:35:37.658-04	2026-12-02 13:35:37.631013-04	2026-12-02 13:35:37.631013-04	\N	\N	\N	102	25	2026-12-05 13:35:37.658-04	\N	0	\N	\N	0m	\N
 43	MEPTK-20261202-011	31714	102	102	5	43	14	22	4	Información sobre un traspaso 	<p>Solicitó información sobre su traspaso de acciones </p>	72	2026-12-02 13:36:34.326-04	2026-12-02 13:36:34.300223-04	2026-12-02 13:36:34.300223-04	\N	\N	\N	102	25	2026-12-05 13:36:34.326-04	\N	0	\N	\N	0m	\N
 44	MEPTK-20261202-012	19177	102	102	5	43	14	22	1	Actualización en la CVV 	<p>Información sobre su estatus en la CVV</p>	72	2026-12-02 13:38:03.365-04	2026-12-02 13:38:03.338958-04	2026-12-02 13:38:03.338958-04	\N	\N	\N	102	25	2026-12-05 13:38:03.365-04	\N	0	\N	\N	0m	\N
+46	MEPTK-20261202-014	\N	2	2	5	49	14	22	\N	Prueba TI	<p>Validación.</p>	72	2026-12-02 16:51:19.853-04	2026-12-02 16:49:44.170115-04	2026-12-02 16:51:19.849708-04	\N	\N	\N	62	24	2026-12-05 16:49:44.173-04	\N	0.00	\N	\N	1m	\N
+39	MEPTK-20261202-007	50439	61	\N	1	11	16	37	1	Cédula No Reconocida	<p>Incidencia en el OnBoarding, al momento de las personas intentar cargar la foto de su Cédula el sistema le arroja el siguiente mensaje Cédula No Reconocida.</p>	6	\N	2026-12-02 11:35:06.804221-04	2026-12-02 17:36:00.056949-04	\N	\N	\N	4	25	2026-12-02 17:35:06.833-04	\N	0.00	2026-12-02 11:42:04.385	\N		\N
+47	MEPTK-20261202-015	33865	62	\N	1	8	15	18	1	Renovación de certificado ProCert	<p>Solicito renovación de certificado en ProCert para firma de órdenes pendientes</p>	24	\N	2026-12-02 17:42:48.205008-04	2026-12-02 17:52:36.406839-04	\N	\N	\N	4	25	2026-12-03 17:42:48.236-04	\N	0.00	2026-12-02 17:52:36.409	\N		\N
 \.
 
 
@@ -104226,6 +104307,8 @@ COPY tickets.tbl_tickets_bitacora (id, ticket_id, usuario_id, str_comentario, cr
 26	38	3	<p>Se corrigio el problema en el sistema de la lectura de el documento de identidad del cliente.  Porfavor apoyarlo en su registro nuevamente</p>	2026-12-02 14:26:24.777158-04
 27	45	4	<p>Saludos, por favor contacta al cliente y entregale esta clave temporal: <strong>619434f4526a</strong> confirmame que haya podido ingresar para poder cerrar el caso, mantendre en espera por el cliente este ticket</p>	2026-12-02 16:44:05.640794-04
 28	45	2	<p>Gestionado.</p>	2026-12-02 16:45:32.883533-04
+29	46	2	<p>￼</p>	2026-12-02 16:51:19.849708-04
+30	47	4	<p>Contacta al cliente y dile que pruebe por favor</p>	2026-12-02 17:52:36.406839-04
 \.
 
 
@@ -104244,7 +104327,7 @@ SELECT pg_catalog.setval('cron.jobid_seq', 1, true);
 -- Name: runid_seq; Type: SEQUENCE SET; Schema: cron; Owner: postgres
 --
 
-SELECT pg_catalog.setval('cron.runid_seq', 46885, true);
+SELECT pg_catalog.setval('cron.runid_seq', 46961, true);
 
 
 --
@@ -104325,7 +104408,7 @@ SELECT pg_catalog.setval('public.cat_departamentos_id_seq', 11, true);
 -- Name: tbl_auth_tokens_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.tbl_auth_tokens_id_seq', 933, true);
+SELECT pg_catalog.setval('public.tbl_auth_tokens_id_seq', 936, true);
 
 
 --
@@ -104469,7 +104552,7 @@ SELECT pg_catalog.setval('tickets.cat_sla_configuracion_id_seq', 4, true);
 -- Name: tbl_alertas_id_seq; Type: SEQUENCE SET; Schema: tickets; Owner: postgres
 --
 
-SELECT pg_catalog.setval('tickets.tbl_alertas_id_seq', 56, true);
+SELECT pg_catalog.setval('tickets.tbl_alertas_id_seq', 59, true);
 
 
 --
@@ -104496,7 +104579,7 @@ SELECT pg_catalog.setval('tickets.tbl_clientes_naturales_id_seq', 53211, true);
 -- Name: tbl_tickets_bitacora_id_seq; Type: SEQUENCE SET; Schema: tickets; Owner: postgres
 --
 
-SELECT pg_catalog.setval('tickets.tbl_tickets_bitacora_id_seq', 28, true);
+SELECT pg_catalog.setval('tickets.tbl_tickets_bitacora_id_seq', 30, true);
 
 
 --
@@ -104505,7 +104588,7 @@ SELECT pg_catalog.setval('tickets.tbl_tickets_bitacora_id_seq', 28, true);
 -- Name: tbl_tickets_id_seq; Type: SEQUENCE SET; Schema: tickets; Owner: postgres
 --
 
-SELECT pg_catalog.setval('tickets.tbl_tickets_id_seq', 45, true);
+SELECT pg_catalog.setval('tickets.tbl_tickets_id_seq', 47, true);
 
 
 --
@@ -105310,11 +105393,11 @@ ALTER TABLE ONLY tickets.tbl_tickets
     ADD CONSTRAINT tbl_tickets_tipo_ticket_id_fkey FOREIGN KEY (tipo_ticket_id) REFERENCES public.cat_datos_maestros(id);
 
 
--- Completed on 2026-12-02 16:48:35 -04
+-- Completed on 2026-12-02 18:05:03 -04
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict PnxF6iKTMucW3rKSXEevusBEXgXXICYrnyBe9rRoW1SfNInmJdgwTRCMaaKASvy
+\unrestrict nshA4EuHPP4raH9dhDyan080Phj6DLsjIZTwusM0PQTYrsW7Nf9EJMH9oCzGjVk
 
