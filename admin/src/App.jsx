@@ -26,7 +26,7 @@ import Dashboard from "./pages/systems/admin/dashboard";
 
 //rrhh:
 import Dashboardrrhh from "./pages/systems/rrhh/dashboardRrhh";
-import CrearFicha from "./pages/systems/rrhh/crearFicha";
+import NuevoIngreso from "./pages/systems/rrhh/nuevoIngreso";
 import MiFicha from "./pages/systems/rrhh/miFicha";
 import Empleados from "./pages/systems/rrhh/empleados";
 
@@ -395,8 +395,8 @@ function App() {
             {/* Subruta 1: Empleados */}
             <Route path="empleados" element={<Empleados />} />
 
-            {/* Subruta 2: Crear Ficha */}
-            <Route path="crear-ficha" element={<CrearFicha />} />
+            {/* Subruta 2: Nuevo Ingreso */}
+            <Route path="nuevo-ingreso" element={<NuevoIngreso />} />
 
             {/* Subruta 3: Mi Ficha */}
             <Route path="miFicha" element={<MiFicha />} />

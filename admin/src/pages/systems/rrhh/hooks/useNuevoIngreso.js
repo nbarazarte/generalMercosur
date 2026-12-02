@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export const useCrearFicha = () => {
+export const useNuevoIngreso = () => {
   const [activeTab, setActiveTab] = useState("identificacion");
   const [errors, setErrors] = useState({});
 
@@ -41,6 +41,7 @@ export const useCrearFicha = () => {
     f_nacimiento: "",
     genero: "",
     correo: "",
+    correoPersonal: "",
     tlf_celular: "",
     tlf_contacto: "",
     direccion: "",
@@ -159,6 +160,16 @@ export const useCrearFicha = () => {
     } else if (!/\S+@\S+\.\S+/.test(form.correo)) {
       newErrors.correo = "Correo inválido.";
     }
+
+    /*if (!form.correoPersonal.trim()) {
+      newErrors.correoPersonal = "El correo personal es obligatorio.";
+    } else if (!/\S+@\S+\.\S+/.test(form.correoPersonal)) {
+      newErrors.correoPersonal = "correo personal inválido.";
+    }*/
+
+
+
+
     if (!form.tlf_celular.trim()) newErrors.tlf_celular = "Celular obligatorio.";
     if (!form.direccion.trim()) newErrors.direccion = "La dirección es obligatoria.";
 
@@ -174,7 +185,7 @@ export const useCrearFicha = () => {
   const handleSubmit = (e) => {
     if (e) e.preventDefault();
     if (!validateForm()) {
-      if (!form.nombre || !form.apellido || !form.cedula || !form.correo) {
+      if (!form.nombre || !form.apellido || !form.cedula || !form.correo || !form.genero || !form.f_nacimiento || !form.tlf_celular) {
         setActiveTab("identificacion");
       }
       alert("Por favor corrija los errores de validación antes de continuar.");

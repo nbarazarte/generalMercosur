@@ -1,6 +1,6 @@
 import SystemLayout from "../../layouts/SystemLayout";
 import { DynamicIcon } from "../../../components/IconCatalog";
-import { useCrearFicha } from "./hooks/useCrearFicha";
+import { useNuevoIngreso } from "./hooks/useNuevoIngreso";
 
 /* ====== PESTAÑAS CONFIGURADAS ====== */
 const TABS = [
@@ -10,7 +10,7 @@ const TABS = [
   { id: "documentos", label: "Doc. Legales & Soportes", icon: "FiFileText" },
 ];
 
-export default function CrearFicha() {
+export default function NuevoIngreso() {
   const {
     activeTab,
     setActiveTab,
@@ -29,10 +29,10 @@ export default function CrearFicha() {
     handleFileUpload,
     handleFileRemove,
     handleSubmit,
-  } = useCrearFicha();
+  } = useNuevoIngreso();
 
   return (
-    <SystemLayout identificacion="Mi Expediente" opcionMenu="Crear ficha">
+    <SystemLayout identificacion="Mi Expediente" opcionMenu="Nuevo Ingreso">
       <div
         style={{
           fontFamily: "var(--font-sans, system-ui, sans-serif)",
@@ -138,7 +138,7 @@ export default function CrearFicha() {
                   Datos Personales
                 </h3>
 
-                {/* FILA 1: NOMBRE, APELLIDO, CÉDULA, FECHA NACIMIENTO */}
+                {/* FILA 1: CÉDULA, NOMBRE, APELLIDO, FECHA NACIMIENTO */}
                 <div
                   style={{
                     display: "grid",
@@ -146,6 +146,11 @@ export default function CrearFicha() {
                     gap: 16,
                   }}
                 >
+                  <div className="field">
+                    <label>Cédula *</label>
+                    <input className="inp" id="cedula" value={form.cedula} onChange={handleChange} placeholder="V-00.000.000" />
+                    {errors.cedula && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.cedula}</span>}
+                  </div>
                   <div className="field">
                     <label>Nombre *</label>
                     <input className="inp" id="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombres" />
@@ -157,18 +162,13 @@ export default function CrearFicha() {
                     {errors.apellido && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.apellido}</span>}
                   </div>
                   <div className="field">
-                    <label>Cédula *</label>
-                    <input className="inp" id="cedula" value={form.cedula} onChange={handleChange} placeholder="V-00.000.000" />
-                    {errors.cedula && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.cedula}</span>}
-                  </div>
-                  <div className="field">
                     <label>Fecha Nacimiento *</label>
                     <input type="date" className="inp" id="f_nacimiento" value={form.f_nacimiento} onChange={handleChange} />
                     {errors.f_nacimiento && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.f_nacimiento}</span>}
                   </div>
                 </div>
 
-                {/* FILA 2: GÉNERO, CORREO, TLF CELULAR, TLF CONTACTO */}
+                {/* FILA 2: GÉNERO, CORREO INSTITUCIONAL, CORREO PERSONAL, TLF CELULAR */}
                 <div
                   style={{
                     display: "grid",
@@ -192,20 +192,34 @@ export default function CrearFicha() {
                     {errors.correo && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.correo}</span>}
                   </div>
                   <div className="field">
+                    <label>Correo Personal *</label>
+                    <input type="email" className="inp" id="correoPersonal" value={form.correoPersonal} onChange={handleChange} placeholder="ejemplo@correoPersonal.com" />
+                    {errors.correoPersonal && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.correoPersonal}</span>}
+                  </div>
+                  <div className="field">
                     <label>Tlf Celular *</label>
                     <input className="inp" id="tlf_celular" value={form.tlf_celular} onChange={handleChange} placeholder="0412-0000000" />
                     {errors.tlf_celular && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.tlf_celular}</span>}
                   </div>
+                </div>
+
+                {/* FILA 3: TLF CONTACTO Y DIRECCIÓN HABITACIÓN */}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 3fr",
+                    gap: 16,
+                  }}
+                >
                   <div className="field">
                     <label>Tlf Contacto</label>
                     <input className="inp" id="tlf_contacto" value={form.tlf_contacto} onChange={handleChange} placeholder="0212-0000000" />
                   </div>
-                </div>
-
-                <div className="field">
-                  <label>Dirección Habitación *</label>
-                  <textarea className="inp" id="direccion" rows={2} value={form.direccion} onChange={handleChange} placeholder="Dirección completa" />
-                  {errors.direccion && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.direccion}</span>}
+                  <div className="field">
+                    <label>Dirección Habitación *</label>
+                    <input className="inp" id="direccion" value={form.direccion} onChange={handleChange} placeholder="Dirección completa" />
+                    {errors.direccion && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.direccion}</span>}
+                  </div>
                 </div>
               </div>
             )}
