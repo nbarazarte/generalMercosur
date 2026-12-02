@@ -380,7 +380,7 @@ router.get("/departamentos", async (req, res) => {
 router.get("/departamentos-usuarios", async (req, res) => {
   try {
     const queryDept = `SELECT id, str_nombre, str_descripcion FROM public.cat_departamentos ORDER BY str_nombre ASC;`;
-    const queryUsers = `SELECT id, departamento_id, str_nombre, str_apellido, str_email, bol_activo FROM public.tbl_usuarios WHERE bol_activo = true ORDER BY str_nombre ASC;`;
+    const queryUsers = `SELECT id, departamento_id, str_nombre, str_apellido, str_email, bol_activo FROM public.tbl_usuarios WHERE bol_activo = true AND id <> 1 ORDER BY str_nombre ASC;`;
     const [resDept, resUsers] = await Promise.all([
       pool.query(queryDept),
       pool.query(queryUsers),
