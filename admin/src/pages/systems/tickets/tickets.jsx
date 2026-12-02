@@ -119,8 +119,8 @@ export default function Tickets() {
       color: "#EC4899",
     },
     {
-      titulo: "Pendiente de Usuario",
-      valor: conteoKpi["Pendiente de Usuario"] || 0,
+      titulo: "Esperando Cliente",
+      valor: conteoKpi["Esperando Cliente"] || 0,
       icono: "FiUser",
       color: "#F59E0B",
     },
