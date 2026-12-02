@@ -705,8 +705,8 @@ export function useTickets() {
       "En Progreso": 0,
       Cerrado: 0,
       Cancelado: 0,
-      "Pendiente de Usuario": 0,
-      "En Espera Proveedor": 0,
+      "Esperando Cliente": 0,
+      "Esperando Proveedor": 0,
       porVencer: 0,
     };
     const ahora = new Date();
