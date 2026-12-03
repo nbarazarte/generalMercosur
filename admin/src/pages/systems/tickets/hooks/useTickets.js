@@ -580,6 +580,24 @@ export function useTickets() {
     ticketsFiltrados.length,
   );
 
+  const formatearTiempoPausa = (minutosPausa) => {
+    if (!(Number(minutosPausa) > 0)) return "";
+
+    const totalSegundos = Math.round(Number(minutosPausa) * 60);
+    const dias = Math.floor(totalSegundos / (60 * 60 * 24));
+    const horas = Math.floor((totalSegundos % (60 * 60 * 24)) / (60 * 60));
+    const minutos = Math.floor((totalSegundos % (60 * 60)) / 60);
+    const segundos = totalSegundos % 60;
+
+    const partes = [];
+    if (dias > 0) partes.push(`${dias}d`);
+    if (horas > 0) partes.push(`${horas}h`);
+    if (minutos > 0) partes.push(`${minutos}m`);
+    if (segundos > 0 || partes.length === 0) partes.push(`${segundos}s`);
+
+    return `${partes.join(" ")}`;
+  };
+
   const exportarExcel = () => {
     if (ticketsFiltrados.length === 0) {
       showToast(
@@ -645,6 +663,16 @@ export function useTickets() {
         ? `${t.asignado_nombre} ${t.asignado_apellido || ""}`.trim()
         : "Sin asignar";
 
+      const slaTexto = t.int_sla ? `${t.int_sla} hrs` : "";
+      const pausaTexto = formatearTiempoPausa(t.int_minutos_pausa);
+      /* const columnaMinutosPausa = pausaTexto
+        ? `${t.int_minutos_pausa} ${pausaTexto}`
+        : (t.int_minutos_pausa ?? ""); */
+
+      const columnaMinutosPausa = pausaTexto
+        ? `${pausaTexto}`
+        : (t.int_minutos_pausa ?? "");
+
       filasCsv.push([
         t.str_ticket || "",
         t.str_asunto || "",
@@ -662,8 +690,8 @@ export function useTickets() {
         t.dmt_fecha_vencimiento_sla
           ? formatearTextoFecha(t.dmt_fecha_vencimiento_sla)
           : "",
-        t.int_sla ? `${t.int_sla} hrs` : "",
-        t.int_minutos_pausa,
+        slaTexto,
+        columnaMinutosPausa,
         t.departamento_nombre || "",
         asignado,
         t.tiempo_resolucion || "En curso",
@@ -692,7 +720,6 @@ export function useTickets() {
 
     showToast("Exportación de tickets exitosa.", "success");
   };
-
   const exportarExcelTicketsAdminYMep = () => {
     showToast("Exportación de tickets exitosa.", "success");
   };
