@@ -542,6 +542,7 @@ export default function Tickets() {
                         <td style={{ fontSize: 11 }}>
                           {formatearFechaHora(t.dmt_fecha_cierre)}
                         </td>
+
                         <td
                           style={{ textAlign: "center", whiteSpace: "nowrap" }}
                         >
@@ -560,17 +561,41 @@ export default function Tickets() {
                             }}
                           >
                             {t.int_sla ? `${t.int_sla} hrs` : "—"}
-                            {t.int_minutos_pausa > 0 && (
-                              <span
-                                style={{
-                                  fontSize: "10px",
-                                  fontWeight: 500,
-                                  opacity: 0.85,
-                                }}
-                              >
-                                (+{t.int_minutos_pausa} min)
-                              </span>
-                            )}
+                            {Number(t.int_minutos_pausa) > 0 &&
+                              (() => {
+                                const totalSegundos = Math.round(
+                                  Number(t.int_minutos_pausa) * 60,
+                                );
+                                const dias = Math.floor(
+                                  totalSegundos / (60 * 60 * 24),
+                                );
+                                const horas = Math.floor(
+                                  (totalSegundos % (60 * 60 * 24)) / (60 * 60),
+                                );
+                                const minutos = Math.floor(
+                                  (totalSegundos % (60 * 60)) / 60,
+                                );
+                                const segundos = totalSegundos % 60;
+
+                                const partes = [];
+                                if (dias > 0) partes.push(`${dias}d`);
+                                if (horas > 0) partes.push(`${horas}h`);
+                                if (minutos > 0) partes.push(`${minutos}m`);
+                                if (segundos > 0 || partes.length === 0)
+                                  partes.push(`${segundos}s`);
+
+                                return (
+                                  <span
+                                    style={{
+                                      fontSize: "10px",
+                                      fontWeight: 500,
+                                      opacity: 0.85,
+                                    }}
+                                  >
+                                    ({partes.join(" ")} pausada)
+                                  </span>
+                                );
+                              })()}
                           </span>
                         </td>
 
