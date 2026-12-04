@@ -148,6 +148,21 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
     departamento,
   } = req.query;
 
+
+  /* console.log({tipo_ticket_id,
+  estatus_id,
+  prioridad_id,
+  canal_id,
+  departamento_id,
+  usuario_asignado_id,
+  categoria_id,
+  tipo_persona,
+  creacion_desde,
+  creacion_hasta,
+  creador_agente_id,
+  rol,
+  departamento,}) */
+
   const usuarioId = req.user?.id;
   let whereClause = `WHERE 1=1`;
   const params = [];
@@ -157,15 +172,12 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
   if (rolUsuario.includes("administrador")) {
     // Ve todos los tickets (internos y externos) sin restricción base de rol
   } else if (rolUsuario.includes("gerente")) {
-    if (departamento) {
-      whereClause += ` AND ${aliasTabla}.departamento_creador_id = $${paramIndex} or
-
-          ( (${aliasTabla}.usuario_asignado_id = $${paramIndex} OR ${aliasTabla}.creador_agente_id = $${paramIndex}))
-          `;
-      params.push(Number(departamento));
-      paramIndex++;
-    }
-  } else if (
+      if (departamento) {
+        whereClause += ` AND (${aliasTabla}.departamento_creador_id = $${paramIndex} OR (${aliasTabla}.usuario_asignado_id = $${paramIndex + 1} OR ${aliasTabla}.creador_agente_id = $${paramIndex + 2}))`;
+        params.push(Number(departamento), Number(usuarioId), Number(usuarioId));
+        paramIndex += 3;
+      }
+    } else if (
     rolUsuario.includes("usuario") ||
     rolUsuario.includes("operador")
   ) {
@@ -754,7 +766,7 @@ router.get("/listar", async (req, res) => {
 
     query += ` ORDER BY t.created_at DESC LIMIT $${paramIndex} OFFSET $${paramIndex + 1};`;
 
-    console.log(query)
+
     params.push(parseInt(limit, 10), parseInt(offset, 10));
 
     const resultado = await pool.query(query, params);
