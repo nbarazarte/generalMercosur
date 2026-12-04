@@ -158,7 +158,10 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
     // Ve todos los tickets (internos y externos) sin restricción base de rol
   } else if (rolUsuario.includes("gerente")) {
     if (departamento) {
-      whereClause += ` AND ${aliasTabla}.departamento_creador_id = $${paramIndex}`;
+      whereClause += ` AND ${aliasTabla}.departamento_creador_id = $${paramIndex} or
+
+          ( (${aliasTabla}.usuario_asignado_id = $${paramIndex} OR ${aliasTabla}.creador_agente_id = $${paramIndex}))
+          `;
       params.push(Number(departamento));
       paramIndex++;
     }
