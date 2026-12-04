@@ -753,6 +753,8 @@ router.get("/listar", async (req, res) => {
     }
 
     query += ` ORDER BY t.created_at DESC LIMIT $${paramIndex} OFFSET $${paramIndex + 1};`;
+
+    console.log(query)
     params.push(parseInt(limit, 10), parseInt(offset, 10));
 
     const resultado = await pool.query(query, params);
