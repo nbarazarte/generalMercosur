@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import copy from "copy-to-clipboard";
 import axios from "axios";
@@ -27,6 +27,7 @@ export function useTickets() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [ticketsAdmin, setTicketsAdmin] = useState([]);
   const [tickets, setTickets] = useState([]);
+  const [totalRegistros, setTotalRegistros] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [listaDepartamentos, setListaDepartamentos] = useState([]);
@@ -42,6 +43,7 @@ export function useTickets() {
 
   // Estados de Filtros (MEP)
   const [fBuscar, setFBuscar] = useState("");
+  const [fBuscarDebounced, setFBuscarDebounced] = useState("");
   const [fTipoTicket, setFTipoTicket] = useState("");
   const [fEstado, setFEstado] = useState("");
   const [fPrioridad, setFPrioridad] = useState("");
@@ -104,6 +106,13 @@ export function useTickets() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setFBuscarDebounced(fBuscar);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [fBuscar]);
+
   const uploadFileForReply = async (file) => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -142,13 +151,96 @@ export function useTickets() {
     showToast(`¡${etiqueta} copiado al portapapeles!`, "success");
   };
 
-  const fetchCatalogosYTickets = async () => {
-    try {
-      setLoading(true);
-      let listaTickets = [];
-      let deptosTemp = [];
-      let usuariosTemp = [];
+  const esFiltroInterno = useMemo(() => {
+    if (!fTipoTicket) return false;
+    const seleccionado = tiposTicket.find(
+      (t) => Number(t.id) === Number(fTipoTicket),
+    );
+    return seleccionado
+      ? seleccionado.str_nombre.toLowerCase().includes("interno")
+      : false;
+  }, [fTipoTicket, tiposTicket]);
 
+  const construirParamsListado = useCallback(
+    (overrides = {}) => {
+      const pag = overrides.pagina ?? paginaActual;
+      const tam = overrides.porPagina ?? porPagina;
+      const textoBuscar = overrides.buscar ?? fBuscarDebounced;
+
+      return {
+        rol: currentUserRole,
+        departamento: currentUserDepartamento_id,
+        limit: tam,
+        offset: (pag - 1) * tam,
+        ...(fTipoTicket && { tipo_ticket_id: fTipoTicket }),
+        ...(fEstado && { estatus_id: fEstado }),
+        ...(fPrioridad && { prioridad_id: fPrioridad }),
+        ...(!esFiltroInterno && fCanal && { canal_id: fCanal }),
+        ...(fDepartamento && { departamento_id: fDepartamento }),
+        ...(fAgente && { usuario_asignado_id: fAgente }),
+        ...(fCategoria && { categoria_id: fCategoria }),
+        ...(fTipoPersona && { tipo_persona: fTipoPersona }),
+        ...(fTipoFecha && { tipo_fecha: fTipoFecha }),
+        ...(fFechaCalendario && { fecha_calendario: fFechaCalendario }),
+        ...(fHora !== "" && { hora: fHora }),
+        ...(fMinuto !== "" && { minuto: fMinuto }),
+        ...(textoBuscar.trim() && { buscar: textoBuscar.trim() }),
+        ...overrides.extraParams,
+      };
+    },
+    [
+      paginaActual,
+      porPagina,
+      fBuscarDebounced,
+      currentUserRole,
+      currentUserDepartamento_id,
+      fTipoTicket,
+      fEstado,
+      fPrioridad,
+      esFiltroInterno,
+      fCanal,
+      fDepartamento,
+      fAgente,
+      fCategoria,
+      fTipoPersona,
+      fTipoFecha,
+      fFechaCalendario,
+      fHora,
+      fMinuto,
+    ],
+  );
+
+  const fetchTicketsSolo = useCallback(
+    async (overrides = {}) => {
+      try {
+        setLoading(true);
+        const resTickets = await axiosTickets.get("/listar", {
+          params: construirParamsListado(overrides),
+        });
+
+        if (resTickets.data && resTickets.data.success) {
+          const lista = resTickets.data.tickets || [];
+          setTickets(lista);
+          setTotalRegistros(
+            typeof resTickets.data.total === "number"
+              ? resTickets.data.total
+              : lista.length,
+          );
+          return lista;
+        }
+      } catch (err) {
+        console.error("Error al cargar /listar:", err);
+        showToast("Error al cargar los casos de tickets.", "error");
+      } finally {
+        setLoading(false);
+      }
+      return [];
+    },
+    [construirParamsListado],
+  );
+
+  const fetchCatalogosIniciales = async () => {
+    try {
       try {
         const resTicketsAdmin = await axios.get(
           "https://cm.mercosur.com.ve/consulta_tickets",
@@ -158,25 +250,6 @@ export function useTickets() {
         }
       } catch (err) {
         console.error("Error al cargar consulta_tickets:", err);
-      }
-
-      try {
-        // Solicitud con límite de 100 registros recientes para evitar saturar
-        const resTickets = await axiosTickets.get("/listar", {
-          params: {
-            rol: currentUserRole,
-            departamento: currentUserDepartamento_id,
-            limit: 100,
-            offset: 0,
-          },
-        });
-
-        if (resTickets.data && resTickets.data.success) {
-          listaTickets = resTickets.data.tickets || [];
-          setTickets(resTickets.data.tickets);
-        }
-      } catch (err) {
-        console.error("Error al cargar /listar:", err);
       }
 
       try {
@@ -204,62 +277,28 @@ export function useTickets() {
       try {
         const resDeptUsers = await axiosTickets.get("/departamentos-usuarios");
         if (resDeptUsers.data && resDeptUsers.data.success) {
-          deptosTemp =
-            resDeptUsers.data.departamentos || resDeptUsers.data.data || [];
-          usuariosTemp =
-            resDeptUsers.data.usuarios || resDeptUsers.data.users || [];
+          setListaDepartamentos(
+            resDeptUsers.data.departamentos || resDeptUsers.data.data || [],
+          );
+          setListaUsuarios(
+            resDeptUsers.data.usuarios || resDeptUsers.data.users || [],
+          );
         }
       } catch (err) {
-        console.warn(
-          "Endpoint /departamentos-usuarios falló, extrayendo de catálogos...",
-          err,
-        );
+        console.warn("Endpoint /departamentos-usuarios falló:", err);
       }
-
-      if (deptosTemp.length === 0 && listaTickets.length > 0) {
-        const mapDeptos = new Map();
-        listaTickets.forEach((t) => {
-          if (t.departamento_id && t.departamento_nombre) {
-            mapDeptos.set(t.departamento_id, {
-              id: t.departamento_id,
-              str_nombre: t.departamento_nombre,
-            });
-          }
-        });
-        deptosTemp = Array.from(mapDeptos.values());
-      }
-
-      if (usuariosTemp.length === 0 && listaTickets.length > 0) {
-        const mapUsers = new Map();
-        listaTickets.forEach((t) => {
-          if (t.usuario_asignado_id && t.asignado_nombre) {
-            mapUsers.set(t.usuario_asignado_id, {
-              id: t.usuario_asignado_id,
-              str_nombre: t.asignado_nombre,
-              str_apellido: t.asignado_apellido || "",
-              departamento_id: t.departamento_id,
-            });
-          }
-        });
-        usuariosTemp = Array.from(mapUsers.values());
-      }
-
-      setListaDepartamentos(deptosTemp);
-      setListaUsuarios(usuariosTemp);
-
-      return listaTickets;
     } catch (error) {
-      console.error("Error general en fetchCatalogosYTickets:", error);
-      showToast("Error al cargar los casos de tickets.", "error");
-    } finally {
-      setLoading(false);
+      console.error("Error general en fetchCatalogosIniciales:", error);
     }
-    return [];
   };
 
   useEffect(() => {
-    fetchCatalogosYTickets();
+    fetchCatalogosIniciales();
   }, []);
+
+  useEffect(() => {
+    fetchTicketsSolo();
+  }, [fetchTicketsSolo]);
 
   useEffect(() => {
     const ticketIdParam = searchParams.get("abrirTicket");
@@ -268,7 +307,7 @@ export function useTickets() {
     searchParams.delete("abrirTicket");
     setSearchParams(searchParams, { replace: true });
 
-    fetchCatalogosYTickets().then((listaActualizada) => {
+    fetchTicketsSolo({ pagina: 1, porPagina: 100 }).then((listaActualizada) => {
       const ticketEncontrado = listaActualizada.find(
         (t) => Number(t.id) === idBuscado,
       );
@@ -301,16 +340,6 @@ export function useTickets() {
       (est) => !(est.str_nombre || "").toLowerCase().includes("vencido"),
     );
   }, [listaEstatus]);
-
-  const esFiltroInterno = useMemo(() => {
-    if (!fTipoTicket) return false;
-    const seleccionado = tiposTicket.find(
-      (t) => Number(t.id) === Number(fTipoTicket),
-    );
-    return seleccionado
-      ? seleccionado.str_nombre.toLowerCase().includes("interno")
-      : false;
-  }, [fTipoTicket, tiposTicket]);
 
   const categoriasFiltradas = useMemo(() => {
     const todas = [...categoriaExterna, ...categoriaInterna];
@@ -349,7 +378,7 @@ export function useTickets() {
   useEffect(() => {
     setPaginaActual(1);
   }, [
-    fBuscar,
+    fBuscarDebounced,
     fTipoTicket,
     fEstado,
     fPrioridad,
@@ -362,10 +391,12 @@ export function useTickets() {
     fFechaCalendario,
     fHora,
     fMinuto,
+    porPagina,
   ]);
 
   const limpiarFiltros = () => {
     setFBuscar("");
+    setFBuscarDebounced("");
     setFTipoTicket("");
     setFEstado("");
     setFPrioridad("");
@@ -378,6 +409,7 @@ export function useTickets() {
     setFFechaCalendario("");
     setFHora("");
     setFMinuto("");
+    setPaginaActual(1);
   };
 
   const abrirDetalle = async (ticket) => {
@@ -478,7 +510,7 @@ export function useTickets() {
             { type: "paragraph", content: "" },
           ]);
         }
-        fetchCatalogosYTickets();
+        fetchTicketsSolo();
       }
     } catch (error) {
       const mensajeError =
@@ -488,97 +520,13 @@ export function useTickets() {
     }
   };
 
-  const ticketsFiltrados = useMemo(() => {
-    return tickets.filter((t) => {
-      if (fTipoTicket && Number(t.tipo_ticket_id) !== Number(fTipoTicket))
-        return false;
-      if (
-        fCategoria &&
-        fCategoria !== "" &&
-        Number(t.categoria_id) !== Number(fCategoria)
-      )
-        return false;
-      if (fEstado && Number(t.estatus_id) !== Number(fEstado)) return false;
-      if (fPrioridad && Number(t.prioridad_id) !== Number(fPrioridad))
-        return false;
-      if (!esFiltroInterno && fCanal && Number(t.canal_id) !== Number(fCanal))
-        return false;
-      if (fDepartamento && Number(t.departamento_id) !== Number(fDepartamento))
-        return false;
-      if (fAgente && Number(t.usuario_asignado_id) !== Number(fAgente))
-        return false;
-
-      if (fTipoPersona) {
-        const rifEmpresa = t.cliente_rif || t.solicitante_documento || "";
-        const esJuridico = Boolean(
-          t.cliente_juridico_id ||
-          t.cliente_razon_social ||
-          (rifEmpresa && String(rifEmpresa).toLowerCase().startsWith("j")),
-        );
-
-        if (fTipoPersona === "juridico" && !esJuridico) return false;
-        if (fTipoPersona === "natural" && esJuridico) return false;
-      }
-
-      if (fTipoFecha && fFechaCalendario) {
-        let fechaTarget = null;
-        if (fTipoFecha === "creacion") fechaTarget = t.created_at;
-        if (fTipoFecha === "vencimiento")
-          fechaTarget = t.dmt_fecha_vencimiento_sla;
-        if (fTipoFecha === "cierre") fechaTarget = t.dmt_fecha_cierre;
-        if (!fechaTarget) return false;
-
-        const dTicket = new Date(fechaTarget);
-        const [anio, mes, dia] = fFechaCalendario.split("-").map(Number);
-        if (
-          dTicket.getFullYear() !== anio ||
-          dTicket.getMonth() + 1 !== mes ||
-          dTicket.getDate() !== dia
-        )
-          return false;
-        if (fHora !== "" && dTicket.getHours() !== Number(fHora)) return false;
-        if (fMinuto !== "" && dTicket.getMinutes() !== Number(fMinuto))
-          return false;
-      }
-
-      if (fBuscar) {
-        const q = fBuscar.toLowerCase().trim();
-        const texto =
-          `${t.str_ticket || ""} ${t.creador_nombre || ""} ${t.creador_apellido || ""} ${t.solicitante_nombre || ""} ${t.solicitante_documento || ""} ${t.str_asunto || ""}`.toLowerCase();
-        if (!texto.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [
-    tickets,
-    fBuscar,
-    fTipoTicket,
-    fCategoria,
-    fEstado,
-    fPrioridad,
-    fCanal,
-    fDepartamento,
-    fAgente,
-    fTipoPersona,
-    fTipoFecha,
-    fFechaCalendario,
-    fHora,
-    fMinuto,
-    esFiltroInterno,
-  ]);
-
-  const totalPaginas = Math.ceil(ticketsFiltrados.length / porPagina) || 1;
-  const ticketsPaginados = useMemo(() => {
-    const inicio = (paginaActual - 1) * porPagina;
-    return ticketsFiltrados.slice(inicio, inicio + porPagina);
-  }, [ticketsFiltrados, paginaActual, porPagina]);
-
+  // Ya paginado y filtrado desde el backend
+  const ticketsPaginados = tickets;
+  const ticketsFiltrados = tickets;
+  const totalPaginas = Math.ceil(totalRegistros / porPagina) || 1;
   const registroInicio =
-    ticketsFiltrados.length === 0 ? 0 : (paginaActual - 1) * porPagina + 1;
-  const registroFin = Math.min(
-    paginaActual * porPagina,
-    ticketsFiltrados.length,
-  );
+    totalRegistros === 0 ? 0 : (paginaActual - 1) * porPagina + 1;
+  const registroFin = Math.min(paginaActual * porPagina, totalRegistros);
 
   const formatearTiempoPausa = (minutosPausa) => {
     if (!(Number(minutosPausa) > 0)) return "";
@@ -598,128 +546,138 @@ export function useTickets() {
     return `${partes.join(" ")}`;
   };
 
-  const exportarExcel = () => {
-    if (ticketsFiltrados.length === 0) {
-      showToast(
-        "No hay registros para exportar con los filtros actuales.",
-        "error",
-      );
-      return;
-    }
+  const exportarExcel = async () => {
+    try {
+      const resExport = await axiosTickets.get("/listar", {
+        params: construirParamsListado({
+          extraParams: { exportar: "true" },
+        }),
+      });
+      const registrosExportar = resExport.data?.tickets || [];
 
-    const formatearTextoFecha = (fechaStr) => {
-      if (!fechaStr) return "";
-      try {
-        const fecha = new Date(fechaStr);
-        if (isNaN(fecha.getTime())) return String(fechaStr);
-        return fecha.toISOString().replace("T", " ").substring(0, 19);
-      } catch {
-        return String(fechaStr);
+      if (registrosExportar.length === 0) {
+        showToast(
+          "No hay registros para exportar con los filtros actuales.",
+          "error",
+        );
+        return;
       }
-    };
 
-    const filasCsv = [];
+      const formatearTextoFecha = (fechaStr) => {
+        if (!fechaStr) return "";
+        try {
+          const fecha = new Date(fechaStr);
+          if (isNaN(fecha.getTime())) return String(fechaStr);
+          return fecha.toISOString().replace("T", " ").substring(0, 19);
+        } catch {
+          return String(fechaStr);
+        }
+      };
 
-    filasCsv.push([
-      "Código",
-      "Asunto",
-      "Estado",
-      "Prioridad",
-      "Canal",
-      "RIF",
-      "Cliente",
-      "Operador",
-      "Categoria",
-      "Creado",
-      "Primera Respuesta",
-      "Resolucion",
-      "Cierre",
-      "Vencimiento SLA",
-      "SLA (hrs)",
-      "Minutos Pausa",
-      "Departamento",
-      "Asignado A",
-      "Duración",
-      "Tipo",
-    ]);
-
-    ticketsFiltrados.forEach((t) => {
-      const tipoLower = (t.tipo_ticket || "").toLowerCase();
-      const esExterno =
-        tipoLower.includes("externo") || tipoLower.includes("app");
-      const clienteNombre =
-        esExterno && (t.solicitante_nombre || t.cliente_nombre)
-          ? (
-              t.solicitante_nombre ||
-              `${t.cliente_nombre} ${t.cliente_apellido || ""}`
-            ).trim()
-          : esExterno
-            ? "Cliente Externo"
-            : "N/A";
-      const clienteDoc = esExterno
-        ? t.solicitante_documento || t.cliente_cedula || t.cliente_rif || "—"
-        : "N/A";
-      const asignado = t.asignado_nombre
-        ? `${t.asignado_nombre} ${t.asignado_apellido || ""}`.trim()
-        : "Sin asignar";
-
-      const slaTexto = t.int_sla ? `${t.int_sla} hrs` : "";
-      const pausaTexto = formatearTiempoPausa(t.int_minutos_pausa);
-      /* const columnaMinutosPausa = pausaTexto
-        ? `${t.int_minutos_pausa} ${pausaTexto}`
-        : (t.int_minutos_pausa ?? ""); */
-
-      const columnaMinutosPausa = pausaTexto
-        ? `${pausaTexto}`
-        : (t.int_minutos_pausa ?? "");
+      const filasCsv = [];
 
       filasCsv.push([
-        t.str_ticket || "",
-        t.str_asunto || "",
-        t.estatus_nombre || "",
-        t.prioridad_nombre || "",
-        t.canal_nombre || "",
-        clienteDoc,
-        clienteNombre,
-        `${t.creador_nombre || ""} ${t.creador_apellido || ""}`.trim() || "",
-        t.nombre_categoria || "",
-        formatearTextoFecha(t.created_at),
-        formatearTextoFecha(t.created_at),
-        t.dmt_fecha_cierre ? formatearTextoFecha(t.dmt_fecha_cierre) : "-",
-        t.dmt_fecha_cierre ? formatearTextoFecha(t.dmt_fecha_cierre) : "-",
-        t.dmt_fecha_vencimiento_sla
-          ? formatearTextoFecha(t.dmt_fecha_vencimiento_sla)
-          : "",
-        slaTexto,
-        columnaMinutosPausa,
-        t.departamento_nombre || "",
-        asignado,
-        t.tiempo_resolucion || "En curso",
-        t.tipo_ticket || "",
+        "Código",
+        "Asunto",
+        "Estado",
+        "Prioridad",
+        "Canal",
+        "RIF",
+        "Cliente",
+        "Operador",
+        "Categoria",
+        "Creado",
+        "Primera Respuesta",
+        "Resolucion",
+        "Cierre",
+        "Vencimiento SLA",
+        "SLA (hrs)",
+        "Minutos Pausa",
+        "Departamento",
+        "Asignado A",
+        "Duración",
+        "Tipo",
       ]);
-    });
 
-    const contenidoCsv = filasCsv
-      .map((e) =>
-        e.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(";"),
-      )
-      .join("\n");
+      registrosExportar.forEach((t) => {
+        const tipoLower = (t.tipo_ticket || "").toLowerCase();
+        const esExterno =
+          tipoLower.includes("externo") || tipoLower.includes("app");
+        const clienteNombre =
+          esExterno && (t.solicitante_nombre || t.cliente_nombre)
+            ? (
+                t.solicitante_nombre ||
+                `${t.cliente_nombre} ${t.cliente_apellido || ""}`
+              ).trim()
+            : esExterno
+              ? "Cliente Externo"
+              : "N/A";
+        const clienteDoc = esExterno
+          ? t.solicitante_documento || t.cliente_cedula || t.cliente_rif || "—"
+          : "N/A";
+        const asignado = t.asignado_nombre
+          ? `${t.asignado_nombre} ${t.asignado_apellido || ""}`.trim()
+          : "Sin asignar";
 
-    const blob = new Blob(["\ufeff" + contenidoCsv], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+        const slaTexto = t.int_sla ? `${t.int_sla} hrs` : "";
+        const pausaTexto = formatearTiempoPausa(t.int_minutos_pausa);
 
-    const fechaActual = new Date().toISOString().slice(0, 10);
-    link.setAttribute("href", url);
-    link.setAttribute("download", `mep-${fechaActual}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+        const columnaMinutosPausa = pausaTexto
+          ? `${pausaTexto}`
+          : (t.int_minutos_pausa ?? "");
 
-    showToast("Exportación de tickets exitosa.", "success");
+        filasCsv.push([
+          t.str_ticket || "",
+          t.str_asunto || "",
+          t.estatus_nombre || "",
+          t.prioridad_nombre || "",
+          t.canal_nombre || "",
+          clienteDoc,
+          clienteNombre,
+          `${t.creador_nombre || ""} ${t.creador_apellido || ""}`.trim() || "",
+          t.nombre_categoria || "",
+          formatearTextoFecha(t.created_at),
+          formatearTextoFecha(t.created_at),
+          t.dmt_fecha_cierre ? formatearTextoFecha(t.dmt_fecha_cierre) : "-",
+          t.dmt_fecha_cierre ? formatearTextoFecha(t.dmt_fecha_cierre) : "-",
+          t.dmt_fecha_vencimiento_sla
+            ? formatearTextoFecha(t.dmt_fecha_vencimiento_sla)
+            : "",
+          slaTexto,
+          columnaMinutosPausa,
+          t.departamento_nombre || "",
+          asignado,
+          t.tiempo_resolucion || "En curso",
+          t.tipo_ticket || "",
+        ]);
+      });
+
+      const contenidoCsv = filasCsv
+        .map((e) =>
+          e.map((val) => `"${String(val).replace(/"/g, '""')}"`).join(";"),
+        )
+        .join("\n");
+
+      const blob = new Blob(["\ufeff" + contenidoCsv], {
+        type: "text/csv;charset=utf-8;",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      const fechaActual = new Date().toISOString().slice(0, 10);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `mep-${fechaActual}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("Exportación de tickets exitosa.", "success");
+    } catch (err) {
+      console.error("Error al exportar tickets:", err);
+      showToast("Error al exportar los tickets.", "error");
+    }
   };
+
   const exportarExcelTicketsAdminYMep = () => {
     showToast("Exportación de tickets exitosa.", "success");
   };
@@ -760,6 +718,7 @@ export function useTickets() {
     loading,
     ticketsFiltrados,
     ticketsPaginados,
+    totalRegistros,
     listaDepartamentos,
     listaUsuarios,
     empleadosFiltrados,
@@ -834,7 +793,7 @@ export function useTickets() {
     isDarkMode,
     currentUserId,
     currentUserRole,
-
+    currentUserDepartamento_id,
     fBuscarAdmin,
     setFBuscarAdmin,
     fEstadoAdmin,
