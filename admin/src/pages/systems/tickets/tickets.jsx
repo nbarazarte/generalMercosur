@@ -10,6 +10,7 @@ export default function Tickets() {
     loading,
     ticketsFiltrados,
     ticketsPaginados,
+    totalRegistros,
     listaDepartamentos,
     empleadosFiltrados,
     canales,
@@ -102,7 +103,7 @@ export default function Tickets() {
   const tarjetasEstatus = [
     {
       titulo: "Total Tickets",
-      valor: ticketsFiltrados.length,
+      valor: conteoKpi.totalTickets ?? totalRegistros,
       icono: "HiTicket",
       color: "#3B82F6",
     },
@@ -271,7 +272,6 @@ export default function Tickets() {
           exportarExcel={exportarExcel}
           exportarExcelTicketsAdminYMep={exportarExcelTicketsAdminYMep}
           filtroStyle={filtroStyle}
-
           fBuscarAdmin={fBuscarAdmin}
           setFBuscarAdmin={setFBuscarAdmin}
           fEstadoAdmin={fEstadoAdmin}
@@ -708,7 +708,7 @@ export default function Tickets() {
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
               <span>
                 Mostrando <b>{registroInicio}</b> a <b>{registroFin}</b> de{" "}
-                <b>{ticketsFiltrados.length}</b> registros
+                <b>{totalRegistros}</b> registros
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <label htmlFor="porPaginaSelect">Mostrar:</label>

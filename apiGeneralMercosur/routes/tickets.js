@@ -148,6 +148,7 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
     fecha_calendario,
     hora,
     minuto,
+    buscar,
     rol,
     departamento,
   } = req.query;
@@ -245,6 +246,19 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
         }
       }
     }
+  }
+
+  if (buscar && buscar.trim() !== "") {
+    whereClause += ` AND (
+      ${aliasTabla}.str_ticket ILIKE $${paramIndex}
+      OR ${aliasTabla}.str_asunto ILIKE $${paramIndex}
+      OR ${aliasTabla}.solicitante_nombre ILIKE $${paramIndex}
+      OR ${aliasTabla}.solicitante_documento ILIKE $${paramIndex}
+      OR ${aliasTabla}.creador_nombre ILIKE $${paramIndex}
+      OR ${aliasTabla}.creador_apellido ILIKE $${paramIndex}
+    )`;
+    params.push(`%${buscar.trim()}%`);
+    paramIndex++;
   }
 
   return { whereClause, params };
@@ -767,41 +781,26 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
 
 router.get("/listar", async (req, res) => {
   try {
-    const { buscar, limit = 5, offset = 0, exportar } = req.query;
+    const { limit = 5, offset = 0, exportar } = req.query;
     const parsedLimit = Math.max(1, parseInt(limit, 10) || 5);
     const parsedOffset = Math.max(0, parseInt(offset, 10) || 0);
 
     const { whereClause, params } = construirFiltrosDashboard(req, "t");
-    let whereFinal = whereClause;
-    const paramsFinales = [...params];
 
-    if (buscar && buscar.trim() !== "") {
-      const idx = paramsFinales.length + 1;
-      whereFinal += ` AND (
-        t.str_ticket ILIKE $${idx}
-        OR t.str_asunto ILIKE $${idx}
-        OR t.solicitante_nombre ILIKE $${idx}
-        OR t.solicitante_documento ILIKE $${idx}
-        OR t.creador_nombre ILIKE $${idx}
-        OR t.creador_apellido ILIKE $${idx}
-      )`;
-      paramsFinales.push(`%${buscar.trim()}%`);
-    }
-
-    const countQuery = `SELECT COUNT(*) AS total FROM tickets.view_listar_tickets t ${whereFinal};`;
-    const countRes = await pool.query(countQuery, paramsFinales);
+    const countQuery = `SELECT COUNT(*) AS total FROM tickets.view_listar_tickets t ${whereClause};`;
+    const countRes = await pool.query(countQuery, params);
     const total = Number(countRes.rows[0]?.total || 0);
 
     let dataQuery = `
       SELECT *
       FROM tickets.view_listar_tickets t
-      ${whereFinal}
+      ${whereClause}
       ORDER BY t.created_at DESC
     `;
 
     if (exportar === "true") {
       dataQuery += `;`;
-      const resultado = await pool.query(dataQuery, paramsFinales);
+      const resultado = await pool.query(dataQuery, params);
       return res.status(200).json({
         success: true,
         tickets: resultado.rows,
@@ -809,12 +808,12 @@ router.get("/listar", async (req, res) => {
       });
     }
 
-    const limitIdx = paramsFinales.length + 1;
-    const offsetIdx = paramsFinales.length + 2;
+    const limitIdx = params.length + 1;
+    const offsetIdx = params.length + 2;
     dataQuery += ` LIMIT $${limitIdx} OFFSET $${offsetIdx};`;
 
     const resultado = await pool.query(dataQuery, [
-      ...paramsFinales,
+      ...params,
       parsedLimit,
       parsedOffset,
     ]);
