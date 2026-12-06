@@ -28,6 +28,16 @@ export function useTickets() {
   const [ticketsAdmin, setTicketsAdmin] = useState([]);
   const [tickets, setTickets] = useState([]);
   const [totalRegistros, setTotalRegistros] = useState(0);
+  const [kpisAbsolutos, setKpisAbsolutos] = useState({
+    total_tickets: 0,
+    en_progreso: 0,
+    en_aprobacion: 0,
+    pendiente_usuario: 0,
+    espera_proveedor: 0,
+    vencido: 0,
+    cancelado: 0,
+    cerrado: 0,
+  });
   const [loading, setLoading] = useState(true);
 
   const [listaDepartamentos, setListaDepartamentos] = useState([]);
@@ -239,6 +249,39 @@ export function useTickets() {
     [construirParamsListado],
   );
 
+  const fetchKpisAbsolutos = useCallback(async () => {
+    try {
+      const paramsKpi = construirParamsListado();
+      delete paramsKpi.limit;
+      delete paramsKpi.offset;
+      delete paramsKpi.exportar;
+
+      const resKpi = await axiosTickets.get("/dashboard/kpis", {
+        params: paramsKpi,
+      });
+
+      if (
+        resKpi.data?.success &&
+        Array.isArray(resKpi.data.kpis) &&
+        resKpi.data.kpis[0]
+      ) {
+        const row = resKpi.data.kpis[0];
+        setKpisAbsolutos({
+          total_tickets: Number(row.total_tickets || 0),
+          en_progreso: Number(row.en_progreso || 0),
+          en_aprobacion: Number(row.en_aprobacion || 0),
+          pendiente_usuario: Number(row.pendiente_usuario || 0),
+          espera_proveedor: Number(row.espera_proveedor || 0),
+          vencido: Number(row.vencido || 0),
+          cancelado: Number(row.cancelado || 0),
+          cerrado: Number(row.cerrado || 0),
+        });
+      }
+    } catch (err) {
+      console.error("Error al cargar /dashboard/kpis:", err);
+    }
+  }, [construirParamsListado]);
+
   const fetchCatalogosIniciales = async () => {
     try {
       try {
@@ -299,6 +342,10 @@ export function useTickets() {
   useEffect(() => {
     fetchTicketsSolo();
   }, [fetchTicketsSolo]);
+
+  useEffect(() => {
+    fetchKpisAbsolutos();
+  }, [fetchKpisAbsolutos]);
 
   useEffect(() => {
     const ticketIdParam = searchParams.get("abrirTicket");
@@ -511,6 +558,7 @@ export function useTickets() {
           ]);
         }
         fetchTicketsSolo();
+        fetchKpisAbsolutos();
       }
     } catch (error) {
       const mensajeError =
@@ -682,43 +730,27 @@ export function useTickets() {
     showToast("Exportación de tickets exitosa.", "success");
   };
 
-  const conteoKpi = useMemo(() => {
-    const contadores = {
-      "En Aprobación": 0,
-      Vencido: 0,
-      Resuelto: 0,
-      "En Progreso": 0,
-      Cerrado: 0,
-      Cancelado: 0,
-      "Esperando Cliente": 0,
-      "Esperando Proveedor": 0,
+  const conteoKpi = useMemo(
+    () => ({
+      totalTickets: kpisAbsolutos.total_tickets,
+      "En Progreso": kpisAbsolutos.en_progreso,
+      "En Aprobación": kpisAbsolutos.en_aprobacion,
+      "Esperando Cliente": kpisAbsolutos.pendiente_usuario,
+      "Esperando Proveedor": kpisAbsolutos.espera_proveedor,
+      Vencido: kpisAbsolutos.vencido,
+      Cerrado: kpisAbsolutos.cerrado,
+      Cancelado: kpisAbsolutos.cancelado,
       porVencer: 0,
-    };
-    const ahora = new Date();
-    ticketsFiltrados.forEach((t) => {
-      const estatusNombre = t.estatus_nombre;
-      if (estatusNombre && contadores[estatusNombre] !== undefined)
-        contadores[estatusNombre]++;
-      const estatusLower = (estatusNombre || "").toLowerCase();
-      const estaFinalizado =
-        estatusLower.includes("cerrado") ||
-        estatusLower.includes("resuelto") ||
-        estatusLower.includes("cancelado");
-      if (!estaFinalizado && t.dmt_fecha_vencimiento_sla) {
-        const diferenciaHoras =
-          (new Date(t.dmt_fecha_vencimiento_sla) - ahora) / (1000 * 60 * 60);
-        if (diferenciaHoras > 0 && diferenciaHoras <= 2)
-          contadores["porVencer"]++;
-      }
-    });
-    return contadores;
-  }, [ticketsFiltrados]);
+    }),
+    [kpisAbsolutos],
+  );
 
   return {
     loading,
     ticketsFiltrados,
     ticketsPaginados,
     totalRegistros,
+    kpisAbsolutos,
     listaDepartamentos,
     listaUsuarios,
     empleadosFiltrados,
