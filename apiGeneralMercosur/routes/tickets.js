@@ -144,23 +144,13 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
     creacion_desde,
     creacion_hasta,
     creador_agente_id,
+    tipo_fecha,
+    fecha_calendario,
+    hora,
+    minuto,
     rol,
     departamento,
   } = req.query;
-
-  /*console.log({tipo_ticket_id,
-  estatus_id,
-  prioridad_id,
-  canal_id,
-  departamento_id,
-  usuario_asignado_id,
-  categoria_id,
-  tipo_persona,
-  creacion_desde,
-  creacion_hasta,
-  creador_agente_id,
-  rol,
-  departamento,})*/
 
   const usuarioId = req.user?.id;
   let whereClause = `WHERE 1=1`;
@@ -231,6 +221,30 @@ function construirFiltrosDashboard(req, aliasTabla = "t") {
   if (creador_agente_id) {
     whereClause += ` AND ${aliasTabla}.creador_agente_id = $${paramIndex++}`;
     params.push(Number(creador_agente_id));
+  }
+
+  if (tipo_fecha && fecha_calendario) {
+    let columnaFecha = null;
+    if (tipo_fecha === "creacion") columnaFecha = `${aliasTabla}.created_at`;
+    if (tipo_fecha === "vencimiento")
+      columnaFecha = `${aliasTabla}.dmt_fecha_vencimiento_sla`;
+    if (tipo_fecha === "cierre")
+      columnaFecha = `${aliasTabla}.dmt_fecha_cierre`;
+
+    if (columnaFecha) {
+      whereClause += ` AND ${columnaFecha} IS NOT NULL AND DATE(${columnaFecha}) = $${paramIndex++}::date`;
+      params.push(fecha_calendario);
+
+      if (hora !== undefined && hora !== "") {
+        whereClause += ` AND EXTRACT(HOUR FROM ${columnaFecha}) = $${paramIndex++}`;
+        params.push(Number(hora));
+
+        if (minuto !== undefined && minuto !== "") {
+          whereClause += ` AND EXTRACT(MINUTE FROM ${columnaFecha}) = $${paramIndex++}`;
+          params.push(Number(minuto));
+        }
+      }
+    }
   }
 
   return { whereClause, params };
@@ -753,25 +767,65 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
 
 router.get("/listar", async (req, res) => {
   try {
-    const { buscar, limit = 100, offset = 0 } = req.query;
+    const { buscar, limit = 5, offset = 0, exportar } = req.query;
+    const parsedLimit = Math.max(1, parseInt(limit, 10) || 5);
+    const parsedOffset = Math.max(0, parseInt(offset, 10) || 0);
 
     const { whereClause, params } = construirFiltrosDashboard(req, "t");
-    let query = `SELECT * FROM tickets.view_listar_tickets t ${whereClause}`;
-    let paramIndex = params.length + 1;
+    let whereFinal = whereClause;
+    const paramsFinales = [...params];
 
-    if (buscar) {
-      query += ` AND (t.str_ticket ILIKE $${paramIndex} OR t.str_asunto ILIKE $${paramIndex} OR t.solicitante_nombre ILIKE $${paramIndex} OR t.solicitante_documento ILIKE $${paramIndex})`;
-      params.push(`%${buscar}%`);
-      paramIndex++;
+    if (buscar && buscar.trim() !== "") {
+      const idx = paramsFinales.length + 1;
+      whereFinal += ` AND (
+        t.str_ticket ILIKE $${idx}
+        OR t.str_asunto ILIKE $${idx}
+        OR t.solicitante_nombre ILIKE $${idx}
+        OR t.solicitante_documento ILIKE $${idx}
+        OR t.creador_nombre ILIKE $${idx}
+        OR t.creador_apellido ILIKE $${idx}
+      )`;
+      paramsFinales.push(`%${buscar.trim()}%`);
     }
 
-    query += ` ORDER BY t.created_at DESC LIMIT $${paramIndex} OFFSET $${paramIndex + 1};`;
+    const countQuery = `SELECT COUNT(*) AS total FROM tickets.view_listar_tickets t ${whereFinal};`;
+    const countRes = await pool.query(countQuery, paramsFinales);
+    const total = Number(countRes.rows[0]?.total || 0);
 
-    console.log(query);
-    params.push(parseInt(limit, 10), parseInt(offset, 10));
+    let dataQuery = `
+      SELECT *
+      FROM tickets.view_listar_tickets t
+      ${whereFinal}
+      ORDER BY t.created_at DESC
+    `;
 
-    const resultado = await pool.query(query, params);
-    res.status(200).json({ success: true, tickets: resultado.rows });
+    if (exportar === "true") {
+      dataQuery += `;`;
+      const resultado = await pool.query(dataQuery, paramsFinales);
+      return res.status(200).json({
+        success: true,
+        tickets: resultado.rows,
+        total,
+      });
+    }
+
+    const limitIdx = paramsFinales.length + 1;
+    const offsetIdx = paramsFinales.length + 2;
+    dataQuery += ` LIMIT $${limitIdx} OFFSET $${offsetIdx};`;
+
+    const resultado = await pool.query(dataQuery, [
+      ...paramsFinales,
+      parsedLimit,
+      parsedOffset,
+    ]);
+
+    res.status(200).json({
+      success: true,
+      tickets: resultado.rows,
+      total,
+      limit: parsedLimit,
+      offset: parsedOffset,
+    });
   } catch (err) {
     console.error("Error al listar tickets:", err);
     res.status(500).json({ success: false, error: "Error interno." });
