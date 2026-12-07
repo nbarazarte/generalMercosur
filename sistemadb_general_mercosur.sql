@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 2nq8Dqv2TloSGPBH5b8y77H9NJmUbgcwThUUm33UMofT0aVblsCDax5gLXum1Ga
+\restrict LTJqNfpW798ZOVavKaOcU7XIUfoVUYf4f2PQPThNt4ukJGjkgcI5OB61YoWY3On
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-1.pgdg22.04+5)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg24.04+5)
 
--- Started on 2026-12-06 19:26:01 -04
+-- Started on 2026-12-07 09:17:56 -04
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -55234,6 +55234,838 @@ COPY cron.job_run_details (jobid, runid, job_pid, database, username, command, s
 1	52800	184553	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:23:00.062993-04	2026-12-06 19:23:00.070867-04
 1	52801	184574	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:24:00.053996-04	2026-12-06 19:24:00.061493-04
 1	52803	184589	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:26:00.051079-04	2026-12-06 19:26:00.058857-04
+1	52804	184597	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:27:00.052228-04	2026-12-06 19:27:00.064087-04
+1	52830	185225	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:53:00.050879-04	2026-12-06 19:53:00.058599-04
+1	52826	185196	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:49:00.052101-04	2026-12-06 19:49:00.059803-04
+1	52805	184605	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:28:00.052013-04	2026-12-06 19:28:00.05981-04
+1	52814	185068	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:37:00.056423-04	2026-12-06 19:37:00.064193-04
+1	52821	185145	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:44:00.059044-04	2026-12-06 19:44:00.069986-04
+1	52806	184626	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:29:00.056717-04	2026-12-06 19:29:00.064265-04
+1	52815	185077	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:38:00.053141-04	2026-12-06 19:38:00.060516-04
+1	52807	184632	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:30:00.052766-04	2026-12-06 19:30:00.060672-04
+1	52843	185360	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:06:00.052101-04	2026-12-06 20:06:00.060211-04
+1	52836	185295	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:59:00.054393-04	2026-12-06 19:59:00.065148-04
+1	52808	184643	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:31:00.075533-04	2026-12-06 19:31:00.083461-04
+1	52822	185151	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:45:00.05135-04	2026-12-06 19:45:00.058984-04
+1	52816	185097	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:39:00.049778-04	2026-12-06 19:39:00.057549-04
+1	52809	184982	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:32:00.050823-04	2026-12-06 19:32:00.05869-04
+1	52827	185203	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:50:00.079883-04	2026-12-06 19:50:00.087437-04
+1	52810	185001	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:33:00.070818-04	2026-12-06 19:33:00.078208-04
+1	52817	185103	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:40:00.053717-04	2026-12-06 19:40:00.061561-04
+1	52811	185024	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:34:00.054008-04	2026-12-06 19:34:00.061712-04
+1	52823	185160	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:46:00.067203-04	2026-12-06 19:46:00.074965-04
+1	52818	185110	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:41:00.059172-04	2026-12-06 19:41:00.06698-04
+1	52812	185044	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:35:00.05034-04	2026-12-06 19:35:00.057999-04
+1	52831	185246	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:54:00.054199-04	2026-12-06 19:54:00.061954-04
+1	52813	185060	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:36:00.059862-04	2026-12-06 19:36:00.067487-04
+1	52828	185211	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:51:00.057993-04	2026-12-06 19:51:00.065629-04
+1	52819	185116	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:42:00.052311-04	2026-12-06 19:42:00.059959-04
+1	52824	185166	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:47:00.052216-04	2026-12-06 19:47:00.059674-04
+1	52820	185124	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:43:00.051886-04	2026-12-06 19:43:00.059521-04
+1	52834	185267	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:57:00.052193-04	2026-12-06 19:57:00.059906-04
+1	52825	185176	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:48:00.05375-04	2026-12-06 19:48:00.062004-04
+1	52838	185308	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:01:00.052677-04	2026-12-06 20:01:00.06043-04
+1	52832	185252	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:55:00.061561-04	2026-12-06 19:55:00.069334-04
+1	52829	185217	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:52:00.051427-04	2026-12-06 19:52:00.05912-04
+1	52835	185275	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:58:00.054791-04	2026-12-06 19:58:00.062923-04
+1	52833	185261	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 19:56:00.05367-04	2026-12-06 19:56:00.061378-04
+1	52837	185301	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:00:00.052217-04	2026-12-06 20:00:00.059924-04
+1	52841	185344	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:04:00.05318-04	2026-12-06 20:04:00.060989-04
+1	52840	185322	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:03:00.050978-04	2026-12-06 20:03:00.058546-04
+1	52839	185314	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:02:00.054701-04	2026-12-06 20:02:00.062566-04
+1	52842	185350	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:05:00.053707-04	2026-12-06 20:05:00.061548-04
+1	52844	185366	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:07:00.051976-04	2026-12-06 20:07:00.061797-04
+1	52845	185374	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:08:00.057021-04	2026-12-06 20:08:00.064586-04
+1	52846	185394	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:09:00.051101-04	2026-12-06 20:09:00.05894-04
+1	52847	185400	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:10:00.064576-04	2026-12-06 20:10:00.072527-04
+1	52848	185406	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:11:00.054795-04	2026-12-06 20:11:00.062758-04
+1	52870	185632	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:33:00.050402-04	2026-12-06 20:33:00.058048-04
+1	52884	185774	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:47:00.051022-04	2026-12-06 20:47:00.058899-04
+1	52849	185412	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:12:00.067667-04	2026-12-06 20:12:00.07532-04
+1	52858	185508	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:21:00.058936-04	2026-12-06 20:21:00.066994-04
+1	52865	185581	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:28:00.065019-04	2026-12-06 20:28:00.072932-04
+1	52850	185421	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:13:00.052414-04	2026-12-06 20:13:00.05988-04
+1	52878	185718	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:41:00.05288-04	2026-12-06 20:41:00.060929-04
+1	52859	185514	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:22:00.052278-04	2026-12-06 20:22:00.060528-04
+1	52851	185442	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:14:00.051073-04	2026-12-06 20:14:00.058834-04
+1	52871	185655	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:34:00.052046-04	2026-12-06 20:34:00.060005-04
+1	52852	185448	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:15:00.081973-04	2026-12-06 20:15:00.090546-04
+1	52866	185603	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:29:00.050867-04	2026-12-06 20:29:00.058529-04
+1	52860	185522	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:23:00.051968-04	2026-12-06 20:23:00.059953-04
+1	52853	185457	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:16:00.056778-04	2026-12-06 20:16:00.064553-04
+1	52875	185685	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:38:00.051802-04	2026-12-06 20:38:00.059477-04
+1	52854	185463	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:17:00.05218-04	2026-12-06 20:17:00.059829-04
+1	52861	185552	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:24:00.054039-04	2026-12-06 20:24:00.062458-04
+1	52855	185474	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:18:00.058639-04	2026-12-06 20:18:00.066483-04
+1	52867	185609	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:30:00.052118-04	2026-12-06 20:30:00.060016-04
+1	52862	185558	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:25:00.05144-04	2026-12-06 20:25:00.059759-04
+1	52856	185494	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:19:00.061046-04	2026-12-06 20:19:00.06918-04
+1	52872	185661	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:35:00.05254-04	2026-12-06 20:35:00.06049-04
+1	52857	185501	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:20:00.055956-04	2026-12-06 20:20:00.066421-04
+1	52863	185567	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:26:00.055671-04	2026-12-06 20:26:00.064889-04
+1	52868	185618	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:31:00.058788-04	2026-12-06 20:31:00.066588-04
+1	52888	185815	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:51:00.051491-04	2026-12-06 20:51:00.059019-04
+1	52864	185573	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:27:00.057162-04	2026-12-06 20:27:00.065489-04
+1	52881	185753	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:44:00.052299-04	2026-12-06 20:44:00.060007-04
+1	52876	185705	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:39:00.052874-04	2026-12-06 20:39:00.060879-04
+1	52869	185624	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:32:00.052037-04	2026-12-06 20:32:00.064251-04
+1	52873	185671	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:36:00.051115-04	2026-12-06 20:36:00.058885-04
+1	52879	185724	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:42:00.054005-04	2026-12-06 20:42:00.062029-04
+1	52874	185677	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:37:00.065099-04	2026-12-06 20:37:00.072783-04
+1	52877	185711	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:40:00.05358-04	2026-12-06 20:40:00.061338-04
+1	52883	185768	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:46:00.070038-04	2026-12-06 20:46:00.077934-04
+1	52880	185732	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:43:00.056024-04	2026-12-06 20:43:00.063646-04
+1	52882	185759	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:45:00.053777-04	2026-12-06 20:45:00.061657-04
+1	52886	185802	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:49:00.067101-04	2026-12-06 20:49:00.075188-04
+1	52885	185782	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:48:00.052091-04	2026-12-06 20:48:00.059904-04
+1	52887	185808	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:50:00.051784-04	2026-12-06 20:50:00.059336-04
+1	52889	185821	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:52:00.05752-04	2026-12-06 20:52:00.065431-04
+1	52890	185829	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:53:00.056253-04	2026-12-06 20:53:00.064533-04
+1	52891	185850	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:54:00.054599-04	2026-12-06 20:54:00.062863-04
+1	52892	185856	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:55:00.051881-04	2026-12-06 20:55:00.059404-04
+1	52893	185865	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:56:00.062788-04	2026-12-06 20:56:00.07043-04
+1	52915	186080	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:18:00.05434-04	2026-12-06 21:18:00.062185-04
+1	52929	186219	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:32:00.056627-04	2026-12-06 21:32:00.064377-04
+1	52894	185871	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:57:00.05214-04	2026-12-06 20:57:00.059634-04
+1	52903	185966	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:06:00.053-04	2026-12-06 21:06:00.060982-04
+1	52910	186025	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:13:00.053953-04	2026-12-06 21:13:00.061533-04
+1	52895	185879	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:58:00.051288-04	2026-12-06 20:58:00.059051-04
+1	52923	186164	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:26:00.052854-04	2026-12-06 21:26:00.060529-04
+1	52904	185972	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:07:00.065611-04	2026-12-06 21:07:00.073773-04
+1	52896	185899	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 20:59:00.056197-04	2026-12-06 20:59:00.063847-04
+1	52916	186100	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:19:00.053184-04	2026-12-06 21:19:00.061613-04
+1	52897	185906	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:00:00.055324-04	2026-12-06 21:00:00.063224-04
+1	52911	186046	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:14:00.052912-04	2026-12-06 21:14:00.060658-04
+1	52905	185980	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:08:00.05233-04	2026-12-06 21:08:00.060218-04
+1	52898	185913	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:01:00.053638-04	2026-12-06 21:01:00.061818-04
+1	52920	186127	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:23:00.053061-04	2026-12-06 21:23:00.060687-04
+1	52899	185919	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:02:00.052454-04	2026-12-06 21:02:00.060493-04
+1	52906	186000	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:09:00.056246-04	2026-12-06 21:09:00.063843-04
+1	52900	185927	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:03:00.051318-04	2026-12-06 21:03:00.059189-04
+1	52912	186052	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:15:00.05872-04	2026-12-06 21:15:00.071491-04
+1	52907	186006	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:10:00.05889-04	2026-12-06 21:10:00.066851-04
+1	52901	185949	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:04:00.052577-04	2026-12-06 21:04:00.060234-04
+1	52917	186106	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:20:00.052927-04	2026-12-06 21:20:00.060618-04
+1	52902	185956	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:05:00.052628-04	2026-12-06 21:05:00.060602-04
+1	52908	186011	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:11:00.056702-04	2026-12-06 21:11:00.064256-04
+1	52913	186061	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:16:00.051284-04	2026-12-06 21:16:00.059162-04
+1	52933	186268	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:36:00.055004-04	2026-12-06 21:36:00.062719-04
+1	52909	186017	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:12:00.063442-04	2026-12-06 21:12:00.071372-04
+1	52926	186198	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:29:00.052344-04	2026-12-06 21:29:00.060404-04
+1	52921	186148	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:24:00.054368-04	2026-12-06 21:24:00.063277-04
+1	52914	186067	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:17:00.054064-04	2026-12-06 21:17:00.061679-04
+1	52918	186113	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:21:00.051142-04	2026-12-06 21:21:00.059191-04
+1	52924	186170	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:27:00.053347-04	2026-12-06 21:27:00.061113-04
+1	52919	186119	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:22:00.051053-04	2026-12-06 21:22:00.059287-04
+1	52922	186155	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:25:00.066423-04	2026-12-06 21:25:00.074241-04
+1	52928	186213	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:31:00.05214-04	2026-12-06 21:31:00.059764-04
+1	52925	186178	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:28:00.050979-04	2026-12-06 21:28:00.058964-04
+1	52927	186204	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:30:00.05409-04	2026-12-06 21:30:00.061578-04
+1	52931	186251	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:34:00.053141-04	2026-12-06 21:34:00.061085-04
+1	52930	186229	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:33:00.058982-04	2026-12-06 21:33:00.066777-04
+1	52932	186257	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:35:00.053018-04	2026-12-06 21:35:00.061086-04
+1	52934	186274	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:37:00.050643-04	2026-12-06 21:37:00.058192-04
+1	52935	186282	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:38:00.057604-04	2026-12-06 21:38:00.065682-04
+1	52936	186303	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:39:00.067251-04	2026-12-06 21:39:00.074882-04
+1	52937	186309	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:40:00.057033-04	2026-12-06 21:40:00.065167-04
+1	52938	186316	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:41:00.051115-04	2026-12-06 21:41:00.059429-04
+1	52960	186534	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:03:00.051873-04	2026-12-06 22:03:00.059998-04
+1	52974	186686	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:17:00.057134-04	2026-12-06 22:17:00.064761-04
+1	52939	186322	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:42:00.051086-04	2026-12-06 21:42:00.059294-04
+1	52948	186415	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:51:00.051495-04	2026-12-06 21:51:00.059362-04
+1	52955	186487	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:58:00.052657-04	2026-12-06 21:58:00.060431-04
+1	52940	186331	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:43:00.050425-04	2026-12-06 21:43:00.059089-04
+1	52968	186628	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:11:00.052343-04	2026-12-06 22:11:00.060773-04
+1	52949	186421	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:52:00.050178-04	2026-12-06 21:52:00.057821-04
+1	52941	186352	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:44:00.066155-04	2026-12-06 21:44:00.078869-04
+1	52961	186557	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:04:00.055912-04	2026-12-06 22:04:00.063582-04
+1	52942	186358	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:45:00.056085-04	2026-12-06 21:45:00.064448-04
+1	52956	186508	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:59:00.054042-04	2026-12-06 21:59:00.065168-04
+1	52950	186429	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:53:00.049855-04	2026-12-06 21:53:00.057521-04
+1	52943	186367	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:46:00.050086-04	2026-12-06 21:46:00.057771-04
+1	52965	186587	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:08:00.066104-04	2026-12-06 22:08:00.073866-04
+1	52944	186373	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:47:00.052236-04	2026-12-06 21:47:00.060375-04
+1	52951	186458	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:54:00.067909-04	2026-12-06 21:54:00.081011-04
+1	52945	186381	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:48:00.05186-04	2026-12-06 21:48:00.059944-04
+1	52957	186514	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:00:00.053413-04	2026-12-06 22:00:00.061159-04
+1	52952	186464	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:55:00.054512-04	2026-12-06 21:55:00.062391-04
+1	52946	186401	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:49:00.055552-04	2026-12-06 21:49:00.063522-04
+1	52962	186563	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:05:00.051534-04	2026-12-06 22:05:00.059236-04
+1	52947	186407	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:50:00.058947-04	2026-12-06 21:50:00.067438-04
+1	52953	186473	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:56:00.052882-04	2026-12-06 21:56:00.060425-04
+1	52958	186520	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:01:00.055963-04	2026-12-06 22:01:00.062153-04
+1	52978	186731	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:21:00.061167-04	2026-12-06 22:21:00.069014-04
+1	52954	186479	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 21:57:00.055228-04	2026-12-06 21:57:00.06314-04
+1	52971	186664	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:14:00.055697-04	2026-12-06 22:14:00.064027-04
+1	52966	186616	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:09:00.052885-04	2026-12-06 22:09:00.060676-04
+1	52959	186526	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:02:00.052558-04	2026-12-06 22:02:00.060246-04
+1	52963	186573	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:06:00.051708-04	2026-12-06 22:06:00.059362-04
+1	52969	186634	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:12:00.052054-04	2026-12-06 22:12:00.06257-04
+1	52964	186579	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:07:00.052104-04	2026-12-06 22:07:00.060091-04
+1	52967	186622	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:10:00.069099-04	2026-12-06 22:10:00.076909-04
+1	52973	186681	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:16:00.061985-04	2026-12-06 22:16:00.069891-04
+1	52970	186642	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:13:00.052271-04	2026-12-06 22:13:00.060529-04
+1	52972	186670	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:15:00.051047-04	2026-12-06 22:15:00.058781-04
+1	52976	186718	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:19:00.051985-04	2026-12-06 22:19:00.059944-04
+1	52975	186697	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:18:00.053068-04	2026-12-06 22:18:00.063003-04
+1	52977	186724	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:20:00.054065-04	2026-12-06 22:20:00.061624-04
+1	52979	186737	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:22:00.053506-04	2026-12-06 22:22:00.062454-04
+1	52980	186745	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:23:00.053163-04	2026-12-06 22:23:00.060894-04
+1	52981	186766	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:24:00.057879-04	2026-12-06 22:24:00.066416-04
+1	52982	186772	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:25:00.053137-04	2026-12-06 22:25:00.061009-04
+1	52983	186781	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:26:00.057433-04	2026-12-06 22:26:00.065594-04
+1	53005	186998	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:48:00.051524-04	2026-12-06 22:48:00.059343-04
+1	53019	187146	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:02:00.068349-04	2026-12-06 23:02:00.076466-04
+1	52984	186787	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:27:00.068497-04	2026-12-06 22:27:00.076034-04
+1	52993	186883	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:36:00.05614-04	2026-12-06 22:36:00.064104-04
+1	53000	186947	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:43:00.052041-04	2026-12-06 22:43:00.059765-04
+1	52985	186795	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:28:00.053432-04	2026-12-06 22:28:00.062154-04
+1	53013	187092	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:56:00.0558-04	2026-12-06 22:56:00.063452-04
+1	52994	186892	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:37:00.065014-04	2026-12-06 22:37:00.073105-04
+1	52986	186815	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:29:00.056118-04	2026-12-06 22:29:00.063923-04
+1	53006	187018	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:49:00.058602-04	2026-12-06 22:49:00.066335-04
+1	52987	186821	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:30:00.051816-04	2026-12-06 22:30:00.059646-04
+1	53001	186968	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:44:00.05751-04	2026-12-06 22:44:00.065308-04
+1	52995	186900	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:38:00.052284-04	2026-12-06 22:38:00.060487-04
+1	52988	186832	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:31:00.052543-04	2026-12-06 22:31:00.060339-04
+1	53010	187055	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:53:00.053406-04	2026-12-06 22:53:00.060998-04
+1	52989	186838	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:32:00.056067-04	2026-12-06 22:32:00.066528-04
+1	52996	186920	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:39:00.052911-04	2026-12-06 22:39:00.060762-04
+1	52990	186846	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:33:00.055388-04	2026-12-06 22:33:00.063183-04
+1	53002	186975	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:45:00.051989-04	2026-12-06 22:45:00.059999-04
+1	52997	186926	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:40:00.057049-04	2026-12-06 22:40:00.064607-04
+1	52991	186867	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:34:00.058984-04	2026-12-06 22:34:00.066875-04
+1	53007	187024	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:50:00.054642-04	2026-12-06 22:50:00.066538-04
+1	52992	186873	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:35:00.062501-04	2026-12-06 22:35:00.070622-04
+1	52998	186933	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:41:00.05353-04	2026-12-06 22:41:00.061428-04
+1	53003	186984	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:46:00.05206-04	2026-12-06 22:46:00.059942-04
+1	53023	187194	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:06:00.05796-04	2026-12-06 23:06:00.066359-04
+1	52999	186939	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:42:00.0526-04	2026-12-06 22:42:00.063781-04
+1	53016	187127	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:59:00.05334-04	2026-12-06 22:59:00.061033-04
+1	53011	187077	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:54:00.05297-04	2026-12-06 22:54:00.060883-04
+1	53004	186990	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:47:00.053867-04	2026-12-06 22:47:00.061886-04
+1	53008	187041	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:51:00.062479-04	2026-12-06 22:51:00.073299-04
+1	53014	187098	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:57:00.051809-04	2026-12-06 22:57:00.059558-04
+1	53009	187047	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:52:00.051772-04	2026-12-06 22:52:00.059596-04
+1	53012	187083	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:55:00.053466-04	2026-12-06 22:55:00.061439-04
+1	53018	187140	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:01:00.052805-04	2026-12-06 23:01:00.060377-04
+1	53015	187106	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 22:58:00.056483-04	2026-12-06 22:58:00.064209-04
+1	53017	187133	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:00:00.056026-04	2026-12-06 23:00:00.063985-04
+1	53021	187178	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:04:00.062854-04	2026-12-06 23:04:00.07051-04
+1	53020	187154	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:03:00.072887-04	2026-12-06 23:03:00.080832-04
+1	53022	187184	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:05:00.052086-04	2026-12-06 23:05:00.060252-04
+1	53024	187200	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:07:00.054163-04	2026-12-06 23:07:00.062223-04
+1	53025	187259	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:08:00.051669-04	2026-12-06 23:08:00.059434-04
+1	53026	187281	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:09:00.058756-04	2026-12-06 23:09:00.066301-04
+1	53027	187287	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:10:00.05517-04	2026-12-06 23:10:00.066377-04
+1	53028	187293	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:11:00.065125-04	2026-12-06 23:11:00.073573-04
+1	53050	187512	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:33:00.054011-04	2026-12-06 23:33:00.063846-04
+1	53064	187662	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:47:00.057034-04	2026-12-06 23:47:00.064624-04
+1	53029	187299	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:12:00.05181-04	2026-12-06 23:12:00.061015-04
+1	53038	187396	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:21:00.059206-04	2026-12-06 23:21:00.066897-04
+1	53045	187460	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:28:00.051848-04	2026-12-06 23:28:00.059305-04
+1	53030	187308	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:13:00.05689-04	2026-12-06 23:13:00.064492-04
+1	53058	187605	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:41:00.051032-04	2026-12-06 23:41:00.058484-04
+1	53039	187402	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:22:00.052936-04	2026-12-06 23:22:00.060556-04
+1	53031	187329	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:14:00.050663-04	2026-12-06 23:14:00.058696-04
+1	53051	187533	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:34:00.051037-04	2026-12-06 23:34:00.058515-04
+1	53032	187336	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:15:00.053101-04	2026-12-06 23:15:00.060763-04
+1	53046	187480	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:29:00.052833-04	2026-12-06 23:29:00.062858-04
+1	53040	187410	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:23:00.05264-04	2026-12-06 23:23:00.060434-04
+1	53033	187345	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:16:00.055882-04	2026-12-06 23:16:00.0635-04
+1	53055	187563	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:38:00.052684-04	2026-12-06 23:38:00.060353-04
+1	53034	187351	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:17:00.051137-04	2026-12-06 23:17:00.058826-04
+1	53041	187431	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:24:00.05028-04	2026-12-06 23:24:00.058427-04
+1	53035	187362	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:18:00.053029-04	2026-12-06 23:18:00.061301-04
+1	53047	187486	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:30:00.05229-04	2026-12-06 23:30:00.060068-04
+1	53042	187437	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:25:00.052123-04	2026-12-06 23:25:00.059649-04
+1	53036	187383	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:19:00.051303-04	2026-12-06 23:19:00.058621-04
+1	53052	187539	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:35:00.062073-04	2026-12-06 23:35:00.069884-04
+1	53037	187389	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:20:00.057636-04	2026-12-06 23:20:00.065357-04
+1	53043	187446	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:26:00.052918-04	2026-12-06 23:26:00.060651-04
+1	53048	187495	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:31:00.059415-04	2026-12-06 23:31:00.067151-04
+1	53068	187703	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:51:00.051095-04	2026-12-06 23:51:00.059213-04
+1	53044	187452	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:27:00.055499-04	2026-12-06 23:27:00.063674-04
+1	53061	187640	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:44:00.050832-04	2026-12-06 23:44:00.05859-04
+1	53056	187584	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:39:00.056505-04	2026-12-06 23:39:00.064286-04
+1	53049	187504	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:32:00.053169-04	2026-12-06 23:32:00.060919-04
+1	53053	187549	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:36:00.054042-04	2026-12-06 23:36:00.061864-04
+1	53059	187611	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:42:00.051772-04	2026-12-06 23:42:00.05968-04
+1	53054	187555	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:37:00.050614-04	2026-12-06 23:37:00.058002-04
+1	53057	187598	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:40:00.052311-04	2026-12-06 23:40:00.060201-04
+1	53063	187655	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:46:00.052304-04	2026-12-06 23:46:00.06048-04
+1	53060	187619	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:43:00.052421-04	2026-12-06 23:43:00.060324-04
+1	53062	187646	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:45:00.064142-04	2026-12-06 23:45:00.071755-04
+1	53066	187690	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:49:00.051263-04	2026-12-06 23:49:00.060281-04
+1	53065	187670	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:48:00.050935-04	2026-12-06 23:48:00.058707-04
+1	53067	187696	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:50:00.166612-04	2026-12-06 23:50:00.174259-04
+1	53069	187709	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:52:00.052555-04	2026-12-06 23:52:00.060556-04
+1	53070	187717	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:53:00.067067-04	2026-12-06 23:53:00.077987-04
+1	53071	187738	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:54:00.061515-04	2026-12-06 23:54:00.06937-04
+1	53072	187744	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:55:00.058869-04	2026-12-06 23:55:00.066845-04
+1	53073	187753	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:56:00.054126-04	2026-12-06 23:56:00.062096-04
+1	53095	188064	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:18:00.051058-04	2026-12-07 00:18:00.058401-04
+1	53109	188209	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:32:00.058931-04	2026-12-07 00:32:00.066072-04
+1	53074	187759	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:57:00.052615-04	2026-12-06 23:57:00.06049-04
+1	53083	187947	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:06:00.056792-04	2026-12-07 00:06:00.068137-04
+1	53090	188011	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:13:00.052548-04	2026-12-07 00:13:00.064717-04
+1	53075	187767	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:58:00.055189-04	2026-12-06 23:58:00.064044-04
+1	53103	188148	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:26:00.052586-04	2026-12-07 00:26:00.060771-04
+1	53084	187954	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:07:00.047704-04	2026-12-07 00:07:00.055231-04
+1	53076	187787	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-06 23:59:00.054427-04	2026-12-06 23:59:00.06487-04
+1	53096	188085	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:19:00.05247-04	2026-12-07 00:19:00.060321-04
+1	53077	187796	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:00:00.059683-04	2026-12-07 00:00:00.069888-04
+1	53091	188032	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:14:00.051983-04	2026-12-07 00:14:00.059874-04
+1	53085	187962	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:08:00.057456-04	2026-12-07 00:08:00.065157-04
+1	53078	187894	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:01:00.060301-04	2026-12-07 00:01:00.067754-04
+1	53100	188112	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:23:00.052427-04	2026-12-07 00:23:00.063576-04
+1	53079	187900	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:02:00.056361-04	2026-12-07 00:02:00.064459-04
+1	53086	187983	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:09:00.053818-04	2026-12-07 00:09:00.061352-04
+1	53080	187908	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:03:00.085033-04	2026-12-07 00:03:00.092627-04
+1	53092	188038	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:15:00.055868-04	2026-12-07 00:15:00.064518-04
+1	53087	187989	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:10:00.053851-04	2026-12-07 00:10:00.061796-04
+1	53081	187931	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:04:00.053356-04	2026-12-07 00:04:00.061808-04
+1	53097	188091	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:20:00.051925-04	2026-12-07 00:20:00.060079-04
+1	53082	187937	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:05:00.059123-04	2026-12-07 00:05:00.067015-04
+1	53088	187996	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:11:00.071143-04	2026-12-07 00:11:00.078658-04
+1	53093	188047	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:16:00.052346-04	2026-12-07 00:16:00.060163-04
+1	53113	188256	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:36:00.057966-04	2026-12-07 00:36:00.065973-04
+1	53089	188002	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:12:00.065006-04	2026-12-07 00:12:00.075771-04
+1	53106	188182	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:29:00.051379-04	2026-12-07 00:29:00.059182-04
+1	53101	188133	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:24:00.055964-04	2026-12-07 00:24:00.064211-04
+1	53094	188053	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:17:00.051083-04	2026-12-07 00:17:00.058806-04
+1	53098	188098	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:21:00.051193-04	2026-12-07 00:21:00.059447-04
+1	53104	188154	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:27:00.051231-04	2026-12-07 00:27:00.058842-04
+1	53099	188104	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:22:00.050607-04	2026-12-07 00:22:00.058885-04
+1	53102	188139	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:25:00.052882-04	2026-12-07 00:25:00.060667-04
+1	53108	188195	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:31:00.050641-04	2026-12-07 00:31:00.059034-04
+1	53105	188162	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:28:00.053403-04	2026-12-07 00:28:00.061055-04
+1	53107	188188	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:30:00.057616-04	2026-12-07 00:30:00.065481-04
+1	53111	188241	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:34:00.052456-04	2026-12-07 00:34:00.061432-04
+1	53110	188220	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:33:00.059137-04	2026-12-07 00:33:00.066859-04
+1	53112	188247	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:35:00.060551-04	2026-12-07 00:35:00.068703-04
+1	53114	188263	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:37:00.053158-04	2026-12-07 00:37:00.061673-04
+1	53115	188271	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:38:00.060974-04	2026-12-07 00:38:00.069012-04
+1	53116	188292	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:39:00.057602-04	2026-12-07 00:39:00.068469-04
+1	53117	188298	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:40:00.056182-04	2026-12-07 00:40:00.063711-04
+1	53118	188304	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:41:00.052684-04	2026-12-07 00:41:00.06055-04
+1	53140	188514	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:03:00.05122-04	2026-12-07 01:03:00.059216-04
+1	53154	188657	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:17:00.059674-04	2026-12-07 01:17:00.067455-04
+1	53119	188310	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:42:00.052853-04	2026-12-07 00:42:00.060585-04
+1	53128	188402	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:51:00.050919-04	2026-12-07 00:51:00.058547-04
+1	53135	188467	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:58:00.05618-04	2026-12-07 00:58:00.064152-04
+1	53120	188318	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:43:00.051899-04	2026-12-07 00:43:00.059427-04
+1	53148	188598	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:11:00.051961-04	2026-12-07 01:11:00.060027-04
+1	53129	188408	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:52:00.050495-04	2026-12-07 00:52:00.058156-04
+1	53121	188339	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:44:00.04984-04	2026-12-07 00:44:00.057444-04
+1	53141	188536	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:04:00.052665-04	2026-12-07 01:04:00.060634-04
+1	53122	188345	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:45:00.051045-04	2026-12-07 00:45:00.05868-04
+1	53136	188487	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:59:00.05543-04	2026-12-07 00:59:00.063338-04
+1	53130	188416	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:53:00.052116-04	2026-12-07 00:53:00.060077-04
+1	53123	188354	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:46:00.052894-04	2026-12-07 00:46:00.060856-04
+1	53145	188566	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:08:00.05169-04	2026-12-07 01:08:00.059455-04
+1	53124	188360	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:47:00.05147-04	2026-12-07 00:47:00.060059-04
+1	53131	188437	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:54:00.051527-04	2026-12-07 00:54:00.059721-04
+1	53125	188368	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:48:00.052491-04	2026-12-07 00:48:00.06005-04
+1	53137	188493	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:00:00.051275-04	2026-12-07 01:00:00.059216-04
+1	53132	188443	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:55:00.05171-04	2026-12-07 00:55:00.05968-04
+1	53126	188388	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:49:00.05177-04	2026-12-07 00:49:00.059721-04
+1	53142	188542	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:05:00.064647-04	2026-12-07 01:05:00.073024-04
+1	53127	188395	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:50:00.058832-04	2026-12-07 00:50:00.067228-04
+1	53133	188453	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:56:00.066637-04	2026-12-07 00:56:00.074544-04
+1	53138	188500	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:01:00.050778-04	2026-12-07 01:01:00.058526-04
+1	53158	188703	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:21:00.056526-04	2026-12-07 01:21:00.064488-04
+1	53134	188459	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 00:57:00.049884-04	2026-12-07 00:57:00.057596-04
+1	53151	188636	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:14:00.05337-04	2026-12-07 01:14:00.061329-04
+1	53146	188586	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:09:00.055033-04	2026-12-07 01:09:00.062972-04
+1	53139	188506	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:02:00.056034-04	2026-12-07 01:02:00.064048-04
+1	53143	188552	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:06:00.060051-04	2026-12-07 01:06:00.071603-04
+1	53149	188604	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:12:00.056393-04	2026-12-07 01:12:00.066417-04
+1	53144	188558	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:07:00.050784-04	2026-12-07 01:07:00.058661-04
+1	53147	188592	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:10:00.05264-04	2026-12-07 01:10:00.060395-04
+1	53153	188651	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:16:00.062077-04	2026-12-07 01:16:00.069716-04
+1	53150	188612	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:13:00.053064-04	2026-12-07 01:13:00.060446-04
+1	53152	188642	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:15:00.051906-04	2026-12-07 01:15:00.059605-04
+1	53156	188690	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:19:00.049919-04	2026-12-07 01:19:00.057616-04
+1	53155	188668	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:18:00.056886-04	2026-12-07 01:18:00.064763-04
+1	53157	188697	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:20:00.0525-04	2026-12-07 01:20:00.060054-04
+1	53159	188709	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:22:00.057718-04	2026-12-07 01:22:00.06531-04
+1	53160	188717	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:23:00.053383-04	2026-12-07 01:23:00.061364-04
+1	53161	188739	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:24:00.06618-04	2026-12-07 01:24:00.076384-04
+1	53162	188745	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:25:00.072153-04	2026-12-07 01:25:00.079901-04
+1	53163	188754	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:26:00.051411-04	2026-12-07 01:26:00.061686-04
+1	53185	188972	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:48:00.080544-04	2026-12-07 01:48:00.088671-04
+1	53199	189116	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:02:00.055632-04	2026-12-07 02:02:00.063636-04
+1	53164	188760	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:27:00.051778-04	2026-12-07 01:27:00.059452-04
+1	53173	188853	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:36:00.067198-04	2026-12-07 01:36:00.074987-04
+1	53180	188914	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:43:00.051228-04	2026-12-07 01:43:00.059422-04
+1	53165	188768	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:28:00.050721-04	2026-12-07 01:28:00.058395-04
+1	53193	189056	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:56:00.050478-04	2026-12-07 01:56:00.058315-04
+1	53174	188859	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:37:00.059166-04	2026-12-07 01:37:00.066715-04
+1	53166	188788	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:29:00.055883-04	2026-12-07 01:29:00.063683-04
+1	53186	188993	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:49:00.051193-04	2026-12-07 01:49:00.059532-04
+1	53167	188794	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:30:00.052999-04	2026-12-07 01:30:00.060882-04
+1	53181	188943	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:44:00.049991-04	2026-12-07 01:44:00.058316-04
+1	53175	188867	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:38:00.052763-04	2026-12-07 01:38:00.060309-04
+1	53168	188801	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:31:00.050522-04	2026-12-07 01:31:00.062421-04
+1	53190	189020	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:53:00.052973-04	2026-12-07 01:53:00.061014-04
+1	53169	188807	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:32:00.052529-04	2026-12-07 01:32:00.060584-04
+1	53176	188887	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:39:00.068358-04	2026-12-07 01:39:00.079621-04
+1	53170	188815	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:33:00.054011-04	2026-12-07 01:33:00.065672-04
+1	53182	188949	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:45:00.051306-04	2026-12-07 01:45:00.059939-04
+1	53177	188893	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:40:00.053177-04	2026-12-07 01:40:00.060938-04
+1	53171	188836	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:34:00.051528-04	2026-12-07 01:34:00.05971-04
+1	53187	188999	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:50:00.055671-04	2026-12-07 01:50:00.063545-04
+1	53172	188843	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:35:00.051949-04	2026-12-07 01:35:00.059829-04
+1	53178	188900	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:41:00.058569-04	2026-12-07 01:41:00.066594-04
+1	53183	188958	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:46:00.051063-04	2026-12-07 01:46:00.058755-04
+1	53203	189162	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:06:00.052978-04	2026-12-07 02:06:00.065419-04
+1	53179	188906	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:42:00.063245-04	2026-12-07 01:42:00.074265-04
+1	53196	189097	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:59:00.058395-04	2026-12-07 01:59:00.066031-04
+1	53191	189041	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:54:00.050048-04	2026-12-07 01:54:00.057817-04
+1	53184	188964	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:47:00.051252-04	2026-12-07 01:47:00.059059-04
+1	53188	189005	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:51:00.056335-04	2026-12-07 01:51:00.064297-04
+1	53194	189062	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:57:00.051567-04	2026-12-07 01:57:00.0593-04
+1	53189	189012	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:52:00.056448-04	2026-12-07 01:52:00.06422-04
+1	53192	189047	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:55:00.071648-04	2026-12-07 01:55:00.080318-04
+1	53198	189110	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:01:00.059119-04	2026-12-07 02:01:00.066875-04
+1	53195	189077	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 01:58:00.053966-04	2026-12-07 01:58:00.061634-04
+1	53197	189103	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:00:00.061572-04	2026-12-07 02:00:00.069335-04
+1	53201	189146	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:04:00.051169-04	2026-12-07 02:04:00.059159-04
+1	53200	189124	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:03:00.05277-04	2026-12-07 02:03:00.06077-04
+1	53202	189152	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:05:00.058601-04	2026-12-07 02:05:00.066263-04
+1	53204	189175	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:07:00.051068-04	2026-12-07 02:07:00.058706-04
+1	53205	189184	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:08:00.050441-04	2026-12-07 02:08:00.058274-04
+1	53206	189204	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:09:00.055753-04	2026-12-07 02:09:00.063533-04
+1	53207	189210	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:10:00.072801-04	2026-12-07 02:10:00.080668-04
+1	53208	189216	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:11:00.050959-04	2026-12-07 02:11:00.058343-04
+1	53230	189431	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:33:00.055509-04	2026-12-07 02:33:00.06299-04
+1	53244	189748	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:47:00.051766-04	2026-12-07 02:47:00.059866-04
+1	53209	189223	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:12:00.057183-04	2026-12-07 02:12:00.065992-04
+1	53218	189319	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:21:00.051862-04	2026-12-07 02:21:00.059988-04
+1	53225	189384	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:28:00.052096-04	2026-12-07 02:28:00.059888-04
+1	53210	189231	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:13:00.057589-04	2026-12-07 02:13:00.065676-04
+1	53238	189691	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:41:00.051989-04	2026-12-07 02:41:00.059702-04
+1	53219	189325	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:22:00.056301-04	2026-12-07 02:22:00.063951-04
+1	53211	189252	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:14:00.061922-04	2026-12-07 02:14:00.069659-04
+1	53231	189629	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:34:00.052441-04	2026-12-07 02:34:00.060478-04
+1	53212	189258	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:15:00.052054-04	2026-12-07 02:15:00.059958-04
+1	53226	189404	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:29:00.062979-04	2026-12-07 02:29:00.072136-04
+1	53220	189333	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:23:00.06199-04	2026-12-07 02:23:00.069672-04
+1	53213	189267	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:16:00.06181-04	2026-12-07 02:16:00.06941-04
+1	53235	189658	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:38:00.050895-04	2026-12-07 02:38:00.058586-04
+1	53214	189273	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:17:00.050413-04	2026-12-07 02:17:00.05806-04
+1	53221	189354	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:24:00.053002-04	2026-12-07 02:24:00.060818-04
+1	53215	189285	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:18:00.055928-04	2026-12-07 02:18:00.063719-04
+1	53227	189410	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:30:00.053479-04	2026-12-07 02:30:00.061764-04
+1	53222	189361	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:25:00.054772-04	2026-12-07 02:25:00.062486-04
+1	53216	189306	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:19:00.050689-04	2026-12-07 02:19:00.058301-04
+1	53232	189635	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:35:00.056467-04	2026-12-07 02:35:00.064348-04
+1	53217	189313	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:20:00.054033-04	2026-12-07 02:20:00.061638-04
+1	53223	189370	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:26:00.057182-04	2026-12-07 02:26:00.065345-04
+1	53228	189417	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:31:00.053522-04	2026-12-07 02:31:00.06113-04
+1	53248	189790	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:51:00.050871-04	2026-12-07 02:51:00.058845-04
+1	53224	189376	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:27:00.056911-04	2026-12-07 02:27:00.066043-04
+1	53241	189727	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:44:00.054135-04	2026-12-07 02:44:00.061955-04
+1	53236	189679	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:39:00.051639-04	2026-12-07 02:39:00.05931-04
+1	53229	189423	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:32:00.051764-04	2026-12-07 02:32:00.059371-04
+1	53233	189644	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:36:00.05858-04	2026-12-07 02:36:00.066112-04
+1	53239	189697	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:42:00.054339-04	2026-12-07 02:42:00.0622-04
+1	53234	189650	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:37:00.062027-04	2026-12-07 02:37:00.06979-04
+1	53237	189685	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:40:00.050766-04	2026-12-07 02:40:00.058369-04
+1	53243	189742	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:46:00.06602-04	2026-12-07 02:46:00.073893-04
+1	53240	189705	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:43:00.054493-04	2026-12-07 02:43:00.063667-04
+1	53242	189733	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:45:00.055189-04	2026-12-07 02:45:00.062999-04
+1	53246	189777	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:49:00.051867-04	2026-12-07 02:49:00.059654-04
+1	53245	189756	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:48:00.053671-04	2026-12-07 02:48:00.061435-04
+1	53247	189783	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:50:00.070854-04	2026-12-07 02:50:00.079018-04
+1	53249	189796	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:52:00.058773-04	2026-12-07 02:52:00.066799-04
+1	53250	189804	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:53:00.053919-04	2026-12-07 02:53:00.061951-04
+1	53251	189825	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:54:00.042814-04	2026-12-07 02:54:00.050864-04
+1	53252	189831	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:55:00.059821-04	2026-12-07 02:55:00.068033-04
+1	53253	189841	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:56:00.051444-04	2026-12-07 02:56:00.059606-04
+1	53275	190062	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:18:00.053272-04	2026-12-07 03:18:00.061141-04
+1	53289	190200	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:32:00.050808-04	2026-12-07 03:32:00.058478-04
+1	53254	189847	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:57:00.052137-04	2026-12-07 02:57:00.060649-04
+1	53263	189940	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:06:00.053548-04	2026-12-07 03:06:00.061375-04
+1	53270	190002	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:13:00.05618-04	2026-12-07 03:13:00.064126-04
+1	53255	189855	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:58:00.049873-04	2026-12-07 02:58:00.058078-04
+1	53283	190145	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:26:00.056534-04	2026-12-07 03:26:00.064423-04
+1	53264	189945	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:07:00.049718-04	2026-12-07 03:07:00.057285-04
+1	53256	189875	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 02:59:00.05515-04	2026-12-07 02:59:00.063597-04
+1	53276	190082	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:19:00.072841-04	2026-12-07 03:19:00.080499-04
+1	53257	189882	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:00:00.062992-04	2026-12-07 03:00:00.070778-04
+1	53271	190029	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:14:00.055954-04	2026-12-07 03:14:00.063934-04
+1	53265	189953	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:08:00.069164-04	2026-12-07 03:08:00.077527-04
+1	53258	189889	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:01:00.050046-04	2026-12-07 03:01:00.05789-04
+1	53280	190109	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:23:00.059096-04	2026-12-07 03:23:00.067523-04
+1	53259	189895	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:02:00.050967-04	2026-12-07 03:02:00.058532-04
+1	53266	189973	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:09:00.051287-04	2026-12-07 03:09:00.059223-04
+1	53260	189903	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:03:00.052516-04	2026-12-07 03:03:00.060447-04
+1	53272	190035	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:15:00.05298-04	2026-12-07 03:15:00.061028-04
+1	53267	189979	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:10:00.052127-04	2026-12-07 03:10:00.059989-04
+1	53261	189924	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:04:00.054496-04	2026-12-07 03:04:00.062317-04
+1	53277	190088	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:20:00.073656-04	2026-12-07 03:20:00.081603-04
+1	53262	189930	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:05:00.065167-04	2026-12-07 03:05:00.073589-04
+1	53268	189988	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:11:00.05207-04	2026-12-07 03:11:00.059851-04
+1	53273	190045	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:16:00.05311-04	2026-12-07 03:16:00.060784-04
+1	53293	190244	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:36:00.051937-04	2026-12-07 03:36:00.059884-04
+1	53269	189994	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:12:00.053013-04	2026-12-07 03:12:00.061879-04
+1	53286	190181	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:29:00.052154-04	2026-12-07 03:29:00.072006-04
+1	53281	190130	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:24:00.060678-04	2026-12-07 03:24:00.068604-04
+1	53274	190051	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:17:00.052856-04	2026-12-07 03:17:00.060494-04
+1	53278	190095	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:21:00.06892-04	2026-12-07 03:21:00.076349-04
+1	53284	190151	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:27:00.053-04	2026-12-07 03:27:00.060586-04
+1	53279	190101	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:22:00.070683-04	2026-12-07 03:22:00.078555-04
+1	53282	190136	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:25:00.078982-04	2026-12-07 03:25:00.087111-04
+1	53288	190194	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:31:00.052059-04	2026-12-07 03:31:00.06004-04
+1	53285	190160	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:28:00.055494-04	2026-12-07 03:28:00.063212-04
+1	53287	190187	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:30:00.059574-04	2026-12-07 03:30:00.067201-04
+1	53291	190229	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:34:00.062891-04	2026-12-07 03:34:00.070087-04
+1	53290	190208	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:33:00.040881-04	2026-12-07 03:33:00.048033-04
+1	53292	190235	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:35:00.049097-04	2026-12-07 03:35:00.056144-04
+1	53294	190250	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:37:00.079631-04	2026-12-07 03:37:00.092993-04
+1	53295	190258	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:38:00.056155-04	2026-12-07 03:38:00.06354-04
+1	53296	190278	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:39:00.055703-04	2026-12-07 03:39:00.065271-04
+1	53297	190284	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:40:00.051076-04	2026-12-07 03:40:00.058126-04
+1	53298	190291	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:41:00.052025-04	2026-12-07 03:41:00.059715-04
+1	53320	190501	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:03:00.05157-04	2026-12-07 04:03:00.059221-04
+1	53334	190641	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:17:00.05006-04	2026-12-07 04:17:00.058021-04
+1	53299	190297	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:42:00.057802-04	2026-12-07 03:42:00.064931-04
+1	53308	190389	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:51:00.049073-04	2026-12-07 03:51:00.056332-04
+1	53315	190453	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:58:00.052358-04	2026-12-07 03:58:00.06002-04
+1	53300	190305	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:43:00.074789-04	2026-12-07 03:43:00.082295-04
+1	53328	190585	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:11:00.052972-04	2026-12-07 04:11:00.060927-04
+1	53309	190395	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:52:00.049536-04	2026-12-07 03:52:00.05697-04
+1	53301	190326	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:44:00.05819-04	2026-12-07 03:44:00.065485-04
+1	53321	190523	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:04:00.052513-04	2026-12-07 04:04:00.060273-04
+1	53302	190332	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:45:00.059308-04	2026-12-07 03:45:00.067091-04
+1	53316	190473	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:59:00.052631-04	2026-12-07 03:59:00.060546-04
+1	53310	190403	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:53:00.058087-04	2026-12-07 03:53:00.06783-04
+1	53303	190341	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:46:00.064558-04	2026-12-07 03:46:00.070175-04
+1	53325	190553	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:08:00.05805-04	2026-12-07 04:08:00.066445-04
+1	53304	190347	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:47:00.050092-04	2026-12-07 03:47:00.05761-04
+1	53311	190424	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:54:00.05657-04	2026-12-07 03:54:00.067275-04
+1	53305	190355	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:48:00.051268-04	2026-12-07 03:48:00.058527-04
+1	53317	190480	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:00:00.053482-04	2026-12-07 04:00:00.061568-04
+1	53312	190430	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:55:00.059947-04	2026-12-07 03:55:00.067421-04
+1	53306	190376	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:49:00.0519-04	2026-12-07 03:49:00.059567-04
+1	53322	190529	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:05:00.07254-04	2026-12-07 04:05:00.080329-04
+1	53307	190382	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:50:00.059097-04	2026-12-07 03:50:00.066288-04
+1	53313	190439	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:56:00.051213-04	2026-12-07 03:56:00.058957-04
+1	53318	190487	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:01:00.052998-04	2026-12-07 04:01:00.060676-04
+1	53338	190686	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:21:00.07215-04	2026-12-07 04:21:00.079948-04
+1	53314	190445	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 03:57:00.051598-04	2026-12-07 03:57:00.059405-04
+1	53331	190620	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:14:00.050945-04	2026-12-07 04:14:00.058682-04
+1	53326	190573	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:09:00.051962-04	2026-12-07 04:09:00.059544-04
+1	53319	190493	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:02:00.050812-04	2026-12-07 04:02:00.05841-04
+1	53323	190539	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:06:00.051452-04	2026-12-07 04:06:00.059408-04
+1	53329	190591	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:12:00.047812-04	2026-12-07 04:12:00.055378-04
+1	53324	190545	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:07:00.073854-04	2026-12-07 04:07:00.081949-04
+1	53327	190579	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:10:00.053457-04	2026-12-07 04:10:00.061323-04
+1	53333	190635	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:16:00.051625-04	2026-12-07 04:16:00.059193-04
+1	53330	190599	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:13:00.068874-04	2026-12-07 04:13:00.076622-04
+1	53332	190626	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:15:00.049399-04	2026-12-07 04:15:00.057165-04
+1	53336	190673	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:19:00.058591-04	2026-12-07 04:19:00.067253-04
+1	53335	190652	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:18:00.067533-04	2026-12-07 04:18:00.074995-04
+1	53337	190679	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:20:00.057232-04	2026-12-07 04:20:00.065414-04
+1	53339	190692	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:22:00.056987-04	2026-12-07 04:22:00.066544-04
+1	53340	190700	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:23:00.071827-04	2026-12-07 04:23:00.079534-04
+1	53341	190721	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:24:00.053961-04	2026-12-07 04:24:00.061554-04
+1	53342	190727	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:25:00.05044-04	2026-12-07 04:25:00.05772-04
+1	53343	190736	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:26:00.053131-04	2026-12-07 04:26:00.060862-04
+1	53365	190954	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:48:00.057654-04	2026-12-07 04:48:00.06544-04
+1	53379	191090	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:02:00.053297-04	2026-12-07 05:02:00.061149-04
+1	53344	190748	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:27:00.052594-04	2026-12-07 04:27:00.060247-04
+1	53353	190840	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:36:00.054475-04	2026-12-07 04:36:00.062389-04
+1	53360	190903	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:43:00.052997-04	2026-12-07 04:43:00.060984-04
+1	53345	190756	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:28:00.051787-04	2026-12-07 04:28:00.059891-04
+1	53373	191037	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:56:00.075957-04	2026-12-07 04:56:00.086695-04
+1	53354	190847	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:37:00.051009-04	2026-12-07 04:37:00.058815-04
+1	53346	190776	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:29:00.051359-04	2026-12-07 04:29:00.058958-04
+1	53366	190974	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:49:00.069097-04	2026-12-07 04:49:00.077317-04
+1	53347	190782	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:30:00.054404-04	2026-12-07 04:30:00.062218-04
+1	53361	190924	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:44:00.051457-04	2026-12-07 04:44:00.059196-04
+1	53355	190856	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:38:00.052767-04	2026-12-07 04:38:00.060454-04
+1	53348	190789	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:31:00.052721-04	2026-12-07 04:31:00.060268-04
+1	53370	191001	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:53:00.053065-04	2026-12-07 04:53:00.060601-04
+1	53349	190795	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:32:00.067198-04	2026-12-07 04:32:00.07524-04
+1	53356	190876	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:39:00.051212-04	2026-12-07 04:39:00.059162-04
+1	53350	190803	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:33:00.067609-04	2026-12-07 04:33:00.075309-04
+1	53362	190930	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:45:00.053112-04	2026-12-07 04:45:00.061036-04
+1	53357	190882	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:40:00.052454-04	2026-12-07 04:40:00.060311-04
+1	53351	190824	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:34:00.060782-04	2026-12-07 04:34:00.068356-04
+1	53367	190980	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:50:00.068471-04	2026-12-07 04:50:00.07805-04
+1	53352	190831	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:35:00.051837-04	2026-12-07 04:35:00.059583-04
+1	53358	190889	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:41:00.09781-04	2026-12-07 04:41:00.105761-04
+1	53363	190939	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:46:00.07258-04	2026-12-07 04:46:00.080424-04
+1	53383	191137	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:06:00.051721-04	2026-12-07 05:06:00.059448-04
+1	53359	190895	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:42:00.0526-04	2026-12-07 04:42:00.060294-04
+1	53376	191071	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:59:00.052287-04	2026-12-07 04:59:00.060166-04
+1	53371	191022	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:54:00.053375-04	2026-12-07 04:54:00.061011-04
+1	53364	190946	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:47:00.05198-04	2026-12-07 04:47:00.059583-04
+1	53368	190987	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:51:00.05296-04	2026-12-07 04:51:00.060799-04
+1	53374	191043	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:57:00.076064-04	2026-12-07 04:57:00.087624-04
+1	53369	190993	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:52:00.059999-04	2026-12-07 04:52:00.067666-04
+1	53372	191028	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:55:00.05376-04	2026-12-07 04:55:00.061483-04
+1	53378	191084	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:01:00.062026-04	2026-12-07 05:01:00.070148-04
+1	53375	191051	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 04:58:00.059621-04	2026-12-07 04:58:00.067658-04
+1	53377	191077	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:00:00.0532-04	2026-12-07 05:00:00.060971-04
+1	53381	191120	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:04:00.051021-04	2026-12-07 05:04:00.059301-04
+1	53380	191098	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:03:00.072843-04	2026-12-07 05:03:00.081098-04
+1	53382	191126	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:05:00.052518-04	2026-12-07 05:05:00.06038-04
+1	53384	191144	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:07:00.072369-04	2026-12-07 05:07:00.080296-04
+1	53385	191152	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:08:00.053987-04	2026-12-07 05:08:00.061339-04
+1	53386	191172	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:09:00.069772-04	2026-12-07 05:09:00.07486-04
+1	53387	191178	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:10:00.06745-04	2026-12-07 05:10:00.075376-04
+1	53388	191184	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:11:00.072767-04	2026-12-07 05:11:00.081012-04
+1	53410	191403	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:33:00.05457-04	2026-12-07 05:33:00.062347-04
+1	53424	191546	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:47:00.05077-04	2026-12-07 05:47:00.058335-04
+1	53389	191190	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:12:00.054221-04	2026-12-07 05:12:00.066786-04
+1	53398	191285	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:21:00.05808-04	2026-12-07 05:21:00.065611-04
+1	53405	191349	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:28:00.053973-04	2026-12-07 05:28:00.061883-04
+1	53390	191199	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:13:00.055718-04	2026-12-07 05:13:00.063456-04
+1	53418	191488	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:41:00.050781-04	2026-12-07 05:41:00.058439-04
+1	53399	191291	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:22:00.055927-04	2026-12-07 05:22:00.063719-04
+1	53391	191220	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:14:00.055765-04	2026-12-07 05:14:00.063171-04
+1	53411	191425	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:34:00.05346-04	2026-12-07 05:34:00.061309-04
+1	53392	191226	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:15:00.052567-04	2026-12-07 05:15:00.060392-04
+1	53406	191369	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:29:00.055415-04	2026-12-07 05:29:00.066635-04
+1	53400	191299	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:23:00.058899-04	2026-12-07 05:23:00.066668-04
+1	53393	191235	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:16:00.052458-04	2026-12-07 05:16:00.059824-04
+1	53415	191456	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:38:00.053558-04	2026-12-07 05:38:00.061649-04
+1	53394	191241	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:17:00.054363-04	2026-12-07 05:17:00.061997-04
+1	53401	191320	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:24:00.056514-04	2026-12-07 05:24:00.065205-04
+1	53395	191252	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:18:00.052158-04	2026-12-07 05:18:00.060046-04
+1	53407	191376	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:30:00.063054-04	2026-12-07 05:30:00.070589-04
+1	53402	191326	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:25:00.052149-04	2026-12-07 05:25:00.060077-04
+1	53396	191272	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:19:00.074296-04	2026-12-07 05:19:00.08212-04
+1	53412	191431	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:35:00.063567-04	2026-12-07 05:35:00.071122-04
+1	53397	191278	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:20:00.060857-04	2026-12-07 05:20:00.068393-04
+1	53403	191335	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:26:00.056676-04	2026-12-07 05:26:00.064404-04
+1	53408	191383	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:31:00.062193-04	2026-12-07 05:31:00.070494-04
+1	53428	191588	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:51:00.049966-04	2026-12-07 05:51:00.057601-04
+1	53404	191341	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:27:00.051597-04	2026-12-07 05:27:00.059611-04
+1	53421	191524	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:44:00.051028-04	2026-12-07 05:44:00.059085-04
+1	53416	191476	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:39:00.05195-04	2026-12-07 05:39:00.059707-04
+1	53409	191395	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:32:00.053568-04	2026-12-07 05:32:00.061194-04
+1	53413	191441	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:36:00.050237-04	2026-12-07 05:36:00.059185-04
+1	53419	191495	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:42:00.050461-04	2026-12-07 05:42:00.058827-04
+1	53414	191448	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:37:00.058349-04	2026-12-07 05:37:00.066013-04
+1	53417	191482	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:40:00.05043-04	2026-12-07 05:40:00.058396-04
+1	53423	191540	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:46:00.051163-04	2026-12-07 05:46:00.059192-04
+1	53420	191503	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:43:00.054889-04	2026-12-07 05:43:00.062754-04
+1	53422	191531	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:45:00.053949-04	2026-12-07 05:45:00.061641-04
+1	53426	191574	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:49:00.0514-04	2026-12-07 05:49:00.059235-04
+1	53425	191554	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:48:00.051971-04	2026-12-07 05:48:00.05966-04
+1	53427	191581	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:50:00.057179-04	2026-12-07 05:50:00.065313-04
+1	53429	191594	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:52:00.051182-04	2026-12-07 05:52:00.058928-04
+1	53430	191602	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:53:00.055404-04	2026-12-07 05:53:00.063467-04
+1	53431	191623	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:54:00.052341-04	2026-12-07 05:54:00.060217-04
+1	53432	191629	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:55:00.054403-04	2026-12-07 05:55:00.065377-04
+1	53433	191638	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:56:00.057993-04	2026-12-07 05:56:00.065656-04
+1	53455	191855	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:18:00.052973-04	2026-12-07 06:18:00.060629-04
+1	53469	191994	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:32:00.063628-04	2026-12-07 06:32:00.071404-04
+1	53434	191644	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:57:00.053551-04	2026-12-07 05:57:00.061574-04
+1	53443	191737	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:06:00.051256-04	2026-12-07 06:06:00.059291-04
+1	53450	191799	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:13:00.052667-04	2026-12-07 06:13:00.060375-04
+1	53435	191652	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:58:00.052721-04	2026-12-07 05:58:00.060879-04
+1	53463	191941	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:26:00.063472-04	2026-12-07 06:26:00.070771-04
+1	53444	191743	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:07:00.050782-04	2026-12-07 06:07:00.058475-04
+1	53436	191672	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 05:59:00.054951-04	2026-12-07 05:59:00.06348-04
+1	53456	191875	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:19:00.062635-04	2026-12-07 06:19:00.071466-04
+1	53437	191678	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:00:00.050401-04	2026-12-07 06:00:00.0581-04
+1	53451	191821	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:14:00.056475-04	2026-12-07 06:14:00.064154-04
+1	53445	191751	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:08:00.057985-04	2026-12-07 06:08:00.065634-04
+1	53438	191685	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:01:00.056246-04	2026-12-07 06:01:00.067296-04
+1	53460	191902	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:23:00.05953-04	2026-12-07 06:23:00.067384-04
+1	53439	191691	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:02:00.054674-04	2026-12-07 06:02:00.062541-04
+1	53446	191772	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:09:00.053405-04	2026-12-07 06:09:00.06126-04
+1	53440	191699	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:03:00.053702-04	2026-12-07 06:03:00.061425-04
+1	53452	191827	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:15:00.052556-04	2026-12-07 06:15:00.060294-04
+1	53447	191778	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:10:00.054431-04	2026-12-07 06:10:00.062052-04
+1	53441	191721	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:04:00.051129-04	2026-12-07 06:04:00.058962-04
+1	53457	191881	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:20:00.107838-04	2026-12-07 06:20:00.116237-04
+1	53442	191727	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:05:00.051629-04	2026-12-07 06:05:00.058966-04
+1	53448	191784	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:11:00.052653-04	2026-12-07 06:11:00.060272-04
+1	53453	191838	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:16:00.051475-04	2026-12-07 06:16:00.059236-04
+1	53473	192039	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:36:00.053583-04	2026-12-07 06:36:00.061495-04
+1	53449	191791	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:12:00.062969-04	2026-12-07 06:12:00.071407-04
+1	53466	191975	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:29:00.057204-04	2026-12-07 06:29:00.064766-04
+1	53461	191923	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:24:00.057205-04	2026-12-07 06:24:00.065092-04
+1	53454	191844	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:17:00.053052-04	2026-12-07 06:17:00.060766-04
+1	53458	191888	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:21:00.05319-04	2026-12-07 06:21:00.060982-04
+1	53464	191947	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:27:00.054062-04	2026-12-07 06:27:00.061814-04
+1	53459	191894	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:22:00.057563-04	2026-12-07 06:22:00.065486-04
+1	53462	191929	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:25:00.097015-04	2026-12-07 06:25:00.105074-04
+1	53468	191988	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:31:00.053793-04	2026-12-07 06:31:00.061354-04
+1	53465	191955	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:28:00.053041-04	2026-12-07 06:28:00.061007-04
+1	53467	191981	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:30:00.074689-04	2026-12-07 06:30:00.08208-04
+1	53471	192024	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:34:00.052147-04	2026-12-07 06:34:00.060465-04
+1	53470	192002	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:33:00.051268-04	2026-12-07 06:33:00.058884-04
+1	53472	192030	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:35:00.053686-04	2026-12-07 06:35:00.061807-04
+1	53474	192045	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:37:00.055098-04	2026-12-07 06:37:00.062811-04
+1	53475	192053	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:38:00.052794-04	2026-12-07 06:38:00.060765-04
+1	53476	192074	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:39:00.06158-04	2026-12-07 06:39:00.073387-04
+1	53477	192080	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:40:00.052696-04	2026-12-07 06:40:00.060545-04
+1	53478	192168	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:41:00.051802-04	2026-12-07 06:41:00.059462-04
+1	53500	192388	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:03:00.051231-04	2026-12-07 07:03:00.059602-04
+1	53514	192529	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:17:00.05193-04	2026-12-07 07:17:00.05979-04
+1	53479	192174	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:42:00.061004-04	2026-12-07 06:42:00.068429-04
+1	53488	192273	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:51:00.051281-04	2026-12-07 06:51:00.059496-04
+1	53495	192341	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:58:00.057073-04	2026-12-07 06:58:00.069566-04
+1	53480	192182	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:43:00.052523-04	2026-12-07 06:43:00.060039-04
+1	53508	192472	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:11:00.051969-04	2026-12-07 07:11:00.059306-04
+1	53489	192279	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:52:00.053705-04	2026-12-07 06:52:00.061782-04
+1	53481	192203	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:44:00.052475-04	2026-12-07 06:44:00.060391-04
+1	53501	192410	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:04:00.052966-04	2026-12-07 07:04:00.06452-04
+1	53482	192209	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:45:00.06571-04	2026-12-07 06:45:00.073775-04
+1	53496	192361	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:59:00.052035-04	2026-12-07 06:59:00.062085-04
+1	53490	192288	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:53:00.055572-04	2026-12-07 06:53:00.063678-04
+1	53483	192220	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:46:00.072569-04	2026-12-07 06:46:00.080822-04
+1	53505	192440	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:08:00.054034-04	2026-12-07 07:08:00.061538-04
+1	53484	192226	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:47:00.051608-04	2026-12-07 06:47:00.058956-04
+1	53491	192309	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:54:00.060207-04	2026-12-07 06:54:00.068044-04
+1	53485	192240	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:48:00.050404-04	2026-12-07 06:48:00.058296-04
+1	53497	192367	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:00:00.052839-04	2026-12-07 07:00:00.060429-04
+1	53492	192316	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:55:00.062166-04	2026-12-07 06:55:00.070014-04
+1	53486	192260	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:49:00.053531-04	2026-12-07 06:49:00.061552-04
+1	53502	192416	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:05:00.055763-04	2026-12-07 07:05:00.063421-04
+1	53487	192266	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:50:00.060962-04	2026-12-07 06:50:00.068612-04
+1	53493	192326	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:56:00.054905-04	2026-12-07 06:56:00.061478-04
+1	53498	192374	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:01:00.054612-04	2026-12-07 07:01:00.062444-04
+1	53518	192573	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:21:00.052225-04	2026-12-07 07:21:00.059968-04
+1	53494	192332	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 06:57:00.05315-04	2026-12-07 06:57:00.061104-04
+1	53511	192507	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:14:00.050072-04	2026-12-07 07:14:00.057792-04
+1	53506	192460	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:09:00.055962-04	2026-12-07 07:09:00.063025-04
+1	53499	192380	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:02:00.050036-04	2026-12-07 07:02:00.057771-04
+1	53503	192426	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:06:00.055068-04	2026-12-07 07:06:00.062967-04
+1	53509	192478	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:12:00.054682-04	2026-12-07 07:12:00.062715-04
+1	53504	192432	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:07:00.051315-04	2026-12-07 07:07:00.059023-04
+1	53507	192466	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:10:00.06766-04	2026-12-07 07:10:00.075454-04
+1	53513	192523	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:16:00.052677-04	2026-12-07 07:16:00.060461-04
+1	53510	192486	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:13:00.053924-04	2026-12-07 07:13:00.061875-04
+1	53512	192513	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:15:00.05161-04	2026-12-07 07:15:00.059448-04
+1	53516	192560	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:19:00.054644-04	2026-12-07 07:19:00.065677-04
+1	53515	192540	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:18:00.069411-04	2026-12-07 07:18:00.077103-04
+1	53517	192566	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:20:00.051191-04	2026-12-07 07:20:00.058766-04
+1	53519	192579	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:22:00.056014-04	2026-12-07 07:22:00.063897-04
+1	53520	192587	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:23:00.058443-04	2026-12-07 07:23:00.066111-04
+1	53521	193285	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:24:00.052761-04	2026-12-07 07:24:00.060562-04
+1	53522	193311	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:25:00.069179-04	2026-12-07 07:25:00.077189-04
+1	53523	193320	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:26:00.051865-04	2026-12-07 07:26:00.059722-04
+1	53545	193584	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:48:00.051947-04	2026-12-07 07:48:00.059803-04
+1	53559	193722	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:02:00.059085-04	2026-12-07 08:02:00.066561-04
+1	53524	193326	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:27:00.051382-04	2026-12-07 07:27:00.059176-04
+1	53533	193423	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:36:00.055023-04	2026-12-07 07:36:00.062846-04
+1	53540	193533	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:43:00.072039-04	2026-12-07 07:43:00.079887-04
+1	53525	193334	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:28:00.054619-04	2026-12-07 07:28:00.062417-04
+1	53553	193667	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:56:00.064845-04	2026-12-07 07:56:00.072432-04
+1	53534	193429	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:37:00.050509-04	2026-12-07 07:37:00.058356-04
+1	53526	193356	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:29:00.053168-04	2026-12-07 07:29:00.060943-04
+1	53546	193604	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:49:00.050217-04	2026-12-07 07:49:00.058055-04
+1	53527	193362	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:30:00.071762-04	2026-12-07 07:30:00.079489-04
+1	53541	193554	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:44:00.053026-04	2026-12-07 07:44:00.061476-04
+1	53535	193437	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:38:00.052611-04	2026-12-07 07:38:00.060371-04
+1	53528	193370	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:31:00.079481-04	2026-12-07 07:31:00.087519-04
+1	53550	193631	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:53:00.073192-04	2026-12-07 07:53:00.080898-04
+1	53529	193376	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:32:00.052861-04	2026-12-07 07:32:00.060691-04
+1	53536	193506	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:39:00.054396-04	2026-12-07 07:39:00.064938-04
+1	53530	193384	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:33:00.050779-04	2026-12-07 07:33:00.058463-04
+1	53542	193560	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:45:00.055906-04	2026-12-07 07:45:00.064015-04
+1	53537	193512	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:40:00.058136-04	2026-12-07 07:40:00.065874-04
+1	53531	193407	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:34:00.052192-04	2026-12-07 07:34:00.059871-04
+1	53547	193610	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:50:00.050963-04	2026-12-07 07:50:00.064114-04
+1	53532	193413	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:35:00.052684-04	2026-12-07 07:35:00.060603-04
+1	53538	193519	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:41:00.05234-04	2026-12-07 07:41:00.059757-04
+1	53543	193569	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:46:00.051944-04	2026-12-07 07:46:00.059811-04
+1	53563	193776	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:06:00.054813-04	2026-12-07 08:06:00.062422-04
+1	53539	193525	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:42:00.071708-04	2026-12-07 07:42:00.080965-04
+1	53556	193702	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:59:00.054021-04	2026-12-07 07:59:00.062104-04
+1	53551	193652	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:54:00.058194-04	2026-12-07 07:54:00.068503-04
+1	53544	193575	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:47:00.052055-04	2026-12-07 07:47:00.059908-04
+1	53548	193617	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:51:00.051987-04	2026-12-07 07:51:00.059601-04
+1	53554	193673	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:57:00.051338-04	2026-12-07 07:57:00.059787-04
+1	53549	193623	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:52:00.060425-04	2026-12-07 07:52:00.068764-04
+1	53552	193658	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:55:00.069778-04	2026-12-07 07:55:00.077329-04
+1	53558	193716	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:01:00.050641-04	2026-12-07 08:01:00.059239-04
+1	53555	193681	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 07:58:00.055561-04	2026-12-07 07:58:00.06349-04
+1	53557	193708	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:00:00.051975-04	2026-12-07 08:00:00.059754-04
+1	53561	193760	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:04:00.0574-04	2026-12-07 08:04:00.065158-04
+1	53560	193732	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:03:00.04977-04	2026-12-07 08:03:00.057349-04
+1	53562	193766	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:05:00.055143-04	2026-12-07 08:05:00.063201-04
+1	53564	193782	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:07:00.051699-04	2026-12-07 08:07:00.059642-04
+1	53565	193790	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:08:00.054031-04	2026-12-07 08:08:00.065025-04
+1	53566	193811	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:09:00.052173-04	2026-12-07 08:09:00.060023-04
+1	53567	193817	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:10:00.053199-04	2026-12-07 08:10:00.060973-04
+1	53568	193823	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:11:00.051342-04	2026-12-07 08:11:00.058977-04
+1	53590	194053	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:33:00.052944-04	2026-12-07 08:33:00.061013-04
+1	53604	194200	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:47:00.051539-04	2026-12-07 08:47:00.059602-04
+1	53569	193829	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:12:00.054935-04	2026-12-07 08:12:00.062511-04
+1	53578	193939	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:21:00.052984-04	2026-12-07 08:21:00.061462-04
+1	53585	194004	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:28:00.051351-04	2026-12-07 08:28:00.059188-04
+1	53570	193838	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:13:00.057689-04	2026-12-07 08:13:00.065354-04
+1	53598	194144	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:41:00.050938-04	2026-12-07 08:41:00.058582-04
+1	53579	193945	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:22:00.0556-04	2026-12-07 08:22:00.06391-04
+1	53571	193859	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:14:00.051059-04	2026-12-07 08:14:00.058529-04
+1	53591	194076	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:34:00.050984-04	2026-12-07 08:34:00.073401-04
+1	53572	193875	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:15:00.053024-04	2026-12-07 08:15:00.06065-04
+1	53586	194023	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:29:00.051529-04	2026-12-07 08:29:00.05935-04
+1	53580	193953	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:23:00.059673-04	2026-12-07 08:23:00.068434-04
+1	53573	193884	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:16:00.051335-04	2026-12-07 08:16:00.058977-04
+1	53595	194111	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:38:00.052117-04	2026-12-07 08:38:00.059855-04
+1	53574	193891	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:17:00.052533-04	2026-12-07 08:17:00.060038-04
+1	53581	193974	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:24:00.066101-04	2026-12-07 08:24:00.073761-04
+1	53575	193904	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:18:00.057092-04	2026-12-07 08:18:00.064789-04
+1	53587	194029	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:30:00.102674-04	2026-12-07 08:30:00.110714-04
+1	53582	193980	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:25:00.078711-04	2026-12-07 08:25:00.086715-04
+1	53576	193925	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:19:00.058029-04	2026-12-07 08:19:00.065855-04
+1	53592	194088	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:35:00.108352-04	2026-12-07 08:35:00.116119-04
+1	53577	193932	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:20:00.068356-04	2026-12-07 08:20:00.07593-04
+1	53583	193990	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:26:00.053055-04	2026-12-07 08:26:00.061213-04
+1	53588	194038	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:31:00.062697-04	2026-12-07 08:31:00.070434-04
+1	53608	194241	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:51:00.072397-04	2026-12-07 08:51:00.080474-04
+1	53584	193996	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:27:00.055171-04	2026-12-07 08:27:00.06577-04
+1	53601	194179	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:44:00.070338-04	2026-12-07 08:44:00.078008-04
+1	53596	194131	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:39:00.051639-04	2026-12-07 08:39:00.059614-04
+1	53589	194044	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:32:00.066387-04	2026-12-07 08:32:00.074012-04
+1	53593	194097	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:36:00.072519-04	2026-12-07 08:36:00.083852-04
+1	53599	194150	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:42:00.052983-04	2026-12-07 08:42:00.065031-04
+1	53594	194103	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:37:00.051863-04	2026-12-07 08:37:00.059633-04
+1	53597	194138	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:40:00.053672-04	2026-12-07 08:40:00.061451-04
+1	53603	194194	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:46:00.053063-04	2026-12-07 08:46:00.060466-04
+1	53600	194158	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:43:00.054804-04	2026-12-07 08:43:00.062473-04
+1	53602	194185	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:45:00.055032-04	2026-12-07 08:45:00.062771-04
+1	53606	194228	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:49:00.055808-04	2026-12-07 08:49:00.063815-04
+1	53605	194208	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:48:00.052451-04	2026-12-07 08:48:00.062397-04
+1	53607	194234	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:50:00.051872-04	2026-12-07 08:50:00.059409-04
+1	53609	194247	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:52:00.050227-04	2026-12-07 08:52:00.058237-04
+1	53610	194255	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:53:00.050793-04	2026-12-07 08:53:00.058785-04
+1	53611	194276	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:54:00.054242-04	2026-12-07 08:54:00.061909-04
+1	53612	194282	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:55:00.066187-04	2026-12-07 08:55:00.074061-04
+1	53613	194291	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:56:00.051097-04	2026-12-07 08:56:00.058591-04
+1	53635	194584	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:18:00.052934-04	2026-12-07 09:18:00.060453-04
+1	53614	194297	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:57:00.056067-04	2026-12-07 08:57:00.064125-04
+1	53623	194394	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:06:00.052836-04	2026-12-07 09:06:00.060492-04
+1	53630	194486	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:13:00.05957-04	2026-12-07 09:13:00.067156-04
+1	53615	194306	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:58:00.060573-04	2026-12-07 08:58:00.068651-04
+1	53624	194400	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:07:00.057683-04	2026-12-07 09:07:00.065525-04
+1	53616	194328	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 08:59:00.051713-04	2026-12-07 08:59:00.05944-04
+1	53617	194334	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:00:00.123131-04	2026-12-07 09:00:00.131642-04
+1	53631	194515	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:14:00.052525-04	2026-12-07 09:14:00.060442-04
+1	53625	194408	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:08:00.053318-04	2026-12-07 09:08:00.061902-04
+1	53618	194341	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:01:00.054975-04	2026-12-07 09:01:00.06266-04
+1	53619	194347	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:02:00.0529-04	2026-12-07 09:02:00.060634-04
+1	53626	194431	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:09:00.06086-04	2026-12-07 09:09:00.070512-04
+1	53620	194355	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:03:00.0516-04	2026-12-07 09:03:00.059358-04
+1	53632	194522	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:15:00.060409-04	2026-12-07 09:15:00.06789-04
+1	53627	194438	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:10:00.064501-04	2026-12-07 09:10:00.072315-04
+1	53621	194377	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:04:00.050924-04	2026-12-07 09:04:00.058598-04
+1	53622	194384	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:05:00.070616-04	2026-12-07 09:05:00.07823-04
+1	53628	194451	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:11:00.05407-04	2026-12-07 09:11:00.061642-04
+1	53633	194554	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:16:00.052751-04	2026-12-07 09:16:00.060277-04
+1	53629	194465	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:12:00.051291-04	2026-12-07 09:12:00.058894-04
+1	53634	194570	db_general_mercosur	postgres	SELECT tickets.fn_verificar_y_actualizar_tickets_vencidos();	succeeded	1 row	2026-12-07 09:17:00.053051-04	2026-12-07 09:17:00.060674-04
 \.
 
 
@@ -55477,24 +56309,25 @@ COPY public.cat_sistemas (id, str_sistema, str_descripcion, bol_activo, created_
 --
 
 COPY public.tbl_auth_tokens (id, user_id, token, created_at, expires_at, used, str_device_id, str_device_name) FROM stdin;
-1004	102	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAyLCJ1c2VybmFtZSI6ImN6YW1icmFubyIsImlhdCI6MTc5NjQwODA5NCwiZXhwIjoxNzk2NDExNjk0fQ.2U5B3rnangEqvFtogPmaCMEr2fAva8lwgBtDG0HutRY	2026-12-04 14:14:22.429835-04	2026-12-04 15:14:54.953677-04	f	5c749c21-12ee-4d7e-ac6f-bdc739883c07	Edge en Windows PC
 679	94	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTQsInVzZXJuYW1lIjoiaXRhcmF6b25hIiwiaWF0IjoxNzkzODIzNzQ4LCJleHAiOjE3OTM4MjczNDh9.3Po1tHtxiJu7OUaL7e_aLDKUJ3n1So-xzAXiujF5Q6I	2026-11-04 15:48:06.882367-04	2026-11-04 17:22:28.363274-04	f	e77750df-4466-4dfe-92d3-06fb2f40db9d	Edge en macOS
 843	75	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzUsInVzZXJuYW1lIjoiYmdvbnphbGV6IiwiaWF0IjoxNzk1NzE5NTk2LCJleHAiOjE3OTU3MjMxOTZ9.31RxyAwC74kRIyWmn57Vzwz0v-epBo7TNNBDTtDKzqk	2026-11-26 14:57:21.011324-04	2026-11-26 15:59:56.815494-04	f	09390920-e138-4ef6-963b-ac9eeedb0da0	Edge en Windows PC
 818	101	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAxLCJ1c2VybmFtZSI6Inp6YW1icmFubyIsImlhdCI6MTc5NTYzNTc0MSwiZXhwIjoxNzk1NjM5MzQxfQ.Jx7yO9Us8WxhbFXEQwhKmqm4GkkLfwYQn_4N9ssX824	2026-11-25 15:33:05.413194-04	2026-11-25 16:42:21.970137-04	f	7da05eeb-9fd4-4c8a-b3f1-94682e9c24bd	Edge en Windows PC
 814	77	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzcsInVzZXJuYW1lIjoiYWdvbnphbGV6IiwiaWF0IjoxNzk1NjM1NzgzLCJleHAiOjE3OTU2MzkzODN9.HhzlbqCs_VAlRlvsqHZ-jhie8zYamOk75EWkVoIo2_o	2026-11-25 15:09:34.904627-04	2026-11-25 16:43:03.250379-04	f	f956cac5-fe95-4f4d-a654-a6e7fd7b997a	Edge en Windows PC
-1012	2	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJ5amFyYW1pbGxvIiwiaWF0IjoxNzk2NDE3NDQ3LCJleHAiOjE3OTY0MjEwNDd9.lTM6e2T856ghwNimJ6PjGjgHnn1xEqBGoGs4fESP41s	2026-12-04 16:17:27.049482-04	2026-12-04 17:50:47.296139-04	f	c8044f38-eea8-43f5-b6b1-03a717db917f	Edge en Windows PC
+1028	72	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzIsInVzZXJuYW1lIjoieWZlcnJlciIsImlhdCI6MTc5NjY0OTA0MywiZXhwIjoxNzk2NjUyNjQzfQ.izuoAqs90fWx0kKD79ES-skCOUwf1YTPXx95K8jmu4o	2026-12-07 09:10:35.038963-04	2026-12-07 10:10:43.513772-04	f	0a566d6f-fb13-4cf5-8528-ca372c2f5a9f	Chrome en Windows PC
+1030	57	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NTcsInVzZXJuYW1lIjoiY2Fjb3N0YSIsImlhdCI6MTc5NjY0OTQxOSwiZXhwIjoxNzk2NjUzMDE5fQ.oji6tcRovq8vmALvOcB3u4JAOVp3_ocd34CPK40AOaU	2026-12-07 09:12:33.985838-04	2026-12-07 10:16:59.080873-04	f	45e6b82b-905e-47bc-936c-d3d2531335fa	Chrome en Android (Infinix X6873)
 836	83	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODMsInVzZXJuYW1lIjoiaG1hcmluIiwiaWF0IjoxNzk1NzE2OTAwLCJleHAiOjE3OTU3MjA1MDB9.2IWAH3by2Ajk-jW-HPEPiqBme8FkxO5OrFInyXI6y-g	2026-11-26 14:11:19.353625-04	2026-11-26 15:15:00.161338-04	f	d086b02b-496a-437b-a355-7c49d6e49d06	Edge en Windows PC
 1020	71	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzEsInVzZXJuYW1lIjoiYWZlcm5hbmRleiIsImlhdCI6MTc5NjQyNjAyOCwiZXhwIjoxNzk2NDI5NjI4fQ.kjEXW3Cpa4bQVGIQbwuDw9H81EYW-E2tiLu1-9T-KgQ	2026-12-04 19:11:51.879782-04	2026-12-04 20:13:48.474866-04	f	6dcc7da5-292e-4f9c-85ee-e233ad31e21c	Edge en Windows PC
 1018	97	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTcsInVzZXJuYW1lIjoibXVyYmluYSIsImlhdCI6MTc5NjQyNTA3MCwiZXhwIjoxNzk2NDI4NjcwfQ.IZeeq7qjv_28xwuwhK85HE0YqchP2ZgLAoYaWBl-UOA	2026-12-04 17:00:17.451653-04	2026-12-04 19:57:50.319062-04	f	ef5ff437-950e-417f-82fe-be73cc985f57	Edge en Windows PC
 841	79	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzksInVzZXJuYW1lIjoiY2xldmVsIiwiaWF0IjoxNzk1NzE5NjEzLCJleHAiOjE3OTU3MjMyMTN9.2IACPFQmT2lLdwexEvuiRY19zJYQHF3Fo3AGFA3o4ps	2026-11-26 14:56:45.686885-04	2026-11-26 16:00:13.526045-04	f	54bba727-837f-44ff-87f5-6959a8d871eb	Edge en Windows PC
 991	87	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODcsInVzZXJuYW1lIjoia211amljYSIsImlhdCI6MTc5NjQwMjQ4NywiZXhwIjoxNzk2NDA2MDg3fQ.MusNtkyST8w9UHi0ev2_zh_cbG1imaQDg70Kt2_pZSw	2026-12-04 12:22:31.297852-04	2026-12-04 13:41:27.445381-04	f	70ba2637-62a3-45c3-b59b-ef2b86e3e381	Edge en Windows PC
 960	81	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODEsInVzZXJuYW1lIjoiZG1hbnJpcXVlIiwiaWF0IjoxNzk2Mzk1MzMxLCJleHAiOjE3OTYzOTg5MzF9.ZYrSLUc32C-cGml2UflGBu_he6pZ36-5KqB5xthOX7A	2026-12-04 08:14:14.700413-04	2026-12-04 11:42:11.669364-04	f	0e4640bb-2f60-4324-bf30-e62dc1766bee	Edge en Windows PC
-977	65	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NjUsInVzZXJuYW1lIjoibWNoYWNvbiIsImlhdCI6MTc5NjQwNTYzNCwiZXhwIjoxNzk2NDA5MjM0fQ.-VxBG-F0DynpovHVJq3AmyZyLhWnMlDOsEsRlf3XvOY	2026-12-04 10:21:47.416787-04	2026-12-04 14:33:54.974438-04	f	f349255a-4050-40da-8f26-aa69b870bad3	Edge en Windows PC
 954	86	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODYsInVzZXJuYW1lIjoibm1vcmEiLCJpYXQiOjE3OTYzMjgzNTksImV4cCI6MTc5NjMzMTk1OX0.IKIGFrM6b73_6N5BhkjZAkBbxkJwY2utf9mIPRZzWOY	2026-12-03 16:02:26.234303-04	2026-12-03 17:05:59.709421-04	f	36f30bf8-dbec-4c4b-9354-1f69561ead97	Chrome en Windows PC
 982	100	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwLCJ1c2VybmFtZSI6Ind2YXNxdWV6IiwiaWF0IjoxNzk2NDIxNjk4LCJleHAiOjE3OTY0MjUyOTh9.lcvshD3a1YLVEnIi0FhI3SSYzqLXgfOiYEdMEfGF-FM	2026-12-04 11:26:24.950849-04	2026-12-04 19:01:38.125715-04	f	17d24141-7571-4d5a-bff4-18febb0bf575	Edge en Windows PC
+1029	102	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAyLCJ1c2VybmFtZSI6ImN6YW1icmFubyIsImlhdCI6MTc5NjY0OTA5NiwiZXhwIjoxNzk2NjUyNjk2fQ.P7M18THcudIUY_VOgP8KxQDT7g7RGMB9aweiiEEugIA	2026-12-07 09:11:31.676567-04	2026-12-07 10:11:36.539937-04	f	e366c4d1-520d-4298-ad7d-74029231a8f5	Edge en Windows PC
 998	74	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsInVzZXJuYW1lIjoiZWdpbCIsImlhdCI6MTc5NjQyNzAwMywiZXhwIjoxNzk2NDMwNjAzfQ.cwnuUh8mmMKccNq-8RwCTqub29SRZyhwlAoB906n4Sc	2026-12-04 14:03:16.238894-04	2026-12-04 20:30:03.735411-04	f	3bc88fd9-a069-4f36-bbfe-486314005bd5	Edge en Windows PC
 1013	61	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NjEsInVzZXJuYW1lIjoiaGJsYW5jbyIsImlhdCI6MTc5NjQxNTQ2NSwiZXhwIjoxNzk2NDE5MDY1fQ.GJLSozx3Mzo4RNRt5PnqTWoeHaoGFQTpi7NjDw83v3g	2026-12-04 16:17:37.628834-04	2026-12-04 17:17:45.88603-04	f	7d29444c-2eb5-49dd-b2f6-59f619e989d8	Edge en Windows PC
 1007	82	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ODIsInVzZXJuYW1lIjoiYW1hcmNoYW4iLCJpYXQiOjE3OTY0MTU4NTcsImV4cCI6MTc5NjQxOTQ1N30.yIIRlmLEKrKfbSUsyaxUErATqjuToQnMwHouPg3RbYA	2026-12-04 14:35:31.639974-04	2026-12-04 17:24:17.34085-04	f	579f7991-7994-4dd6-91ac-6675693c707b	Edge en Windows PC
+1027	2	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJ5amFyYW1pbGxvIiwiaWF0IjoxNzk2NjQ5MDcyLCJleHAiOjE3OTY2NTI2NzJ9.GABSSPzzuEVgxLpDXmxySfhLqnxIRrg_uuTutq5GyRM	2026-12-07 08:12:04.424675-04	2026-12-07 10:11:12.077775-04	f	fd173f7c-7be7-4720-8e81-f6d079cf6c41	Edge en Windows PC
 1019	98	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTgsInVzZXJuYW1lIjoiY3ZhbGRvc3BpbiIsImlhdCI6MTc5NjQyMTY5MSwiZXhwIjoxNzk2NDI1MjkxfQ.sP-b9pfvJcMlflogxik92j4T_Lz_tLbHAGH9C8whWrk	2026-12-04 17:37:38.947759-04	2026-12-04 19:01:31.12246-04	f	24c6e2d5-c3d2-44e9-89b3-8b4ac47190b1	Edge en Windows PC
 992	76	eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzYsInVzZXJuYW1lIjoiZWdvbnphbGV6IiwiaWF0IjoxNzk2NDAyNzQ4LCJleHAiOjE3OTY0MDYzNDh9.1AKoQyFbr5aUa2H7VOi4r27CTry-vB8ydEy-z9seYdA	2026-12-04 12:32:12.581455-04	2026-12-04 13:45:48.874042-04	f	e3c5547a-4e51-49f7-afc6-9d090cfb6dfb	Edge en Windows PC
 \.
@@ -55594,14 +56427,14 @@ COPY public.tbl_usuarios (id, departamento_id, str_cedula, str_nombre, str_apell
 1	1	00000000	Admin	Mercosur	sistemasmcdb@mercosur.com.ve	$2a$10$0N9CZGs3cq1pMUMt/vOa7e0/TdWyd1ziWgs3zMQC4BvC4PykCLoDW	t	2026-09-10 13:13:24.007018-04	2026-10-01 11:49:40.344834-04	\N	\N	admin	\N	\N	2026-12-06 18:43:31.634556
 100	9	32227070	Willianyelis Sarait	Vasquez Villamizar	wvasquez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:51:10.842593-04	\N	\N	wvasquez	\N	\N	2026-12-04 11:26:24.954581
 3	1	28099437	Miguel	Millan	mmillan@mercosur.com.ve	\N	t	2026-10-01 13:14:55.835451-04	2026-10-14 13:33:59.501217-04	\N	\N	mmillan	\N	\N	2026-12-03 16:07:24.607123
-4	1	16379712	Neel Ezequiel	Barazarte Aché	nbarazarte@mercosur.com.ve	\N	t	2026-10-01 14:51:25.418478-04	2026-10-09 21:12:50.402422-04	\N	\N	nbarazarte	\N	\N	2026-12-06 18:51:03.072462
+4	1	16379712	Neel Ezequiel	Barazarte Aché	nbarazarte@mercosur.com.ve	\N	t	2026-10-01 14:51:25.418478-04	2026-10-09 21:12:50.402422-04	\N	\N	nbarazarte	\N	\N	2026-12-06 22:50:25.893649
 82	11	30330499	Angel Daniel	Marchan Granda	amarchan@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:46:25.190987-04	\N	\N	amarchan	\N	\N	2026-12-04 14:35:31.643764
-2	1	27474427	Yineska	Jaramillo	yjaramillo@mercosur.com.ve	\N	t	2026-10-01 11:51:44.544172-04	2026-10-10 21:15:44.108154-04	\N	\N	yjaramillo	\N	\N	2026-12-04 16:17:27.053246
+72	5	31269090	Yetsimar	Ferrer	yferrer@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:43:50.827516-04	\N	\N	yferrer	\N	\N	2026-12-07 09:10:35.042661
 76	7	15482814	Enyi Mileidy	Gonzalez Rodriguez	egonzalez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:44:48.453166-04	\N	\N	egonzalez	\N	\N	2026-12-04 12:32:12.585124
 83	8	15327214	Yuhaney Del Carmen	Marin Santana	ymarin@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-26 14:10:26.014692-04	\N	\N	hmarin	\N	\N	2026-11-26 14:11:19.356794
 80	5	27661857	Zulmar	Linares	zlinares@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-15 16:02:53.217239-04	\N	\N	zlinares	\N	\N	2026-12-04 16:38:25.292644
-57	1	30646620	Cesar Augusto	Acosta Guerrero	cacosta@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-14 13:34:33.807087-04	\N	\N	cacosta	\N	\N	2026-12-04 16:43:43.84404
 79	6	27796460	Carlos Enrique	Level Duran	clevel@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:45:36.372544-04	\N	\N	clevel	\N	\N	2026-11-26 14:56:45.690209
+2	1	27474427	Yineska	Jaramillo	yjaramillo@mercosur.com.ve	\N	t	2026-10-01 11:51:44.544172-04	2026-10-10 21:15:44.108154-04	\N	\N	yjaramillo	\N	\N	2026-12-07 08:12:04.428239
 75	8	32896936	Brenda Noemi	Gonzalez Hurtado	bgonzalez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:44:34.172761-04	\N	\N	bgonzalez	\N	\N	2026-11-26 14:57:21.014217
 87	9	23681821	Krisbell Andreina	Mujica Sandia	kmujica@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:48:36.408476-04	\N	\N	kmujica	\N	\N	2026-12-04 12:22:31.301327
 81	5	29637599	Dayerling	Manrique	dmanrique@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-03 09:43:05.809756-04	\N	\N	dmanrique	\N	\N	2026-12-04 08:14:14.703617
@@ -55613,9 +56446,9 @@ COPY public.tbl_usuarios (id, departamento_id, str_cedula, str_nombre, str_apell
 86	4	27451524	Neileska Maile	Mora Valera	nmora@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:48:20.583297-04	\N	\N	nmora	\N	\N	2026-12-03 16:02:26.237495
 105	7	V-12345678	Andreina	Calderon	acalderon@mercosur.com.ve	\N	t	2026-11-04 15:56:01.529084-04	2026-11-04 15:56:01.529084-04	\N	\N	acalderon	\N	\N	2026-11-30 16:25:28.330923
 97	5	32695846	Maria Jose	Urbina	murbina@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:50:26.650035-04	\N	\N	murbina	\N	\N	2026-12-04 17:00:17.454945
-72	5	31269090	Yetsimar	Ferrer	yferrer@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:43:50.827516-04	\N	\N	yferrer	\N	\N	2026-12-04 11:12:31.016544
+102	5	32061634	Cladimar	Zambrano	czambrano@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-11 16:00:09.841711-04	\N	\N	czambrano	\N	\N	2026-12-07 09:11:31.679041
 70	7	21070944	Elvis Alexis	Duran Kroger	eduran@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-01 18:42:34.193966-04	\N	\N	eduran	\N	\N	2026-12-04 14:17:53.48647
-102	5	32061634	Cladimar	Zambrano	czambrano@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-11 16:00:09.841711-04	\N	\N	czambrano	\N	\N	2026-12-04 14:14:22.432788
+57	1	30646620	Cesar Augusto	Acosta Guerrero	cacosta@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-10-14 13:34:33.807087-04	\N	\N	cacosta	\N	\N	2026-12-07 09:12:34.008288
 84	7	31082497	Deikerlyn Paola	Mendez Guevara	pmendez@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-27 15:09:02.767433-04	\N	\N	dmendez	\N	\N	2026-12-04 08:47:38.615402
 68	2	30180999	Mariangel Fara	Delgado Salazar	mdelgado@mercosur.com.ve	\N	t	2026-10-01 16:41:00.998101-04	2026-11-23 20:42:13.374346-04	\N	\N	mdelgado	\N	\N	2026-12-01 15:28:07.144956
 61	5	13409801	Helianta	Blanco	hblanco@mercosur.com.ve	$2a$10$lU8NGc.rV6VZCT22IAfrLuCmbArzy8wvdpacNQdpssiST1g.arh52	t	2026-10-01 16:41:00.998101-04	2026-12-04 09:45:45.291496-04	\N	\N	hblanco	\N	\N	2026-12-04 16:17:37.632023
@@ -110445,7 +111278,7 @@ SELECT pg_catalog.setval('cron.jobid_seq', 1, true);
 -- Name: runid_seq; Type: SEQUENCE SET; Schema: cron; Owner: postgres
 --
 
-SELECT pg_catalog.setval('cron.runid_seq', 52803, true);
+SELECT pg_catalog.setval('cron.runid_seq', 53635, true);
 
 
 --
@@ -110526,7 +111359,7 @@ SELECT pg_catalog.setval('public.cat_departamentos_id_seq', 11, true);
 -- Name: tbl_auth_tokens_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.tbl_auth_tokens_id_seq', 1024, true);
+SELECT pg_catalog.setval('public.tbl_auth_tokens_id_seq', 1030, true);
 
 
 --
@@ -111511,11 +112344,11 @@ ALTER TABLE ONLY tickets.tbl_tickets
     ADD CONSTRAINT tbl_tickets_tipo_ticket_id_fkey FOREIGN KEY (tipo_ticket_id) REFERENCES public.cat_datos_maestros(id);
 
 
--- Completed on 2026-12-06 19:28:15 -04
+-- Completed on 2026-12-07 09:18:41 -04
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 2nq8Dqv2TloSGPBH5b8y77H9NJmUbgcwThUUm33UMofT0aVblsCDax5gLXum1Ga
+\unrestrict LTJqNfpW798ZOVavKaOcU7XIUfoVUYf4f2PQPThNt4ukJGjkgcI5OB61YoWY3On
 
