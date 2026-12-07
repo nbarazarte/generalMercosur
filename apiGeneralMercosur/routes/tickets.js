@@ -550,7 +550,7 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
               `SELECT usuario_id FROM tickets.tbl_guardias;`,
             );
             if (userRandRes.rows.length > 0) {
-              valoresAsignado = userRandRes.rows[0].id;
+              valoresAsignado = userRandRes.rows[0].usuario_id;
             }
           } else {
             const userRandRes = await client.query(
