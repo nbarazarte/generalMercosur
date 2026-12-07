@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { NavLink } from "react-router-dom";
 import { DynamicIcon } from "./IconCatalog";
 import ThemeToggle from "./ThemeToggle";
@@ -45,20 +46,43 @@ export default function Sidebar({
               </div>
             </NavLink>
 
-            {nav.map((item, idx) => (
-              <NavLink
-                key={idx}
-                to={item.to}
-                className={({ isActive }) => (isActive ? "active" : "")}
-              >
-                <div className="flex flex-row items-center gap-2">
-                  <span className="ma-icon-wrapper ic">
-                    <DynamicIcon name={item.icon} fallback="FiGrid" />
-                  </span>
-                  <span className="nav-text">{item.label}</span>
-                </div>
-              </NavLink>
-            ))}
+            {nav.map((item, idx) => {
+              const esGuardias = item.label?.toLowerCase().includes("guardias");
+
+              return (
+                <Fragment key={item.to ?? idx}>
+                  {!esGuardias ? (
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) => (isActive ? "active" : "")}
+                    >
+                      <div className="flex flex-row items-center gap-2">
+                        <span className="ma-icon-wrapper ic">
+                          <DynamicIcon name={item.icon} fallback="FiGrid" />
+                        </span>
+                        <span className="nav-text">{item.label}</span>
+                      </div>
+                    </NavLink>
+                  ) : (
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) => (!isActive ? "active" : "")}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.dispatchEvent(new Event("abrir-modal-guardias"));
+                      }}
+                    >
+                      <div className="flex flex-row items-center gap-2">
+                        <span className="ma-icon-wrapper ic">
+                          <DynamicIcon name={item.icon} fallback="FiGrid" />
+                        </span>
+                        <span className="nav-text">{item.label}</span>
+                      </div>
+                    </NavLink>
+                  )}
+                </Fragment>
+              );
+            })}
           </nav>
         </div>
 
