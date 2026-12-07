@@ -66,7 +66,7 @@ export default function Sidebar({
                   ) : (
                     <NavLink
                       to={item.to}
-                      className={({ isActive }) => (!isActive ? "active" : "")}
+                      className={({ isActive }) => (isActive ? "active" : "")}
                       onClick={(e) => {
                         e.preventDefault();
                         window.dispatchEvent(new Event("abrir-modal-guardias"));
