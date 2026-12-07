@@ -534,18 +534,32 @@ router.post("/crear", ejecutarUpload, async (req, res) => {
         `SELECT str_nombre FROM public.cat_departamentos WHERE id = $1 LIMIT 1;`,
         [Number(departamento_id)],
       );
+
       if (deptRes.rows.length > 0) {
         const nombreDept = deptRes.rows[0].str_nombre.toLowerCase();
         if (
           nombreDept.includes("tecnolog") ||
           nombreDept.includes("tecnologia")
         ) {
-          const userRandRes = await client.query(
-            `SELECT id FROM public.tbl_usuarios WHERE departamento_id = $1 AND bol_activo = true AND id NOT IN (1, 94) ORDER BY RANDOM() LIMIT 1;`,
-            [Number(departamento_id)],
+          /* Horario de Guardia  */
+          const horarioGuardiaRes = await client.query(
+            `select current_time where current_time between '17:00:00.000000-04:00' and '20:00:00.000000-04:00';`,
           );
-          if (userRandRes.rows.length > 0) {
-            valoresAsignado = userRandRes.rows[0].id;
+          if (horarioGuardiaRes.rows.length > 0) {
+            const userRandRes = await client.query(
+              `SELECT usuario_id FROM tickets.tbl_guardias;`,
+            );
+            if (userRandRes.rows.length > 0) {
+              valoresAsignado = userRandRes.rows[0].id;
+            }
+          } else {
+            const userRandRes = await client.query(
+              `SELECT id FROM public.tbl_usuarios WHERE departamento_id = $1 AND bol_activo = true AND id NOT IN (1, 94) ORDER BY RANDOM() LIMIT 1;`,
+              [Number(departamento_id)],
+            );
+            if (userRandRes.rows.length > 0) {
+              valoresAsignado = userRandRes.rows[0].id;
+            }
           }
         }
       }
@@ -1038,6 +1052,58 @@ router.put("/actualizar/:id", upload.any(), async (req, res) => {
       .json({ success: false, error: "Error interno al actualizar." });
   } finally {
     client.release();
+  }
+});
+
+/* Para las guardias */
+router.get("/listar-tecnologia", async (req, res) => {
+  try {
+    const queryUsers = `SELECT id, departamento_id, str_nombre, str_apellido, str_email, bol_activo FROM public.tbl_usuarios WHERE bol_activo = true AND id NOT IN (1,94) AND departamento_id = 1 ORDER BY str_nombre ASC;`;
+    const [resUsers] = await Promise.all([pool.query(queryUsers)]);
+    res.status(200).json({
+      success: true,
+      usuarios: resUsers.rows,
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: "Error interno." });
+  }
+});
+
+router.post("/de-guardia", async (req, res) => {
+  try {
+    const usuarioId = Number(req.body.usuario_id ?? req.body.tecnologia_id);
+
+    if (!usuarioId) {
+      return res.status(400).json({
+        success: false,
+        error: "El ID del usuario es obligatorio.",
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE tickets.tbl_guardias
+       SET usuario_id = $1
+       RETURNING id, usuario_id`,
+      [usuarioId],
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        success: false,
+        error: "No existe un registro en tickets.tbl_guardias para actualizar.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      guardia: result.rows[0],
+    });
+  } catch (err) {
+    console.error("Error en POST /de-guardia:", err);
+    return res.status(500).json({
+      success: false,
+      error: "Error interno.",
+    });
   }
 });
 

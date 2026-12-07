@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ReactDOM from "react-dom";
 import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import HomeLayout from "./pages/layouts/HomeLayout";
@@ -33,6 +34,8 @@ import DashboardTickets from "./pages/systems/tickets/dashboardTickets";
 import Tickets from "./pages/systems/tickets/tickets";
 import Clientes from "./pages/systems/tickets/clientes";
 import CrearTicket from "./pages/systems/tickets/crearTicket";
+
+import Guardias from "./pages/systems/tickets/guardias";
 
 //kcs:
 import DashboardKcs from "./pages/systems/kcs/dashboard";
@@ -204,6 +207,7 @@ const SystemLoaderWrapper = ({ systemName, systemKey, children }) => {
 
   return children;
 };
+
 // Componente Guard/Protector de Rutas
 const ProtectedRoute = () => {
   const isAuthenticated = useSelector((state) => state.auth?.isAuthenticated);
@@ -227,6 +231,17 @@ const PublicOnlyRoute = () => {
 };
 
 function App() {
+  const isAuthenticated = useSelector((state) => state.auth?.isAuthenticated);
+  const [modalGuardiasAbierto, setModalGuardiasAbierto] = useState(false);
+  const [toastGuardia, setToastGuardia] = useState(null);
+
+  const mostrarToastGuardia = (message, type = "success") => {
+    setToastGuardia({ message, type });
+    setTimeout(() => {
+      setToastGuardia(null);
+    }, 3000);
+  };
+
   const sistemasInactivo =
     useSelector((state) => state.auth?.user.sistemasOpciones) || [];
 
@@ -251,6 +266,42 @@ function App() {
     }
     localStorage.setItem("theme", theme);
   }, [theme]);
+
+  // Escucha el evento global para abrir el modal sin cambiar de ruta
+  useEffect(() => {
+    const handleAbrirModalGuardias = () => {
+      if (isAuthenticated) {
+        setModalGuardiasAbierto(true);
+      }
+    };
+
+    window.addEventListener("abrir-modal-guardias", handleAbrirModalGuardias);
+    return () => {
+      window.removeEventListener(
+        "abrir-modal-guardias",
+        handleAbrirModalGuardias,
+      );
+    };
+  }, [isAuthenticated]);
+
+  // Cierra el modal si el usuario cierra sesión
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setModalGuardiasAbierto(false);
+    }
+  }, [isAuthenticated]);
+
+  // Permite cerrar el modal con Escape
+  useEffect(() => {
+    if (!modalGuardiasAbierto) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setModalGuardiasAbierto(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [modalGuardiasAbierto]);
 
   return (
     <>
@@ -374,9 +425,7 @@ function App() {
             {/* Subruta 3: Clientes */}
             <Route path="clientes" element={<Clientes />} />
 
-            {/* Subruta 4: Reportes - Desempeño */}
-
-            {/* Subruta 5: Nuevo Ticket */}
+            {/* Subruta 5: Crear Ticket */}
             <Route path="crear" element={<CrearTicket />} />
 
             {/* Redirección por defecto al entrar solo a /tickets */}
@@ -390,10 +439,7 @@ function App() {
               Inactivos.includes("/link") ? (
                 <Navigate to="/mantenimiento" replace />
               ) : (
-                <SystemLoaderWrapper
-                  systemName="Merco link"
-                  systemKey="/link"
-                >
+                <SystemLoaderWrapper systemName="Merco link" systemKey="/link">
                   <Outlet />
                 </SystemLoaderWrapper>
               )
@@ -442,6 +488,100 @@ function App() {
         {/* CUALQUIER OTRA RUTA: Redirige al login */}
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
+
+      {/* Esto lo llamo en Sidebar.jsx */}
+      {modalGuardiasAbierto &&
+        ReactDOM.createPortal(
+          <div
+            onClick={() => setModalGuardiasAbierto(false)}
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              width: "100vw",
+              height: "100vh",
+              background: "rgba(0,0,0,0.5)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              zIndex: 100000,
+              backdropFilter: "blur(4px)",
+            }}
+          >
+            <div
+              className="ma-modal"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: "90%",
+                maxWidth: 640,
+                maxHeight: "90vh",
+                overflowY: "auto",
+                background: "var(--merco-surface)",
+                padding: 24,
+                borderRadius: 10,
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  marginBottom: 16,
+                }}
+              >
+                <h3 style={{ margin: 0 }}>Guardias</h3>
+                <button
+                  type="button"
+                  className="btn-icon"
+                  onClick={() => setModalGuardiasAbierto(false)}
+                  title="Cerrar"
+                >
+                  <DynamicIcon name="FiX" />
+                </button>
+              </div>
+
+              <Guardias
+                onClose={() => setModalGuardiasAbierto(false)}
+                onShowToast={mostrarToastGuardia}
+              />
+
+              <div
+                style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => setModalGuardiasAbierto(false)}
+                >
+                  Cerrar
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      {toastGuardia &&
+        ReactDOM.createPortal(
+          <div
+            style={{
+              position: "fixed",
+              bottom: 24,
+              right: 24,
+              zIndex: 100001,
+              padding: "12px 20px",
+              borderRadius: 8,
+              background:
+                toastGuardia.type === "success" ? "#10b981" : "#ef4444",
+              color: "#fff",
+              fontWeight: 500,
+              fontSize: 13,
+            }}
+          >
+            {toastGuardia.message}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
