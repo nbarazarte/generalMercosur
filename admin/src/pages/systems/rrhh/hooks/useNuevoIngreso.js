@@ -33,7 +33,7 @@ export const useNuevoIngreso = () => {
 
   // Estado principal del formulario
   const [form, setForm] = useState({
-    id: "EXP-1001",
+    id: "",
     // Datos Personales
     nombre: "",
     apellido: "",
@@ -181,6 +181,7 @@ export const useNuevoIngreso = () => {
   if (!form.doc_cedula) {
     alertas.push("Falta adjuntar el soporte de Cédula de Identidad.");
   }
+  
 
   const handleSubmit = (e) => {
     if (e) e.preventDefault();
@@ -215,3 +216,4 @@ export const useNuevoIngreso = () => {
     handleSubmit,
   };
 };
+
