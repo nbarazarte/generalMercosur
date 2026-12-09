@@ -878,7 +878,7 @@ router.put("/actualizar/:id", upload.any(), async (req, res) => {
     await client.query("BEGIN");
 
     const ticketAnteriorRes = await client.query(
-      `SELECT usuario_asignado_id, estatus_id, dmt_fecha_inicio_pausa, int_minutos_pausa, created_at, dmt_fecha_cierre, str_ticket, str_asunto FROM tickets.tbl_tickets WHERE id = $1`,
+      `SELECT usuario_asignado_id, estatus_id, prioridad_id, dmt_fecha_inicio_pausa, int_minutos_pausa, created_at, dmt_fecha_cierre, str_ticket, str_asunto FROM tickets.tbl_tickets WHERE id = $1`,
       [Number(id)],
     );
     const ticketAnt = ticketAnteriorRes.rows[0];
@@ -886,11 +886,37 @@ router.put("/actualizar/:id", upload.any(), async (req, res) => {
     const estatusAnteriorId = ticketAnt?.estatus_id
       ? Number(ticketAnt.estatus_id)
       : null;
+    const prioridadAnteriorId = ticketAnt?.prioridad_id
+      ? Number(ticketAnt.prioridad_id)
+      : null;
     const fechaInicioPausaAnt = ticketAnt?.dmt_fecha_inicio_pausa;
     let minutosPausaAcumulados = parseFloat(ticketAnt?.int_minutos_pausa) || 0;
     const fechaCreacionTicket = ticketAnt?.created_at;
 
     let nuevoEstatusIdNum = estatus_id ? Number(estatus_id) : null;
+    const nuevaPrioridadIdNum = prioridad_id ? Number(prioridad_id) : null;
+
+    let nuevoIntSla = null;
+    let nuevaFechaVencimientoSla = null;
+
+    if (nuevaPrioridadIdNum && nuevaPrioridadIdNum !== prioridadAnteriorId) {
+      const slaRes = await client.query(
+        `SELECT tiempo_maximo FROM tickets.cat_sla_configuracion WHERE prioridad_id = $1 AND activo = TRUE LIMIT 1;`,
+        [nuevaPrioridadIdNum],
+      );
+      const horasSla =
+        slaRes.rows.length > 0 ? Number(slaRes.rows[0].tiempo_maximo) : 24;
+      nuevoIntSla = Number(horasSla);
+
+      //console.log(horasSla)
+
+      const baseFecha = fechaCreacionTicket
+        ? new Date(fechaCreacionTicket).getTime()
+        : Date.now();
+      nuevaFechaVencimientoSla = new Date(
+        baseFecha + horasSla * 60 * 60 * 1000,
+      );
+    }
 
     const esPausa = (estId) => estId === 18 || estId === 19;
     const eraPausa = esPausa(estatusAnteriorId);
@@ -979,13 +1005,15 @@ router.put("/actualizar/:id", upload.any(), async (req, res) => {
            usuario_asignado_id = COALESCE($2, usuario_asignado_id),
            departamento_id = COALESCE($3, departamento_id),
            prioridad_id = COALESCE($4, prioridad_id),
-           dmt_fecha_cierre = COALESCE($5, dmt_fecha_cierre),
-           cierre_agente_id = COALESCE($6, cierre_agente_id),
-           dmt_fecha_inicio_pausa = $7,
-           int_minutos_pausa = $8,
-           tiempo_resolucion = COALESCE($9, tiempo_resolucion),
+           int_sla = COALESCE($5, int_sla),
+           dmt_fecha_vencimiento_sla = COALESCE($6, dmt_fecha_vencimiento_sla),
+           dmt_fecha_cierre = COALESCE($7, dmt_fecha_cierre),
+           cierre_agente_id = COALESCE($8, cierre_agente_id),
+           dmt_fecha_inicio_pausa = $9,
+           int_minutos_pausa = $10,
+           tiempo_resolucion = COALESCE($11, tiempo_resolucion),
            updated_at = CURRENT_TIMESTAMP
-       WHERE id = $10
+       WHERE id = $12
        RETURNING *;`,
       [
         nuevoEstatusIdNum,
@@ -993,7 +1021,9 @@ router.put("/actualizar/:id", upload.any(), async (req, res) => {
           ? Number(usuario_asignado_id)
           : null,
         departamento_id ? Number(departamento_id) : null,
-        prioridad_id ? Number(prioridad_id) : null,
+        nuevaPrioridadIdNum,
+        nuevoIntSla,
+        nuevaFechaVencimientoSla,
         esCierre ? ticketAnt?.dmt_fecha_cierre || new Date() : null,
         esCierre ? (usuarioIdSesion ? Number(usuarioIdSesion) : null) : null,
         nuevaFechaInicioPausa,
