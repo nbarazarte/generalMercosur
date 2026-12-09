@@ -29,6 +29,8 @@ export default function NuevoIngreso() {
     handleFileUpload,
     handleFileRemove,
     handleSubmit,
+    handleValidarFNacimiento,
+    handleValidarTelefono,
   } = useNuevoIngreso();
 
   return (
@@ -163,7 +165,10 @@ export default function NuevoIngreso() {
                   </div>
                   <div className="field">
                     <label>Fecha Nacimiento *</label>
-                    <input type="date" className="inp" id="f_nacimiento" value={form.f_nacimiento} onChange={handleChange} />
+                    <input type="date" className="inp" id="f_nacimiento" value={form.f_nacimiento} onChange={(e) => {
+                      handleChange(e);
+                      handleValidarFNacimiento(e.target.value);
+                    }} />
                     {errors.f_nacimiento && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.f_nacimiento}</span>}
                   </div>
                 </div>
@@ -198,7 +203,10 @@ export default function NuevoIngreso() {
                   </div>
                   <div className="field">
                     <label>Tlf Celular *</label>
-                    <input className="inp" id="tlf_celular" value={form.tlf_celular} onChange={handleChange} placeholder="0412-0000000" />
+                    <input className="inp" id="tlf_celular" value={form.tlf_celular} onChange={(e) => {
+                      handleChange(e);
+                      handleValidarTelefono(e.target.value);
+                    }} placeholder="0412-0000000" />
                     {errors.tlf_celular && <span style={{ color: "var(--merco-danger, red)", fontSize: 12 }}>{errors.tlf_celular}</span>}
                   </div>
                 </div>

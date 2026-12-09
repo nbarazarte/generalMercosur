@@ -54,8 +54,8 @@ router.post(
 
 
 
-// POST /api/rrhh/guardar-usuario
-router.post("/guardar-usuario", async (req, res) => {
+// POST /guardar-usuario
+router.post("/guardar-usuario", upload.none(), async (req, res) => {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -71,62 +71,80 @@ router.post("/guardar-usuario", async (req, res) => {
       tlf_celular,
       tlf_contacto,
       direccion,
-      departamento_id
+      //departamento_id
     } = req.body;
 
-    // Mapear género a ID numérico
-    let genero_id = null;
-    if (genero === "Masculino") genero_id = 1;
-    else if (genero === "Femenino") genero_id = 2;
-    else if (genero === "Otro") genero_id = 3;
-
-    // Departamento por defecto (1) si no se envía uno
-    const idDepartamentoFinal = departamento_id ? Number(departamento_id) : 1;
-
-    // Inserción directa en public.tbl_usuarios
-    const queryUsuario = `
-      INSERT INTO public.tbl_usuarios (
-        departamento_id,
-        str_cedula,
-        str_nombre,
-        str_apellido,
-        str_email,
-        dmt_fecha_nacimiento,
-        str_direccion,
-        str_telefono,
-        str_contacto_emergencia,
-        str_email_personal,
-        genero_id,
-        bol_activo,
-        created_at,
-        updated_at
-      ) VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, ARRAY[$10]::varchar[], $11, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
-      ) RETURNING id;
-    `;
-
-    const userValues = [
-      idDepartamentoFinal,
+    console.log({
       cedula,
-      nombre,
+       nombre,
       apellido,
+      f_nacimiento,
+      genero,
       correo,
-      f_nacimiento || null,
-      direccion,
+      correoPersonal,
       tlf_celular,
-      tlf_contacto || null,
-      correoPersonal || null,
-      genero_id
-    ];
+      tlf_contacto,
+      direccion,
+      //departamento_id 
+    })
 
-    const result = await client.query(queryUsuario, userValues);
-    await client.query("COMMIT");
 
-    res.status(201).json({
-      success: true,
-      message: "Usuario guardado exitosamente.",
-      usuario_id: result.rows[0].id
-    });
+    /*  // Mapear género a ID numérico
+     let genero_id = null;
+     if (genero === "Masculino") genero_id = 1;
+     else if (genero === "Femenino") genero_id = 2;
+     else if (genero === "Otro") genero_id = 3;
+ 
+     // Departamento por defecto (1) si no se envía uno
+     const idDepartamentoFinal = departamento_id ? Number(departamento_id) : 1;
+ 
+     // Inserción directa en public.tbl_usuarios
+     const queryUsuario = `
+       INSERT INTO public.tbl_usuarios (
+         departamento_id,
+         str_cedula,
+         str_nombre,
+         str_apellido,
+         str_email,
+         dmt_fecha_nacimiento,
+         str_direccion,
+         str_telefono,
+         str_contacto_emergencia,
+         str_email_personal,
+         genero_id,
+         bol_activo,
+         created_at,
+         updated_at
+       ) VALUES (
+         $1, $2, $3, $4, $5, $6, $7, $8, $9, ARRAY[$10]::varchar[], $11, true, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+       ) RETURNING id;
+     `;
+ 
+     const userValues = [
+       idDepartamentoFinal,
+       cedula,
+       nombre,
+       apellido,
+       correo,
+       f_nacimiento || null,
+       direccion,
+       tlf_celular,
+       tlf_contacto || null,
+       correoPersonal || null,
+       genero_id
+     ];
+ 
+     const result = await client.query(queryUsuario, userValues);
+     await client.query("COMMIT");
+ 
+     res.status(201).json({
+       success: true,
+       message: "Usuario guardado exitosamente.",
+       usuario_id: result.rows[0].id
+     }); */
+
+
+
   } catch (err) {
     await client.query("ROLLBACK");
     console.error("Error al insertar usuario en tbl_usuarios:", err);
