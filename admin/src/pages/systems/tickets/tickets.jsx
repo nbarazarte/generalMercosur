@@ -298,17 +298,14 @@ export default function Tickets() {
               <thead>
                 <tr>
                   <th>TICKET</th>
-                  {currentUserRole?.includes("operador") && (
+                  {currentUserRole?.toLowerCase()?.includes("operador") && (
                     <>
                       <th>TIPO</th>
                       <th>CANAL</th>
                     </>
                   )}
-                  {currentUserRole?.includes("administrador") ||
-                    (currentUserRole?.includes("gerente") && (
-                      <th>CREADO POR</th>
-                    ))}
-                  {currentUserRole?.includes("operador") && (
+                  <th>CREADO POR</th>
+                  {currentUserRole?.toLowerCase()?.includes("operador") && (
                     <th>CLIENTE / AFECTADO</th>
                   )}
                   <th>ASUNTO</th>
@@ -400,7 +397,9 @@ export default function Tickets() {
                           </div>
                         </td>
 
-                        {currentUserRole?.includes("operador") && (
+                        {currentUserRole
+                          ?.toLowerCase()
+                          ?.includes("operador") && (
                           <>
                             <td>
                               <span className="tag" style={{ fontSize: 11 }}>
@@ -416,17 +415,16 @@ export default function Tickets() {
                           </>
                         )}
 
-                        {currentUserRole?.includes("administrador") ||
-                          (currentUserRole?.includes("gerente") && (
-                            <td>
-                              <b>
-                                {`${t.creador_nombre || ""} ${t.creador_apellido || ""}`.trim() ||
-                                  "—"}
-                              </b>
-                            </td>
-                          ))}
+                        <td>
+                          <b>
+                            {`${t.creador_nombre || ""} ${t.creador_apellido || ""}`.trim() ||
+                              "—"}
+                          </b>
+                        </td>
 
-                        {currentUserRole?.includes("operador") && (
+                        {currentUserRole
+                          ?.toLowerCase()
+                          ?.includes("operador") && (
                           <td>
                             {esExterno ? (
                               (() => {
