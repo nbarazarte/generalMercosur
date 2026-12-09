@@ -2929,3 +2929,25 @@ html.dark .ma-alert-card:hover,
   background-color: var(--merco-bg-subtle, rgba(0, 0, 0, 0.04));
   font-weight: 600;
 }
+
+@keyframes mercoShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-bar {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.16) 25%,
+    rgba(148, 163, 184, 0.34) 50%,
+    rgba(148, 163, 184, 0.16) 75%
+  );
+  background-size: 200% 100%;
+  animation: mercoShimmer 1.4s ease-in-out infinite;
+}

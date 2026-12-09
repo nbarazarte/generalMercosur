@@ -4,6 +4,7 @@ import { TicketsFiltros } from "./components/TicketsFiltros";
 import { TicketDetalleModal } from "./components/TicketDetalleModal";
 import { DynamicIcon } from "../../../components/IconCatalog";
 import formatearFechaHora from "../../../components/formatearFechaHora";
+import { TicketsTableSkeleton } from "./components/TicketsTableSkeleton";
 
 export default function Tickets() {
   const {
@@ -322,14 +323,10 @@ export default function Tickets() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td
-                      colSpan="15"
-                      style={{ textAlign: "center", padding: "30px" }}
-                    >
-                      Cargando tickets...
-                    </td>
-                  </tr>
+                  <TicketsTableSkeleton
+                    currentUserRole={currentUserRole}
+                    filas={porPagina > 10 ? 8 : porPagina}
+                  />
                 ) : ticketsPaginados.length === 0 ? (
                   <tr>
                     <td
