@@ -260,6 +260,11 @@ export function TicketDetalleModal({
             const nombreCreadorModal = `${
               ticketSeleccionado.creador_nombre || ""
             } ${ticketSeleccionado.creador_apellido || ""}`.trim();
+
+            const nombreAsignadoModal = `${
+              ticketSeleccionado.asignado_nombre || ""
+            } ${ticketSeleccionado.asignado_apellido || ""}`.trim();
+
             const correoCreadorModal = ticketSeleccionado.creador_correo || "";
 
             return (
@@ -555,6 +560,7 @@ export function TicketDetalleModal({
                 : "—"}
             </span>
           </div>
+
           <div>
             <b>Fecha de Cierre:</b>{" "}
             {ticketSeleccionado.dmt_fecha_cierre
@@ -572,6 +578,19 @@ export function TicketDetalleModal({
               }}
             >
               {ticketSeleccionado.tiempo_resolucion || "En curso"}
+            </span>
+          </div>
+
+          <div>
+            <b>Asignado a:</b>{" "}
+            <span
+              style={{
+                color: "var(--merco-accent, #3b82f6)",
+                fontWeight: 600,
+              }}
+            >
+              {ticketSeleccionado.asignado_nombre || ""} $
+              {ticketSeleccionado.asignado_apellido || ""}
             </span>
           </div>
         </div>
