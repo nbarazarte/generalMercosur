@@ -590,6 +590,7 @@ export function TicketDetalleModal({
               }}
             >
               {ticketSeleccionado.asignado_nombre || ""}
+              {" "}
               {ticketSeleccionado.asignado_apellido || ""}
             </span>
           </div>
