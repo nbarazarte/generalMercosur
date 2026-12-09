@@ -589,7 +589,7 @@ export function TicketDetalleModal({
                 fontWeight: 600,
               }}
             >
-              {ticketSeleccionado.asignado_nombre || ""} $
+              {ticketSeleccionado.asignado_nombre || ""}
               {ticketSeleccionado.asignado_apellido || ""}
             </span>
           </div>
