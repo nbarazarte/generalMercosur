@@ -376,12 +376,82 @@ router.get("/dashboard/casos-cerrados-por-analista", async (req, res) => {
 
 router.get("/clientes-con-tickets", async (req, res) => {
   try {
-    const query = `SELECT * FROM tickets.view_clientes_con_tickets ORDER BY created_at DESC;`;
-    const { rows } = await pool.query(query);
-    return res
-      .status(200)
-      .json({ success: true, total: rows.length, data: rows });
+    const {
+      limit = 10,
+      offset = 0,
+      buscar = "",
+      tipo_persona = "",
+      tipo_fecha = "",
+      fecha_calendario = "",
+    } = req.query;
+
+    const parsedLimit = Math.max(1, parseInt(limit, 10) || 10);
+    const parsedOffset = Math.max(0, parseInt(offset, 10) || 0);
+
+    const conditions = ["WHERE 1=1"];
+    const params = [];
+    let idx = 1;
+
+    if (tipo_persona) {
+      conditions.push(`LOWER(COALESCE(tipo_cliente, '')) = $${idx++}`);
+      params.push(String(tipo_persona).trim().toLowerCase());
+    }
+
+    if (tipo_fecha && fecha_calendario) {
+      conditions.push(
+        `ultima_atencion IS NOT NULL AND DATE(ultima_atencion) = $${idx++}::date`,
+      );
+      params.push(fecha_calendario);
+    }
+
+    if (buscar && buscar.trim() !== "") {
+      conditions.push(`(
+        COALESCE(cedula, '') ILIKE $${idx}
+        OR COALESCE(cliente, '') ILIKE $${idx}
+        OR COALESCE(telefono, '') ILIKE $${idx}
+        OR COALESCE(correo, '') ILIKE $${idx}
+      )`);
+      params.push(`%${buscar.trim()}%`);
+      idx++;
+    }
+
+    const whereClause = conditions.join(" AND ");
+
+    const summaryQuery = `
+      SELECT
+        COUNT(*)::int AS total_clientes,
+        COALESCE(SUM(COALESCE(tickets, 0)), 0)::int AS total_tickets_atendidos
+      FROM tickets.view_clientes_con_tickets
+      ${whereClause};
+    `;
+
+    const dataQuery = `
+      SELECT *
+      FROM tickets.view_clientes_con_tickets
+      ${whereClause}
+      ORDER BY created_at DESC
+      LIMIT $${idx++} OFFSET $${idx++};
+    `;
+
+    const [summaryRes, dataRes] = await Promise.all([
+      pool.query(summaryQuery, params),
+      pool.query(dataQuery, [...params, parsedLimit, parsedOffset]),
+    ]);
+
+    const total = summaryRes.rows[0]?.total_clientes || 0;
+    const totalTicketsAtendidos =
+      summaryRes.rows[0]?.total_tickets_atendidos || 0;
+
+    return res.status(200).json({
+      success: true,
+      total,
+      totalTicketsAtendidos,
+      limit: parsedLimit,
+      offset: parsedOffset,
+      data: dataRes.rows,
+    });
   } catch (error) {
+    console.error("Error en GET /clientes-con-tickets:", error);
     return res.status(500).json({ success: false, message: "Error interno." });
   }
 });

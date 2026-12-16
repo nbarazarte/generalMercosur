@@ -12,6 +12,8 @@ export const useClientes = () => {
   );
 
   const [clientes, setClientes] = useState([]);
+  const [totalRegistros, setTotalRegistros] = useState(0);
+  const [totalTicketsServidor, setTotalTicketsServidor] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [toast, setToast] = useState(null);
@@ -122,25 +124,65 @@ export const useClientes = () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await axiosTickets.get("/clientes-con-tickets");
+      const offset = (paginaActual - 1) * porPagina;
+      const params = {
+        limit: porPagina,
+        offset,
+      };
+
+      if (filtros.busqueda?.trim()) {
+        params.buscar = filtros.busqueda.trim();
+      }
+      if (filtros.tipoPersona) {
+        params.tipo_persona = filtros.tipoPersona;
+      }
+      if (filtros.tipoFecha) {
+        params.tipo_fecha = filtros.tipoFecha;
+      }
+      if (filtros.fechaCalendario) {
+        params.fecha_calendario = filtros.fechaCalendario;
+      }
+
+      const response = await axiosTickets.get("/clientes-con-tickets", {
+        params,
+      });
 
       if (response.data && response.data.success) {
         setClientes(response.data.data || response.data.clientes || []);
+        setTotalRegistros(Number(response.data.total ?? 0));
+        setTotalTicketsServidor(
+          Number(response.data.totalTicketsAtendidos ?? 0),
+        );
       } else {
         setClientes([]);
+        setTotalRegistros(0);
+        setTotalTicketsServidor(0);
       }
     } catch (err) {
       console.error("Error al obtener los clientes con tickets:", err);
       setError("No se pudo cargar el listado de clientes.");
       setClientes([]);
+      setTotalRegistros(0);
+      setTotalTicketsServidor(0);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [
+    paginaActual,
+    porPagina,
+    filtros.busqueda,
+    filtros.tipoPersona,
+    filtros.tipoFecha,
+    filtros.fechaCalendario,
+  ]);
 
-  // Cargar clientes y catálogos al montar
+  // Cargar clientes cuando cambien paginación o filtros
   useEffect(() => {
     obtenerClientes();
+  }, [obtenerClientes]);
+
+  // Cargar catálogos al montar
+  useEffect(() => {
     const cargarCatalogos = async () => {
       try {
         const [resDeptUsers, resMaestros] = await Promise.all([
@@ -162,7 +204,7 @@ export const useClientes = () => {
       }
     };
     cargarCatalogos();
-  }, [obtenerClientes]);
+  }, []);
 
   // Reiniciar a la página 1 cuando cambie cualquier filtro
   useEffect(() => {
@@ -323,54 +365,13 @@ export const useClientes = () => {
     );
   }, [ticketSeleccionado]);
 
-  // Filtrado local instantáneo
-  const clientesFiltrados = useMemo(() => {
-    return clientes.filter((c) => {
-      // Filtrar por tipo_cliente (natural / juridico)
-      if (filtros.tipoPersona) {
-        const tipoCliente = (c.tipo_cliente || "").toLowerCase();
-        if (tipoCliente !== filtros.tipoPersona.toLowerCase()) return false;
-      }
-
-      if (filtros.tipoFecha && filtros.fechaCalendario) {
-        if (!c.ultima_atencion) return false;
-        const dCliente = new Date(c.ultima_atencion);
-        const [anio, mes, dia] = filtros.fechaCalendario.split("-").map(Number);
-        if (
-          dCliente.getFullYear() !== anio ||
-          dCliente.getMonth() + 1 !== mes ||
-          dCliente.getDate() !== dia
-        ) {
-          return false;
-        }
-      }
-
-      if (filtros.busqueda) {
-        const q = filtros.busqueda.toLowerCase().trim();
-        const texto =
-          `${c.cedula || ""} ${c.cliente || ""} ${c.telefono || ""} ${c.correo || ""}`.toLowerCase();
-        if (!texto.includes(q)) return false;
-      }
-
-      return true;
-    });
-  }, [clientes, filtros]);
-
-  // Cálculos de paginación
-  const totalPaginas = Math.ceil(clientesFiltrados.length / porPagina) || 1;
-
-  const clientesPaginados = useMemo(() => {
-    const inicio = (paginaActual - 1) * porPagina;
-    return clientesFiltrados.slice(inicio, inicio + porPagina);
-  }, [clientesFiltrados, paginaActual, porPagina]);
+  // Cálculos de paginación en base al total devuelto por el servidor
+  const totalPaginas = Math.ceil(totalRegistros / porPagina) || 1;
 
   const registroInicio =
-    clientesFiltrados.length === 0 ? 0 : (paginaActual - 1) * porPagina + 1;
+    totalRegistros === 0 ? 0 : (paginaActual - 1) * porPagina + 1;
 
-  const registroFin = Math.min(
-    paginaActual * porPagina,
-    clientesFiltrados.length,
-  );
+  const registroFin = Math.min(paginaActual * porPagina, totalRegistros);
 
   const handlePorPaginaChange = (e) => {
     const nuevoValor = Number(e.target.value);
@@ -379,7 +380,7 @@ export const useClientes = () => {
   };
 
   const exportarExcel = () => {
-    if (!clientesFiltrados || clientesFiltrados.length === 0) {
+    if (!clientes || clientes.length === 0) {
       showToast("No hay registros para exportar", "error");
       return;
     }
@@ -412,7 +413,7 @@ export const useClientes = () => {
       "Cierre",
     ]);
 
-    clientesFiltrados.forEach((c) => {
+    clientes.forEach((c) => {
       const listaTickets = c.lista_tickets || [];
 
       if (listaTickets.length === 0) {
@@ -483,22 +484,16 @@ export const useClientes = () => {
     showToast("Exportación exitosa", "success");
   };
 
-  const totalClientes = clientesFiltrados.length;
-  const totalTicketsAtendidos = clientesFiltrados.reduce(
-    (acc, curr) => acc + (Number(curr.tickets) || 0),
-    0,
-  );
-
   const tarjetasKpi = [
     {
       titulo: "Total Clientes",
-      valor: totalClientes,
+      valor: totalRegistros,
       icono: "FaPeopleRoof",
       color: "#3B82F6",
     },
     {
       titulo: "Total Tickets Atendidos",
-      valor: totalTicketsAtendidos,
+      valor: totalTicketsServidor,
       icono: "HiTicket",
       color: "#059669",
     },
@@ -548,8 +543,8 @@ export const useClientes = () => {
   };
 
   return {
-    clientes: clientesPaginados,
-    clientesFiltrados,
+    clientes,
+    totalRegistros,
     loading,
     error,
     filtros,

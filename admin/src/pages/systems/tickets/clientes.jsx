@@ -6,10 +6,79 @@ import { TicketDetalleModal } from "../tickets/components/TicketDetalleModal";
 import { DynamicIcon } from "../../../components/IconCatalog";
 import formatearFechaHora from "../../../components/formatearFechaHora";
 
+const skeletonKeyframesCss = `
+@keyframes skeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+`;
+
+function SkeletonBlock({
+  width = "100%",
+  height = 14,
+  radius = 6,
+  style = {},
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: "inline-block",
+        width,
+        height,
+        borderRadius: radius,
+        background:
+          "linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.28) 50%, rgba(148, 163, 184, 0.14) 75%)",
+        backgroundSize: "200% 100%",
+        animation: "skeletonPulse 1.4s ease-in-out infinite",
+        ...style,
+      }}
+    />
+  );
+}
+
+function SkeletonFilasClientes({ filas = 10 }) {
+  const cantidadFilas = Math.min(Math.max(Number(filas) || 5, 3), 25);
+
+  return (
+    <>
+      {Array.from({ length: cantidadFilas }).map((_, idx) => (
+        <tr key={`skeleton-cliente-${idx}`} style={{ fontSize: "12px" }}>
+          <td style={{ textAlign: "center", paddingRight: 0 }}>
+            <SkeletonBlock width={20} height={20} radius={6} />
+          </td>
+          <td>
+            <SkeletonBlock width="78%" height={13} />
+          </td>
+          <td>
+            <SkeletonBlock width="88%" height={14} />
+          </td>
+          <td>
+            <SkeletonBlock width="72%" height={13} />
+          </td>
+          <td>
+            <SkeletonBlock width="85%" height={13} />
+          </td>
+          <td style={{ textAlign: "center" }}>
+            <SkeletonBlock width={38} height={22} radius={8} />
+          </td>
+          <td>
+            <SkeletonBlock width="82%" height={12} />
+          </td>
+        </tr>
+      ))}
+    </>
+  );
+}
+
 export default function ClientesTickets() {
   const {
     clientes,
-    clientesFiltrados,
+    totalRegistros,
     loading,
     error,
     filtros,
@@ -66,6 +135,8 @@ export default function ClientesTickets() {
 
   return (
     <SystemLayout identificacion="Tickets" opcionMenu="Clientes">
+      <style>{skeletonKeyframesCss}</style>
+
       {toast && (
         <div
           style={{
@@ -117,7 +188,13 @@ export default function ClientesTickets() {
                   <DynamicIcon name={item.icono} fallback="FiUser" />
                 </span>
               </div>
-              <div className="val">{item.valor}</div>
+              <div className="val">
+                {loading && clientes.length === 0 ? (
+                  <SkeletonBlock width={64} height={26} radius={6} />
+                ) : (
+                  item.valor
+                )}
+              </div>
               <div className="lbl" style={{ marginTop: 2 }}>
                 {item.titulo}
               </div>
@@ -170,14 +247,7 @@ export default function ClientesTickets() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td
-                      colSpan="7"
-                      style={{ textAlign: "center", padding: "30px" }}
-                    >
-                      Cargando clientes...
-                    </td>
-                  </tr>
+                  <SkeletonFilasClientes filas={porPagina} />
                 ) : clientes.length === 0 ? (
                   <tr>
                     <td
@@ -452,7 +522,7 @@ export default function ClientesTickets() {
             <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
               <span>
                 Mostrando <b>{registroInicio}</b> a <b>{registroFin}</b> de{" "}
-                <b>{clientesFiltrados.length}</b> registros
+                <b>{totalRegistros}</b> registros
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <label htmlFor="porPaginaClientes">Mostrar:</label>
@@ -479,7 +549,7 @@ export default function ClientesTickets() {
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <button
                 className="btn btn-ghost"
-                disabled={paginaActual === 1}
+                disabled={paginaActual === 1 || loading}
                 onClick={() => setPaginaActual((p) => Math.max(p - 1, 1))}
               >
                 Anterior
@@ -489,7 +559,7 @@ export default function ClientesTickets() {
               </span>
               <button
                 className="btn btn-ghost"
-                disabled={paginaActual >= totalPaginas}
+                disabled={paginaActual >= totalPaginas || loading}
                 onClick={() =>
                   setPaginaActual((p) => Math.min(p + 1, totalPaginas))
                 }
