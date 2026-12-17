@@ -26,8 +26,10 @@ import Dashboard from "./pages/systems/admin/dashboard";
 
 //rrhh:
 import Dashboardrrhh from "./pages/systems/rrhh/dashboardRrhh";
+import NuevoIngreso from "./pages/systems/rrhh/nuevoIngreso";
 import MiFicha from "./pages/systems/rrhh/miFicha";
 import Empleados from "./pages/systems/rrhh/empleados";
+import Prestaciones from "./pages/systems/rrhh/prestaciones";
 
 //tickets:
 import DashboardTickets from "./pages/systems/tickets/dashboardTickets";
@@ -394,8 +396,14 @@ function App() {
             {/* Subruta 1: Empleados */}
             <Route path="empleados" element={<Empleados />} />
 
-            {/* Subruta 2: Mi Ficha */}
+            {/* Subruta 2: Nuevo Ingreso */}
+            <Route path="nuevo-ingreso" element={<NuevoIngreso />} />
+
+            {/* Subruta 3: Mi Ficha */}
             <Route path="miFicha" element={<MiFicha />} />
+
+            {/* Subruta 4: Prestaciones Sociales */}
+            <Route path="prestaciones-sociales" element={<Prestaciones />} />
 
             {/* Redirección por defecto al entrar solo a /rrhh */}
             <Route index element={<Navigate to="dashboard" replace />} />
